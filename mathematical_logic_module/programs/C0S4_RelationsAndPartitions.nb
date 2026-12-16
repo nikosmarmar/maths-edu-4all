@@ -1,6 +1,6 @@
 Notebook[{
 Cell["Relations, Equivalence Classes and Partitions", "Title"],
-Cell["Notebook 0.4: accompanies Section 0.4 of the module Mathematical Logic", "Subtitle"],
+Cell["Notebook 0.4: accompanies Section 0.4 of the module Foundations", "Subtitle"],
 Cell["How to use: choose Evaluation > Evaluate Notebook, or click in an input cell and press Shift+Enter. The notebook is self-contained. Evaluate it from the top: some sections use definitions made in earlier sections, and this is said at the start of each such section. Interactive panels (Manipulate) respond to sliders, buttons and, where shown, points that you drag with the mouse. Blue framed notes (Mathematics vs Mathematica) explain where Mathematica's objects differ from the mathematical ones. Exercises M0.x.y (M for Mathematica) appear in framed boxes after the examples they belong to. Exercises numbered without M (such as 0.1.2) are the exercises of the text.", "Text"],
 Cell["The short function labelled shows several results at once, each with its label in orange. It is defined here and used in the newer sections of this notebook.", "Text"],
 Cell["labelled[pairs_List] := Grid[{Style[First[#], Orange, Bold], Last[#]} & /@ pairs, Frame -> All, FrameStyle -> Gray, Alignment -> {Left, Center}, Spacings -> {1.5, 0.8}];", "Input"],
