@@ -1,0 +1,2227 @@
+% !TEX TS-program = XeLaTeX
+% Mathematical Logic: an independent module made from Chapter 0 of the Linear Algebra book (v2).
+% The Mathematica notebooks are in the subfolder programs/ beside this file.
+% ---------------------------------------------------------------- preamble (same style as the book)
+% !TEX TS-program = XeLateX
+%!TEX encoding = UTF-8 Unicode
+\documentclass[a4paper,11pt, twoside]{memoir}
+%\newif\ifpreview
+%      \previewtrue
+%      \usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{colortbl}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{xr}
+\usepackage{subcaption}
+%\usepackage{xcolor}
+%\definecolor{blue}{RGB}{66,133,172}
+\definecolor{blue}{RGB}{66,133,172}
+\definecolor{green}{RGB}{65,172,122}
+\definecolor{red}{RGB}{149,9,14}
+\definecolor{lightred}{RGB}{249,167,167}
+\definecolor{velvet}{RGB}{172,65,172}
+\definecolor{darkblue}{RGB}{65, 105, 225}
+\usepackage{amsmath, amsthm}
+%x\usepackage{breqn}
+\usepackage{amssymb, amsfonts}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+\usepackage{mathtools}
+\usepackage{array}
+%\usepackage{latexsym, amscd, amsthm}
+\usepackage{float}
+%\floatplacement{figure}{H}
+\usepackage{multicol} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\allowdisplaybreaks[1]
+%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, shapes, matrix, fit, positioning, cd, intersections, patterns,  patterns.meta, backgrounds, calc}
+\usepackage{circuitikz}
+\usepackage{pgfplots}
+\pgfplotsset{width=6cm,compat=1.9}
+%\usepackage[...]{youngtab}
+%\usepackage{ytableau} 
+%\usepackage{tkz-tab}
+%\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{capt-of}
+\usepackage{enumitem}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\usepackage{url}
+%\usepackage{euler}
+%\usepackage{amsmath}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\usepackage{pdfsync}
+\usepackage[]{imakeidx}
+\indexsetup{level=\chapter*,toclevel=chapter,noclearpage}
+\makeindex[title=Index, columns=2,intoc=true,options=-L greek -C utf8]
+%\pagestyle{fancy}
+%\addtolength{\headheight}{\baselineskip}
+%\renewcommand{\chaptermark}[1]% 
+%{\markright{\MakeUppercase{\thesection.\ #1}}{}} 
+%\renewcommand{\sectionmark}[1]{\markboth{\textsc{#1}}{}}
+%\renewcommand{\subsectionmark}[1]{\markright{\textsc{#1}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setlength{\headheight}{22.75967pt}
+\usepackage{fancybox}
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%\usepackage{xr}
+    % \externaldocument[I-]{1_Omades14_02}
+%\renewcommand{\labelenumi}{(\roman{enumi})}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{4}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.8}
+%%%%%%%%%%%%%%%%%%%%%%% 
+\newcommand{\at}{·\ }
+\newcommand{\im}{\mathrm{im}\thinspace}
+\newcommand{\ed}{\mathrm{End}}
+\newcommand{\au}{\mathrm{Aut}}
+\newcommand{\inn}{\mathrm{Inn}}
+\newcommand{\restr}[2]{#1{\upharpoonright}_{#2}}
+\renewcommand{\ker}{\mathrm{ker}\thinspace}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\fontencoding{BT1}\selectfont
+%\def\encodingdefault{BT1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\theoremstyle{plain}
+%\newtheorem{theo}{Θεώρημα}[section]
+\newtheorem{exercise}{Exercise}[chapter]
+
+
+%\RequirePackage[framemethod=default]{mdframed} % Required for creating the theorem, definition, exercise and corollary boxes
+%\global\mdfdefinestyle{codedefault}
+%{% 
+%linecolor=black,linewidth=1pt,%
+%leftmargin=1cm,rightmargin=1cm,
+%backgroundcolor=black!5,
+%outerlinewidth=5pt,
+%innerlinewidth=0pt
+%}
+%\newmdtheoremenv{mathexa}{Παράδειγμα Mathematica}
+
+
+\usepackage[theorems, breakable, skins]{tcolorbox}
+
+%\newcommand{\thetheorem}{\thesection.\arabic{theorem}}
+
+\newcounter{maincounter}[chapter] % Shared counter for all environments
+\renewcommand{\themaincounter}{\thesection.\arabic{maincounter}}
+
+%\newtcolorbox[auto counter, number within=section]{mathematicabox}[1][]{
+%blanker, before skip=6pt, 
+%borderline west={.8mm}{-1.5mm}{green}, 
+%coltitle=green,  fonttitle=\bfseries, title=Mathematica Code~\thetcbcounter,
+%  #1}
+
+\newtcbtheorem[use counter=maincounter, number within=chapter]{myexam}{Example}
+ {before skip=5pt, after skip=5pt,
+ colback={green!15!white}, colframe={green!15!white},
+ %frame hidden,
+ %borderline west={.8mm}{0pt}{green!75!black}, 
+ coltitle=green!75!black, 
+ fonttitle=\bfseries, 
+ breakable, 
+ boxrule=0pt, 
+ toprule=0pt, 
+ bottomrule=0pt, 
+ rightrule=0pt, 
+ sharp corners,
+ left=1mm, right=1mm, top=0mm, bottom=1mm,
+  }{pa}
+
+
+\newtcbtheorem[use counter=maincounter, number within=chapter]{mydef}{Definition}
+ {before skip=5pt, after skip=5pt,
+ colback={red!20!white}, colframe={red!20!white}, 
+ %frame hidden,
+ %borderline west={.8mm}{0pt}{red!75!black}, 
+ coltitle={red!75!black}, %coltext=red!75!black, 
+ fonttitle=\bfseries, 
+ breakable, 
+ boxrule=0pt, 
+ toprule=0pt, 
+ bottomrule=0pt, 
+ rightrule=0pt, 
+ sharp corners,
+ left=1mm, right=1mm, top=1mm, bottom=1mm,
+  }{or}
+
+
+\usepackage{tabularx}
+
+
+
+
+%\newtcbtheorem[number within=chapter]{mydef}{Ορισμός}
+% {blanker, before skip=5pt, after skip=5pt,
+% colback={rgb:red,1;white,0.9}, colframe=white, frame hidden,
+% borderline west={.8mm}{0pt}{velvet!75!black}, coltitle=velvet!75!black, fonttitle=\bfseries, 
+% breakable, 
+% boxrule=0pt, 
+% toprule=0pt, 
+% bottomrule=0pt, 
+% rightrule=0pt, 
+% sharp corners,
+% left=1mm, right=1mm, top=0mm, bottom=1mm,
+%  }{or}
+
+\newtcbtheorem[use counter=maincounter, number within=chapter]{mytheo}{Theorem}
+ {%blanker, 
+ before skip=5pt, after skip=5pt,
+ colback={blue!35!white}, colframe={blue!35!white}, 
+ %frame hidden,
+ %borderline west={.8mm}{0pt}{blue!75!black}, 
+ coltitle=blue!75!black, 
+ fonttitle=\bfseries, 
+ fontupper=\itshape,
+ breakable, 
+ boxrule=0pt, 
+ toprule=0pt, 
+ bottomrule=0pt, 
+ rightrule=0pt, 
+ sharp corners,
+ left=1mm, right=1mm, top=0mm, bottom=1mm,
+  }{th}
+
+\newtcbtheorem[use counter=maincounter, number within=chapter]{mylem}{Lemma}
+ {%blanker, 
+ before skip=5pt, after skip=5pt,
+ colback={blue!35!white}, colframe={blue!35!white},
+ %frame hidden,
+ %borderline west={.8mm}{0pt}{blue!75!black}, 
+ coltitle=blue!75!black, 
+ fonttitle=\bfseries, 
+ breakable, 
+ boxrule=0pt, 
+ toprule=0pt, 
+ bottomrule=0pt, 
+ rightrule=0pt, 
+ sharp corners,
+ left=1mm, right=1mm, top=0mm, bottom=1mm,
+  }{le}
+
+\newtcbtheorem[use counter=maincounter, number within=chapter]{mycor}{Corollary}
+ {%blanker, 
+ before skip=5pt, after skip=5pt,
+ colback={blue!35!white}, colframe={blue!35!white},
+ %frame hidden,
+ %borderline west={.8mm}{0pt}{blue!75!black}, 
+ coltitle=blue!75!black, 
+ fonttitle=\bfseries, 
+ breakable, 
+ boxrule=0pt, 
+ toprule=0pt, 
+ bottomrule=0pt, 
+ rightrule=0pt, 
+ sharp corners,
+ left=1mm, right=1mm, top=0mm, bottom=1mm,
+  }{co}
+
+\newtcbtheorem[use counter=maincounter, number within=chapter]{myprp}{Proposition}
+ {%blanker, 
+ before skip=5pt, after skip=5pt,
+ colback={blue!35!white}, colframe={blue!35!white}, 
+ %frame hidden,
+ %borderline west={.8mm}{0pt}{blue!75!black}, 
+ coltitle=blue!75!black, 
+ fonttitle=\bfseries, 
+ fontupper=\itshape,
+ breakable, 
+ boxrule=0pt, 
+ toprule=0pt, 
+ bottomrule=0pt, 
+ rightrule=0pt, 
+ sharp corners,
+ left=1mm, right=1mm, top=0mm, bottom=1mm,
+  }{po}
+
+\newtcbtheorem[use counter=maincounter, number within=chapter]{myrem}{Remark}
+ {%blanker, 
+ before skip=5pt, after skip=5pt,
+ colback={gray!15!white}, colframe={gray!15!white}, 
+ %frame hidden,
+ %borderline west={.8mm}{0pt}{red!75!black}, 
+ coltitle={gray!75!black}, 
+ fonttitle=\bfseries, 
+ breakable, 
+ boxrule=0pt, 
+ toprule=0pt, 
+ bottomrule=0pt, 
+ rightrule=0pt, 
+ sharp corners,
+ left=1mm, right=1mm, top=0mm, bottom=1mm,
+  }{re}
+  
+  \newtcbtheorem[use counter=maincounter, number within=chapter]{myefar}{Application}
+ {%blanker, 
+ before skip=5pt, after skip=5pt,
+ colback={blue!5!white}, colframe={blue!5!white}, 
+ %frame hidden,
+ %borderline west={.8mm}{0pt}{red!75!black}, 
+ coltitle={blue!75!black}, 
+ fonttitle=\bfseries, 
+ breakable, 
+ boxrule=0pt, 
+ toprule=0pt, 
+ bottomrule=0pt, 
+ rightrule=0pt, 
+ sharp corners,
+ left=1mm, right=1mm, top=0mm, bottom=1mm,
+  }{ef} 
+%\newtcbtheorem[use counter=maincounter, number within=chapter]{mathematicabox}{Mathematica}
+% {before skip=5pt, after skip=5pt,
+% colback={green!15!white}, colframe={green!15!white},
+% %frame hidden,
+% %borderline west={.8mm}{0pt}{green!75!black}, 
+% coltitle=green!75!black, 
+% fonttitle=\bfseries, 
+% breakable, 
+% boxrule=0pt, 
+% toprule=0pt, 
+% bottomrule=0pt, 
+% rightrule=0pt, 
+% sharp corners,
+% left=1mm, right=1mm, top=0mm, bottom=1mm,
+%  }{ma}  
+%\newcounter{thiscounter}[chapter] % Shared counter for all environments
+%\renewcommand{\thethiscounter}{\thesection.\arabic{thiscounter}}  
+\newtcolorbox{mycolorbox}{
+breakable,
+colback=blue!20, % Background color
+colframe=blue,    % Frame color
+boxrule=1pt,     % Frame thickness
+rounded corners, % Rounded corners
+enhanced,        % Enables advanced options
+width=\linewidth % Full width box
+}
+
+ \newtcolorbox[use counter=maincounter, number within=chapter]{mathematicabox}[1][]{
+  colback=blue!20, 
+  colframe=blue, 
+  frame hidden, 
+  fonttitle=\bfseries, 
+  fontupper=\rmfamily,
+  fontlower=\ttfamily,
+  coltitle=blue!75!black, 
+  title=Example~\thetcbcounter~(Mathematica),
+  #1,
+  sharp corners,
+  before skip=5pt, after skip=5pt,
+  top=5pt, bottom=5pt,
+  left=5pt, right=5pt,
+  breakable,
+  varwidth boxed title,
+  enhanced jigsaw,
+  borderline west={1mm}{0pt}{blue!75!black}
+} 
+\tcbset{
+  ovalbox/.style={
+    colframe=black,
+    colback=white,
+    boxrule=0.5mm,
+    arc=3mm,
+    width=0.95\textwidth,
+    auto outer arc,
+    boxsep=5pt,
+    left=5pt,
+    right=5pt,
+    top=5pt,
+    bottom=5pt,
+  }
+}
+  % {colback=green!5,colframe=green!35!black,fonttitle=\bfseries}{th}
+%\tcbset{colback=gray!5,colframe=red!75!black}
+%\newtcolorbox[auto counter,number within=chapter]{mytheo}[2][]
+%{colback=red!5!white,colframe=red!60!black,fonttitle=\textsc, title=Θεώρημα~\thetcbcounter: #2,#1}
+%\newtcolorbox[]{mytheo*}[2][]
+%{colback=red!5!white,colframe=red!60!black,fonttitle=\textsc, title=Θεώρημα: #2,#1}
+%\newtcolorbox[use counter from=mytheo]{mycor}[2][]
+%{colback=red!5!white,colframe=red!60!black,fonttitle=\textsc, title=Πόρισμα \thetcbcounter: #2,#1}
+%\newtcolorbox[use counter from=mytheo]{mylem}[2][]
+%{colback=red!5!white,colframe=red!60!black,fonttitle=\textsc, title=Λήμμα \thetcbcounter: #2,#1}
+%\newtcolorbox[use counter from=mytheo]{myprp}[2][]
+%{colback=red!5!white,colframe=red!60!black,fonttitle=\textsc, title=Πρόταση \thetcbcounter: #2,#1}
+%\theoremstyle{mydef}
+%\newtheorem{ask}{{Α}}
+%\newtheorem{alask}{{ΠΑ}}
+%\newtheorem*{lysh}{{\textit{Λύση}}}
+%%%%%%%%%%%% ΑΛΛΑΓΕΣ %%%%%%%%%%%%%%%
+%\newtcolorbox[use counter from=mytheo]{mydef}[2][]
+%{colback=green!5!white,colframe=green!60!black,fonttitle=\textsc, title=Ορισμός \thetcbcounter: #2,#1}
+%\newtcolorbox[use counter from=mytheo]{myexam}[2][]
+%{colback=white,colframe=blue!75!black,fonttitle=\textsc, title=Παράδειγμα \thetcbcounter: #2,#1}
+%\newtcolorbox[use counter from=mytheo]{myrem}[2][]
+%{colback=white,colframe=green!60!black,fonttitle=\textsc, title=Παρατήρηση \thetcbcounter: #2,#1}
+%\newtcolorbox[use counter from=mytheo]{myefarm}[2][]
+%{colback=white,colframe=blue!75!black,fonttitle=\textsc, title=Εφαρμογή \thetcbcounter: #2,#1}
+%\newtheorem*{nota}{Συμβολισμός}
+\newtheorem*{pf}{\textnormal{\textit{Proof}}}
+\renewcommand{\qedsymbol}{\ensuremath{_\Box}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\cep}{\newpage{\thispagestyle{empty}\cleardoublepage}}
+\newcommand{\tonos}{{\footnotesize{$^{\prime}$}}}
+%%%%%%%%%%%%%%%%%% OVERLINE%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\newcommand*{\Xbar}{}%
+\DeclareRobustCommand*{\Xbar}{%
+  \mathpalette\@Xbar{}%
+}
+\newcommand*{\@Xbar}[2]{%
+  % #1: math style
+  % #2: unused (empty)
+  \sbox0{$#1\mathrm{X}\m@th$}%
+  \sbox2{$#1X\m@th$}%
+  \rlap{%
+    \hbox to\wd2{%
+      \hfill
+      $\overline{%
+        \vrule width 0pt height\ht0 %
+        \kern\wd0 %
+      }$%
+    }%
+  }%
+  \copy2 %
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{listings}
+\lstdefinestyle{mathematica}{
+    language=Mathematica,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{black},
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray}
+}
+%%%%%%%%%%%%%%%%%%%%%%%% OVERLINE %%%%%%%%%%%%%
+%\input{preample.tex}	
+%\makeindex
+%\newcommand{\textttlatin}{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{marvosym}
+\usepackage[MnSymbol]{mathspec}
+\usepackage{xunicode, xltxtra}
+\usepackage[monogreek]{xgreek}
+%%%%%%%%%%%%%%
+%\usepackage{times}
+%\usepackage[kerkis]{psgreek}
+%\usepackage{marvosym}
+%\usepackage[mathscr]{eucal}
+%\usepackage{eufrak}
+%\usepackage{mathalfa}
+%\usepackage{gfsartemisia}
+%\usepackage{gfsdidot}
+\newcommand{\textttlatin}{}
+\renewcommand{\pmb}[1]{\mathtt{#1}}
+%\defaultfontfeatures{Mapping=tex-text}
+%\setmainfont[Scale=MatchLowercase,Mapping=tex-text, Script=Greek]{GFS Didot}
+%\setmainfont[Scale=MatchLowercase,Mapping=tex-text, Script=Greek]{GFS Artemisia}
+%\setmainfont[Scale=MatchLowercase,Mapping=tex-text, Script=Greek]{cmunrm.otf}
+%\setmainfont[Scale=MatchLowercase,Mapping=tex-text, Script=Greek]{Cambria}
+%\setmathfont(Greek,Latin, Numbers)[Numbers={Lining,Proportional}]{Cambria}
+%\setmainfont[Scale=MatchLowercase,Mapping=tex-text, Script=Greek]{Minion Pro}
+%\setmathfont(Digits,Latin,Greek)[Numbers={Lining,Proportional}]{Minion Pro}
+%\setmathfont(Digits,Latin,Greek)[Numbers={Lining,Proportional}]{Cambria}
+%\setmainfont[Scale=MatchLowercase,Mapping=tex-text, Script=Greek]{GFS Neohellenic}
+%\setmathfont(Digits,Latin,Greek)[Numbers={Lining,Proportional}]{GFS Neohellenic}
+%\setmathfont(Digits)[Numbers={Lining,Proportional}]{Minion Pro}
+%\setmathfont(Latin)[Numbers={Lining,Proportional}]{Minion Pro}
+%%%%%%%%%%\setmathfont(Greek)[Numbers={Lining,Proportional}]{Minion Pro}
+%\setmonofont[Mapping=tex-text]{Courier New}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\setprimaryfont{GFS Didot}
+%\setmainfont[Mapping=tex-text]{GFS Didot}\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+\IfFontExistsTF{Minion Pro}{\setmainfont[Mapping=tex-text]{Minion Pro}}{\setmainfont[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,
+ BoldItalicFont=cmunbi.otf]{cmunrm.otf}}
+% Unified Mathematica font is configured below.
+%\setmonofont[Mapping=tex-text]{Courier New}
+%\setsansfont[Mapping=tex-text]{Myriad Pro}
+\IfFontExistsTF{Minion Pro Semibold}{\setsansfont[Mapping=tex-text,Scale=1.05]{Minion Pro Semibold}}{\setsansfont{cmunss.otf}}
+%\setsansfont[Mapping=tex-text]{Calibri}
+%\setmathsfont(Digits,Latin,Greek)[Numbers={Lining,Proportional}]{Minion Pro}
+%\setmathfont(Digits)[Numbers={Lining,Proportional}]{GFS Didot}
+%\setmathfont(Latin)[Numbers={Lining,Proportional}]{GFS Didot}
+%\setmathfont(Greek)[Numbers={Lining,Proportional}]{GFS Didot}
+%\setmathrm{GFS Didot}
+\IfFontExistsTF{Minion Pro}{\setmathrm[Mapping=tex-text]{Minion Pro}}{\setmathrm[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,
+ BoldItalicFont=cmunbi.otf]{cmunrm.otf}}
+%\setmathtt[Mapping=tex-text, Scale=.9, Kerning=Off]{Consolas}
+% Unified Mathematica font is configured below.
+% Unified Mathematica font is configured below.
+%\setmathrm{GFS Neohellenic}
+\IfFontExistsTF{GFS Artemisia}{\newfontfamily{\greek}[Script=Greek]{GFS Artemisia}}{\newfontfamily{\greek}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,
+ BoldItalicFont=cmunbi.otf]{cmunrm.otf}}
+\IfFontExistsTF{Symbola}{\newfontfamily\chessfont{Symbola}}{\newfontfamily\chessfont{DejaVuSans.ttf}} 
+%\newfontfamily{\greek}[Script=Greek]{GFS Neohellenic}
+\setminwhitespace[950]
+\renewcommand{\textsc}{\greek\scshape}
+\renewcommand{\sc}{\greek\scshape}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setlanguage{english}
+%%%%% TO DIKO MOU MEGETHOS%%%%%%%%
+%\setlength{\textttheight}{18.5cm}
+%\setlength{\textwidth}{12.5cm}
+%\setlength{\headwidth}{12.5cm}
+%%%%% TO DIKO MOU MEGETHOS%%%%%%%%
+%\title{\textsc{Θεωρία Galois}}
+%\author{\textsc{Νίκος Μαρμαρίδης}}
+%\makeindex
+%\makeindex[name=symbols,title=Ευρετήριο Συμβόλων, columns=3]
+%\maxdeadcycles=1000
+%%%%%%%%%%MEMOIR%%%%%%%%%%%
+\setstocksize{240mm}{170mm}
+\settrimmedsize{240mm}{170mm}{*}
+\settrims{0pt}{0pt}
+\settypeblocksize{198mm}{130mm}{*}
+\setlrmargins{18mm}{*}{*}
+\setulmargins{19.3mm}{*}{*}
+\setheadfoot{11mm}{12mm}
+\setheaderspaces{5mm}{*}{*}
+\checkandfixthelayout
+%%%%%%%%%%MEMOIR%%%%%%%%%%%
+\usepackage{fancyhdr}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagestyle{fancy}
+\renewcommand{\chaptermark}[1]%
+   {\markboth{\textsc{\thechapter.\ #1}}{}}
+\renewcommand{\sectionmark}[1]%
+   {\markright{\textsc{\thesection.\ #1}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+%\newcommand{\helv}{%
+%}
+\fancyhf{}
+%\fancyhead[LO]{\rightmark}
+%\fancyhead[RE]{\leftmark}
+\fancyhead[LE]{\rightmark}
+\fancyhead[RO]{\leftmark}
+\fancyfoot[C]{\thepage}
+\fancyfoot[RO, LE] {}
+%\fancyfoot[RO, LE] {\small{\textit{Ν. Μαρμαρίδης}}}
+\usepackage[colorlinks=true, urlcolor=red, linkcolor=blue, citecolor=green]{hyperref}
+%\usepackage{hyperref}
+%\hypersetup{        
+%       colorlinks = true,
+%    allcolors =.
+%}
+\newif\ifpreview
+      \previewtrue
+      \usepackage{xcolor}
+\usepackage{pdfpages}
+\setlength{\parskip}{0pt} 
+
+% === Unified Mathematica presentation ===
+% Shared colours and layout; existing counters and labels are preserved.
+\definecolor{mmblue}{RGB}{45,91,120}
+\definecolor{mmback}{RGB}{243,247,249}
+\definecolor{mmcommand}{RGB}{35,104,153}
+\newcommand{\mmCodeSize}{\fontsize{10.5}{13}\selectfont}
+\newcommand{\mmCommand}[1]{{\color{mmcommand}\texttt{#1}}}
+\setmonofont{cmuntt.otf}[Scale=1,ItalicFont=cmunit.otf]
+\setmathtt[Scale=1]{cmuntt.otf}
+\tcbset{mmcommon/.style={enhanced jigsaw,breakable,
+ colback=mmback,colframe=mmblue,boxrule=0pt,
+ borderline west={0.7mm}{0pt}{mmblue},sharp corners,
+ colbacktitle=mmback,coltitle=mmblue,fonttitle=\bfseries,
+ fontupper=\normalfont,fontlower=\normalfont,
+ left=3mm,right=3mm,top=2mm,bottom=2mm,
+ before skip=10pt,after skip=10pt}}
+\renewtcolorbox{mycolorbox}{mmcommon,fontupper=\normalfont\mmCodeSize}
+\renewtcolorbox[use counter=maincounter,number within=chapter]{mathematicabox}[1][]{
+ mmcommon,fontlower=\normalfont\mmCodeSize,title=Example~\thetcbcounter~(Mathematica),#1}
+\lstdefinestyle{mathematica}{language=Mathematica,
+ basicstyle=\mmCodeSize\ttfamily,columns=fullflexible,keepspaces=true,
+ showstringspaces=false,breaklines=true,numbers=none,frame=none,
+ morekeywords={LeastSquares,Mean,MatrixRank,LinearSolve,Transpose,Thick,Plot,Evaluate,Abs,AcyclicGraphQ,All,AllTrue,Alternatives,And,Append,Apply,Array,Assumptions,Automatic,AxesLabel,Background,Black,Blue,Bold,Boole,BooleanConvert,BooleanTa,BooleanTab,BooleanTable,Booleans,Bottom,Brown,Cases,Center,CharacterRange,ClearAll,ColorRules,Column,Complement,Complexes,Composition,Cos,Count,DarkGreen,Darker,Dashed,DeleteDuplicates,DirectedEdge,Directive,DisjointQ,Dot,Drop,DuplicateFreeQ,EdgeShapeFunction,EdgeStyle,Element,Equivalent,EvenQ,Exists,False,First,Flatten,FontSize,ForAll,Form,Frame,FullForm,Function,FunctionBijective,FunctionDomain,FunctionInjective,FunctionRange,FunctionSurjective,Gather,GatherBy,Graph,GraphLayout,Green,Grid,GridLines,GridLinesStyle,Head,If,Im,ImageSize,Implies,Infinity,InputForm,IntegerLength,Integers,IntersectingQ,Intersection,ItemSize,Last,Left,Length,Line,List,ListPlot,Magenta,Map,MapIndexed,MatchQ,MatrixForm,MatrixPlot,Medium,MemberQ,Mesh,Missing,Mod,Module,Negative,NegativeIntegers,None,Not,OddQ,Or,Partition,Pi,PlotLabel,PlotRange,PlotStyle,PlotTheme,PointSize,Positive,PositiveIntegers,PositiveRationals,PrimeQ,Primes,Print,RGBColor,RandomChoice,RandomInteger,RandomSample,Range,Rationals,Re,Reals,Red,Reduce,Resolve,Return,Reverse,SatisfiabilityInstances,Select,Sin,Small,Solve,Sort,Spacings,Sqrt,StringJoin,StringLength,StringQ,StringTake,Style,Subscript,SubsetQ,Subsets,SymmetricDifference,Table,TableForm,TableHead,TableHeadin,TableHeadings,TautologyQ,Text,Thread,ToStri,ToString,Total,TransitiveClosureGraph,TransitiveReductionGraph,True,Tuples,Unevaluated,Union,VertexLabelStyle,VertexLabels,VertexSize,VertexStyle,Which,White},
+ keywordstyle=\color{mmcommand},commentstyle=\color{gray},
+ stringstyle=\color{black},aboveskip=4pt,belowskip=4pt}
+
+\newcommand{\mmInputLabel}{\textnormal{\mmCodeSize\bfseries\color{mmblue}Input}}
+\newcommand{\mmOutputLabel}{\textnormal{\mmCodeSize\bfseries\color{mmblue}Output}}
+\renewcommand{\bibname}{Bibliography}
+% === End unified Mathematica presentation ===
+
+
+
+
+% Book-specific additions to the established XeLaTeX style.
+\usepackage{longtable}
+\counterwithin{maincounter}{section}
+\renewcommand{\themaincounter}{\thesection.\arabic{maincounter}}
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
+\newtcolorbox{MLProgramBox}[1][]{mmcommon,#1}
+\newsavebox{\MLmathbox}
+\newcommand{\MLMath}[1]{\begingroup\small
+\sbox{\MLmathbox}{\ensuremath{#1}}%
+\ifdim\wd\MLmathbox>.94\linewidth
+\resizebox{.94\linewidth}{!}{\usebox{\MLmathbox}}%
+\else\usebox{\MLmathbox}\fi\endgroup}
+\renewcommand{\chaptername}{Chapter}
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\proofname}{Proof}
+\hypersetup{pdftitle={Linear Algebra},pdfauthor={}}
+
+\usepackage{subfiles}
+
+% Keep printed theorem numbers equal to their section-based reference numbers.
+\makeatletter
+\@for\MLtheoremenv:=myexam,mydef,mytheo,mylem,mycor,myprp,myrem,myefar,mathematicabox\do{%
+  \expandafter\def\csname thetcb@cnt@\MLtheoremenv\endcsname{\themaincounter}}
+\makeatother
+
+% ---------- References to the companion Mathematica notebooks ----------
+% \notebookdir is the notebook folder seen from the compiled PDF.
+% A chapter compiled on its own (from chapters/) redefines it.
+\providecommand{\notebookdir}{../Mathematica_Notebooks_v2}
+% \notebookref{number}{chapter folder}{file}{text}
+\newcommand{\notebookref}[4]{%
+  \par\smallskip
+  \begin{tcolorbox}[enhanced,breakable=false,colback=white,colframe=orange!75!black,
+    boxrule=0.4pt,leftrule=2.5pt,arc=0pt,left=5pt,right=5pt,top=3pt,bottom=3pt,fontupper=\small]
+  \textbf{Notebook~#1}\enspace(\href{run:\notebookdir/#2/#3}{\texttt{\detokenize{#3}}})\enspace---\enspace#4
+  \end{tcolorbox}\smallskip}
+% Pointer placed at the end of a section's exercises, with a link to the notebook.
+% \computerexercises{number}{chapter folder}{file}{range}  (the range is kept for reference, not printed)
+\newcommand{\computerexercises}[4]{%
+  \par\smallskip\noindent\textit{Computer Exercises:}\enspace\href{run:\notebookdir/#2/#3}{\texttt{\detokenize{#3}}}\par}
+% exercise groups (A practice, B proofs, C challenges)
+\providecommand{\exgroup}[1]{\par\medskip\noindent{\bfseries\color{orange!70!black}#1}\par\nopagebreak\smallskip}
+% Latin letters for enumerate labels (\alph gives Greek letters with the Greek language settings)
+\makeatletter
+\newcommand{\latinalph}[1]{\expandafter\@latinalph\csname c@#1\endcsname}
+\newcommand{\@latinalph}[1]{\ifcase#1\or a\or b\or c\or d\or e\or f\or g\or h\or i\or j\or k\or l\or m\or n\fi}
+\AddEnumerateCounter{\latinalph}{\@latinalph}{m}
+\makeatother
+\setlist[enumerate,1]{label=\textnormal{(\latinalph*)},ref=\latinalph*}
+
+% ---------------------------------------------------------------- module settings
+% The notebooks are in the subfolder "programs" of this folder.
+\renewcommand{\notebookdir}{programs}
+% ---- Switch: PDF for the computer or for the website ----
+% \webversionfalse : a click on a notebook name opens programs/<file> on this computer.
+% \webversiontrue  : a click downloads the notebook from the website (use this for the PDF on the site).
+\newif\ifwebversion
+\webversionfalse
+\newcommand{\weburl}{https://nikos1950.github.io/math-edu-4all/mathematical_logic_module/programs}
+\newcommand{\nbhref}[2]{\ifwebversion\href{\weburl/#1}{#2}\else\href{run:\notebookdir/#1}{#2}\fi}
+% \notebookref{number}{chapter folder (ignored here)}{file}{text}
+\renewcommand{\notebookref}[4]{%
+  \par\smallskip
+  \begin{tcolorbox}[enhanced,breakable=false,colback=white,colframe=orange!75!black,
+    boxrule=0.4pt,leftrule=2.5pt,arc=0pt,left=5pt,right=5pt,top=3pt,bottom=3pt,fontupper=\small]
+  \textbf{Notebook~#1}\enspace(\nbhref{#3}{\texttt{\detokenize{#3}}})\enspace---\enspace#4
+  \end{tcolorbox}\smallskip}
+\renewcommand{\computerexercises}[4]{%
+  \par\smallskip\noindent\textit{Computer Exercises:}\enspace\nbhref{#3}{\texttt{\detokenize{#3}}}\par}
+\hypersetup{pdftitle={Mathematical Logic},pdfauthor={}}
+\setpnumwidth{2.5em}\setrmarg{3.5em}
+
+\begin{document}\emergencystretch=2em\raggedbottom
+\begin{titlingpage}\centering\vspace*{18mm}
+{\Huge\bfseries Mathematical Logic\par}\vspace{14mm}
+{\LARGE Sets, Logic, Proof, Relations, Functions, Fields and Sums\par}\vfill
+Definitions, theorems, proofs and exercises\par\vspace{8mm}
+December 2026\par
+\end{titlingpage}
+\frontmatter\tableofcontents*
+
+\chapter*{About this module}\addcontentsline{toc}{chapter}{About this module}\markboth{About this module}{About this module}
+This module collects the basic language of mathematics: sets, logic and quantifiers, methods of proof and induction, relations and partitions, functions, complex numbers and fields, and the notation for sums and products. It is self-contained and assumes only school mathematics. Its sections are numbered 0.1--0.7; the exercises and the Mathematica notebooks carry the same numbers. Answers and hints for the exercises are collected at the end.
+
+Every section ends with exercises in three groups: A (practice), B (proofs) and C (challenges).
+
+\chapter*{Using the Mathematica notebooks}\addcontentsline{toc}{chapter}{Using the Mathematica notebooks}\markboth{Using the Mathematica notebooks}{Using the Mathematica notebooks}
+The text can be read without a computer. Each section is accompanied by a Mathematica notebook with examples, pictures and interactive panels that illustrate its definitions and examples. The notebooks are optional companions to the text.
+
+\paragraph{Where the notebooks are.} The notebooks are in the subfolder \texttt{programs} of the folder that contains this file. The notebook for Section~0.1 is \texttt{programs/C0S1\_SetsAndProducts.nb}; in the text it is called \emph{Notebook~0.1}. In general, Notebook~$0.s$ accompanies Section~$0.s$.
+
+\paragraph{How they are referred to.} A framed note such as
+\notebookref{0.1}{Chapter00}{C0S1_SetsAndProducts.nb}{\S3: a Venn diagram of the four regions. Computer Exercises.}
+follows an example that the notebook illustrates; \S3 is the section of the notebook. In many PDF readers a click on the file name opens the notebook (in the version of these notes on the website, it downloads the notebook). At the end of the exercises of each section, a line \emph{Computer Exercises} links to the notebook of that section.
+
+\paragraph{Computer Exercises.} In the notebook, each computer exercise follows the example it belongs to. Inside the notebooks the computer exercises are labelled M0.1.1, M0.1.2, \dots\ (M for Mathematica), so that they are never confused with the exercises of the text, which are numbered 0.1.1, 0.1.2, \dots. The computer exercises complement the exercises of the text; they ask the reader to experiment, to observe and then to explain the observation mathematically.
+
+\paragraph{How to use a notebook.} Open it in Mathematica and choose \emph{Evaluation \textgreater\ Evaluate Notebook}, or evaluate the input cells one by one with Shift+Enter. Every notebook is self-contained, and its definitions do not affect other notebooks. The interactive panels respond to sliders, buttons and points dragged with the mouse. All code uses ordinary built-in Mathematica functions, so it can be read and changed freely.
+
+\section*{Mathematics and Mathematica}
+Mathematica is not mathematical notation. It is a programming language with objects of its own, and several of them look like mathematical objects while behaving differently. The mathematical definitions of the text are always the authority; a notebook only represents them. Reading a notebook therefore requires a translation in both directions, and the most important points are collected here. In the notebooks, a framed note \emph{Mathematics vs Mathematica} marks the place where such a difference first matters.
+
+\paragraph{Sets and lists.} In mathematics a set is determined by its elements alone, so $\{1,2,2\}=\{1,2\}=\{2,1\}$; we normally list each element once (Section~\ref{sec:sets}). Mathematica has no finite sets as such. Its basic object is the \emph{list}, written with the same braces, which keeps order and repetition: as lists, \texttt{\{1, 2, 2\}}, \texttt{\{1, 2\}} and \texttt{\{2, 1\}} are three different objects. A finite set is represented by a list without repetitions, usually sorted; \texttt{Union} produces this representative, and functions such as \texttt{Union}, \texttt{Intersection}, \texttt{Complement} and \texttt{SubsetQ} treat lists as sets.
+
+\paragraph{Tuples and lists.} The same braces also represent ordered pairs and tuples: the pair $(a,b)$ is the list \texttt{\{a, b\}}. Whether a list stands for a set or for a tuple is decided by the reader, not by Mathematica. For tuples, order and repetition matter, exactly as for lists.
+
+\paragraph{Functions.} A mathematical function $f\colon A\to B$ includes its domain and codomain. A definition such as \texttt{f[x\_] := x\^{}2} is only a rule: Mathematica records no domain and no codomain, and will apply the rule to any input. Statements such as ``$f$ is injective'' or ``$f$ is surjective'' make sense only after we fix a domain and a codomain ourselves, as the notebooks do with explicit finite lists.
+
+\paragraph{The sign of equality.} In mathematics, $a=b$ is a statement. In Mathematica, \texttt{a = b} assigns a value, \texttt{f[x\_] := \dots} defines a rule, and \texttt{a == b} is the test that returns \texttt{True} or \texttt{False}.
+
+\paragraph{Numbers.} Inputs such as \texttt{1/3} and \texttt{Sqrt[2]} are exact, and so are the results computed from them. A decimal such as \texttt{0.333} is an approximation with a limited number of digits, not the real number $1/3$. The complex unit $i$ is written \texttt{I}. The examples of the text use exact input.
+
+\paragraph{Residues and finite fields.} \texttt{Mod[a, m]} returns a \emph{representative} in $\{0,\dots,m-1\}$, not the residue class $a+m\mathbb Z$ itself. To compute in $\mathbb Z/m\mathbb Z$ or $\mathbb F_p$ we reduce with \texttt{Mod} after each operation; ordinary integer arithmetic knows nothing about the modulus.
+
+\paragraph{Computation and proof.} \texttt{AllTrue} and \texttt{AnyTrue} check a statement on a finite list of cases. A computation can therefore prove a statement about a finite set, and can refute a universal statement by producing one counterexample. A universal statement about an infinite set, such as all integers, is \emph{not} proved by checking many cases: pictures and tables suggest and illustrate, while proofs establish.
+
+\paragraph{Indices.} Mathematica counts positions from 1: the entry $x_i$ of a list \texttt{x} is \texttt{x[[i]]}. In a sum such as \texttt{Sum[a[k], \{k, 1, n\}]} the index \texttt{k} is a bound variable, exactly as in $\sum_{k=1}^n a_k$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\textbf{In mathematics} & \textbf{In Mathematica} & \textbf{What to keep in mind}\\\hline
+a set $\{1,2\}$ & a list \texttt{\{1, 2\}} & lists keep order and repetition; \texttt{Union} gives the set\\
+a pair $(a,b)$ & a list \texttt{\{a, b\}} & the same braces as for sets\\
+$f\colon A\to B$ & \texttt{f[x\_] := \dots} & no domain or codomain is recorded\\
+$a=b$ as a statement & \texttt{=}, \texttt{:=}, \texttt{==} & assign, define, test\\
+$\sqrt2$, $1/3$ & \texttt{Sqrt[2]}, \texttt{1/3}; not \texttt{0.333} & exact versus approximate\\
+the class of $a$ in $\mathbb Z/m\mathbb Z$ & \texttt{Mod[a, m]} & a representative; reduce after each step\\
+$\forall$, $\exists$ & \texttt{AllTrue}, \texttt{AnyTrue} & finitely many cases only; no proof for infinite sets\\
+$x_i$ & \texttt{x[[i]]} & positions are counted from 1\\
+\end{tabularx}
+\end{center}
+
+\mainmatter
+\setcounter{chapter}{-1}
+\chapter{Basic Mathematical Concepts}\label{ch:chapter0}
+
+Mathematics is written in a precise language. Its objects are \emph{sets}, \emph{relations} and \emph{functions}; its definitions are statements with \emph{quantifiers}; and almost every important theorem is proved by one of a handful of standard \emph{methods of proof}. This module collects that language in one place: sets, logic and quantifiers, methods of proof and induction, relations and partitions, functions, number systems and fields, and the notation for sums and products.
+
+The module has two purposes. For a student who meets these ideas for the first time, it explains them slowly, with many examples and with the mistakes that beginners usually make. For a student who has seen them before, it fixes a careful notation and contains enough harder material (indexed families, well-definedness, finite fields, double sums) to be worth reading carefully. Every section ends with exercises in three groups:
+\begin{itemize}
+\item[\textbf{A}] \emph{Practice}: computations and direct uses of the definitions;
+\item[\textbf{B}] \emph{Proofs}: standard arguments that every mathematics student should be able to write;
+\item[\textbf{C}] \emph{Challenges}: harder problems, sometimes with a surprising answer.
+\end{itemize}
+Answers and hints for the exercises are given at the end of the module. The Mathematica notebooks of this module, listed in the framed notes, let you experiment with finite examples; remember throughout that an experiment can suggest a theorem or refute a claim, but it cannot prove a statement about infinitely many objects.
+
+\section{Sets, notation and Cartesian products}
+\label{sec:sets}
+
+\subsection*{What a set is}
+A \emph{set} is a collection of objects, called its \emph{elements}, considered as a single object. The only thing that matters about a set is which objects belong to it. We do not develop axiomatic set theory; we use sets in the ordinary way of working mathematicians, with one precaution explained at the end of this section: every set we form is either given explicitly or cut out of a set we already have.
+
+\begin{mydef}{Membership, inclusion and equality}{membership}
+Write \(x\in A\) when \(x\) is an element of \(A\), and \(x\notin A\) otherwise. We say that \(A\) is a \emph{subset} of \(B\), and write \(A\subseteq B\), if every element of \(A\) is an element of \(B\). Two sets are \emph{equal} if they have exactly the same elements. We write \(A\subsetneq B\) (a \emph{proper} subset) when \(A\subseteq B\) and \(A\neq B\).
+\end{mydef}
+
+There are two common ways to describe a set.
+\begin{itemize}
+\item \emph{By listing} its elements between braces: \(\{2,3,5,7\}\) is the set of primes less than ten.
+\item \emph{By a condition} (set-builder notation): \(\{n\in\mathbb Z: n^2<10\}\) is the set of integers whose square is less than ten, namely \(\{-3,-2,-1,0,1,2,3\}\). The part before the colon says where the elements are taken from; the part after it is the condition they must satisfy. The colon is read ``such that''; some books use a vertical bar instead.
+\end{itemize}
+Since only membership matters, the \emph{order} of the listed elements is irrelevant. We normally list each element once. If an element happens to be listed twice, as can occur when the elements are given by a formula, the set does not change:
+\[
+\{2,5\}=\{5,2\}=\{2,5,5,2\},
+\]
+a set with two elements. Lists in which order and repetition do matter are the tuples and families introduced below (see \emph{Families versus sets}).
+The last set has two elements, not four. A list with dots, such as \(\{1,4,9,\ldots\}\), is acceptable only when the pattern is unmistakable; when in doubt use a condition, here \(\{m\in\mathbb N: m=n^2\text{ for some }n\in\mathbb N\}\). This is usually abbreviated \(\{n^2:n\in\mathbb N\}\), ``the set of all \(n^2\) with \(n\in\mathbb N\)''; in this abbreviated form the part before the colon is an expression, not the set the elements are taken from.
+
+\paragraph{Standard sets.} We write \(\mathbb N=\{1,2,3,\ldots\}\) for the natural numbers, \(\mathbb N_0=\{0,1,2,\ldots\}\), \(\mathbb Z\) for the integers, and \(\mathbb Q,\mathbb R,\mathbb C\) for the rational, real and complex numbers; their algebraic properties are discussed in Section~\ref{sec:scalars}. For integers \(a\le b\) we write \(\{a,\ldots,b\}\) for the integers from \(a\) to \(b\), and for real numbers we use the usual intervals \([a,b]\), \((a,b)\), and so on.
+
+\paragraph{The empty set.} There is exactly one set with no elements, the \emph{empty set} \(\varnothing\). It must not be confused with \(\{\varnothing\}\), which is a set with one element (namely the empty set). A box with an empty box inside is not empty.
+
+\begin{myexam}{Elements versus subsets}{elements-subsets}
+Let \(A=\{1,\{1,2\}\}\). This set has two elements: the number \(1\) and the set \(\{1,2\}\). Hence
+\[
+1\in A,\qquad \{1,2\}\in A,\qquad 2\notin A,\qquad \{1\}\subseteq A,\qquad \{1,2\}\not\subseteq A .
+\]
+The last statement holds because \(2\in\{1,2\}\) but \(2\notin A\). The symbols \(\in\) and \(\subseteq\) answer different questions: ``is this object one of the elements?'' and ``are all elements of this set also elements of that one?''.
+\end{myexam}
+
+\begin{myprp}{Equality by two inclusions}{two-inclusions}
+For sets \(A,B,C\):
+\begin{enumerate}
+\item \(A=B\) if and only if \(A\subseteq B\) and \(B\subseteq A\);
+\item if \(A\subseteq B\) and \(B\subseteq C\), then \(A\subseteq C\);
+\item \(\varnothing\subseteq A\) and \(A\subseteq A\).
+\end{enumerate}
+\end{myprp}
+\begin{proof}
+(a) If \(A=B\) the two inclusions are obvious. Conversely, \(A\subseteq B\) says that every element of \(A\) lies in \(B\), and \(B\subseteq A\) says the reverse; together they say that \(A\) and \(B\) have the same elements.
+\par\noindent(b) If \(x\in A\), then \(x\in B\) because \(A\subseteq B\), and then \(x\in C\) because \(B\subseteq C\).
+\par\noindent(c) To disprove \(\varnothing\subseteq A\) we would need an element of \(\varnothing\) that is not in \(A\); there is no element of \(\varnothing\) at all. The inclusion \(A\subseteq A\) is clear.
+\end{proof}
+
+Part (a) is the standard method for proving that two sets are equal: take an arbitrary element of the first set and show that it belongs to the second, and then do the same in the other direction. We shall use it constantly, for example to show that two descriptions of the solution set of an equation agree.
+
+\subsection*{Operations on sets}
+
+\begin{mydef}{Union, intersection, difference, complement}{operations}
+For sets \(A\) and \(B\) define
+\begin{gather*}
+A\cup B=\{x:x\in A\text{ or }x\in B\},\qquad A\cap B=\{x:x\in A\text{ and }x\in B\},\\
+A\setminus B=\{x\in A:x\notin B\}.
+\end{gather*}
+These are the \emph{union}, \emph{intersection} and \emph{difference}. 
+\\
+The sets are \emph{disjoint} if \(A\cap B=\varnothing\). When all sets under discussion are subsets of a fixed set \(U\) (the \emph{universe}), the \emph{complement} of \(A\) is \(A^c=U\setminus A\). The \emph{symmetric difference} is \(A\,\triangle\,B=(A\setminus B)\cup(B\setminus A)\).
+\end{mydef}
+
+The word ``or'' in the definition of the union is \emph{inclusive}: an element of both sets belongs to the union. A complement always depends on the universe: the complement of \(\{1\}\) is \(\{2\}\) in \(U=\{1,2\}\) but \(\mathbb R\setminus\{1\}\) in \(U=\mathbb R\).
+
+\begin{myexam}{A finite universe split into regions}{set-regions}
+Take \(U=\{0,1,\ldots,9\}\), \(A=\{0,2,4,6,8\}\) (the even numbers) and \(B=\{0,1,4,9\}\) (the squares). Then
+\begin{gather*}
+A\cup B=\{0,1,2,4,6,8,9\},\qquad A\cap B=\{0,4\},\\
+A\setminus B=\{2,6,8\},\qquad B\setminus A=\{1,9\},\qquad (A\cup B)^c=\{3,5,7\}.
+\end{gather*}
+Every element of \(U\) lies in exactly one of the four \emph{regions} ``only \(A\)'', ``both'', ``only \(B\)'', ``neither'': \(\{2,6,8\}\), \(\{0,4\}\), \(\{1,9\}\), \(\{3,5,7\}\). A Venn diagram is simply a picture of these four regions. The symmetric difference \(A\triangle B=\{1,2,6,8,9\}\) is the union of the two ``only'' regions.
+\end{myexam}
+\notebookref{0.1}{Chapter00}{C0S1_SetsAndProducts.nb}{\S\S3--4: a Venn diagram of the four regions, with $A$ and $B$ chosen interactively; pictures of the set operations and of De Morgan\textquotesingle s law. Computer Exercises.}
+
+\begin{mytheo}{Laws of set algebra}{set-laws}
+For subsets \(A,B,C\) of a universe \(U\):
+\begin{enumerate}
+\item \emph{commutativity and associativity:} \(A\cup B=B\cup A\), \(A\cap B=B\cap A\), \((A\cup B)\cup C=A\cup(B\cup C)\), \((A\cap B)\cap C=A\cap(B\cap C)\);
+\item \emph{distributivity:} \(A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\) and \(A\cup(B\cap C)=(A\cup B)\cap(A\cup C)\);
+\item \emph{De Morgan's laws:} \((A\cup B)^c=A^c\cap B^c\) and \((A\cap B)^c=A^c\cup B^c\);
+\item \((A^c)^c=A\), \(A\cup A^c=U\), \(A\cap A^c=\varnothing\), and \(A\setminus B=A\cap B^c\).
+\end{enumerate}
+\end{mytheo}
+\begin{proof}
+Each law is proved by following one element. We give two cases in detail; the others are Exercise~\ref{ex:setlaws-rest}.
+
+\emph{First distributive law.} Let \(x\in A\cap(B\cup C)\). Then \(x\in A\), and \(x\in B\) or \(x\in C\). In the first case \(x\in A\cap B\), in the second \(x\in A\cap C\); either way \(x\) lies in the right-hand side. Conversely, if \(x\in(A\cap B)\cup(A\cap C)\), then in either case \(x\in A\), and \(x\) lies in \(B\) or in \(C\), hence in \(B\cup C\). By Proposition~\ref{po:two-inclusions} the sets are equal.
+
+\emph{First De Morgan law.} For \(x\in U\): \(x\in(A\cup B)^c\) means that \(x\) is not in \(A\cup B\), that is, \(x\) is neither in \(A\) nor in \(B\); this means \(x\in A^c\) and \(x\in B^c\), that is, \(x\in A^c\cap B^c\). Every step is an equivalence, so both inclusions are proved at once.
+\end{proof}
+
+The proof of De Morgan's law used a chain of \emph{equivalent} statements (``means that''). This is efficient, but it is correct only if every step can be read in both directions. If you are not sure, prove the two inclusions separately.
+
+\begin{myrem}{A common mistake}{set-mistake}
+Laws of set algebra cannot be proved by drawing one Venn diagram, and they cannot be \emph{disproved} by an unlucky drawing either. A diagram is a good guide, but the proof is the element-chasing argument. On the other hand, to show that a proposed identity is \emph{false}, a single concrete example suffices: \(A\setminus(B\setminus C)=(A\setminus B)\setminus C\) fails for \(A=B=C=\{1\}\), since the left side is \(\{1\}\) and the right side is \(\varnothing\).
+\end{myrem}
+
+\subsection*{Indexed families of sets}
+Often we have many sets \(A_1,A_2,\ldots,A_n\), or even one set \(A_i\) for every element \(i\) of some \emph{index set} \(I\). Such a collection is written \((A_i)_{i\in I}\) and called an \emph{indexed family}. Its union and intersection are
+\begin{align*}
+\bigcup_{i\in I}A_i&=\{x: x\in A_i\text{ for at least one }i\in I\},\\
+\bigcap_{i\in I}A_i&=\{x\in U: x\in A_i\text{ for every }i\in I\}.
+\end{align*}
+For \(I=\{1,\ldots,n\}\) we also write \(A_1\cup\cdots\cup A_n\) and \(A_1\cap\cdots\cap A_n\).
+
+\begin{myexam}{Infinite families of intervals}{interval-families}
+For \(n\in\mathbb N\) let \(A_n=[0,1/n]\) and \(B_n=(0,1/n)\). Then
+\[
+\bigcap_{n\in\mathbb N}A_n=\{0\},\qquad \bigcap_{n\in\mathbb N}B_n=\varnothing,\qquad \bigcup_{n\in\mathbb N}A_n=[0,1].
+\]
+For the second equality: a number \(x\) in every \(B_n\) would satisfy \(0<x<1/n\) for every \(n\); but for \(n>1/x\) this fails. Each \(B_n\) is nonempty and \(B_1\supseteq B_2\supseteq\cdots\), yet the intersection is empty. Infinite families can behave differently from finite ones: the intersection of finitely many of the \(B_n\) is never empty.
+\end{myexam}
+
+For the \emph{empty} index set \(I=\varnothing\), the condition ``for at least one \(i\in I\)'' can never be met, so the union is \(\varnothing\); the condition ``for every \(i\in I\)'' is met by every \(x\) (there is nothing to check), so the intersection is the whole universe \(U\). These conventions look strange at first; Section~\ref{sec:logic} explains why they are forced.
+
+\subsection*{Ordered pairs, Cartesian products and power sets}
+
+\begin{mydef}{Cartesian product and power set}{products}
+An \emph{ordered pair} \((a,b)\) is determined by its first and second entries: \((a,b)=(c,d)\) exactly when \(a=c\) and \(b=d\). The \emph{Cartesian product} of \(A\) and \(B\) is
+\[
+A\times B=\{(a,b):a\in A,\ b\in B\}.
+\]
+More generally \(A_1\times\cdots\times A_n\) is the set of \emph{\(n\)-tuples} \((a_1,\ldots,a_n)\) with \(a_i\in A_i\), and \(A^n=A\times\cdots\times A\) (\(n\) factors). The \emph{power set} of \(A\) is the set of all subsets of \(A\):
+\[
+\mathcal P(A)=\{S:S\subseteq A\}.
+\]
+\end{mydef}
+
+Pairs remember order and repetition; sets do not:
+\begin{gather*}
+(2,5)\neq(5,2),\qquad(2,2)\text{ has two entries};\\
+\text{but}\qquad\{2,5\}=\{5,2\},\qquad\{2,2\}=\{2\}.
+\end{gather*}
+This distinction is fundamental. The point \((1,2,2)\in\mathbb R^3\) has three coordinates, two of which happen to be equal; the set \(\{1,2,2\}\) has two elements. The plane \(\mathbb R^2=\mathbb R\times\mathbb R\) is the product of the real line with itself, and a point of the plane is an ordered pair of real numbers.
+
+\begin{myexam}{A small product and a power set}{product-example}
+Let \(A=\{r,s\}\) and \(B=\{0,1,2\}\). Then
+\begin{align*}
+A\times B&=\{(r,0),(r,1),(r,2),(s,0),(s,1),(s,2)\},\\
+B\times A&=\{(0,r),(1,r),(2,r),(0,s),(1,s),(2,s)\},
+\end{align*}
+so \(A\times B\neq B\times A\), although both have six elements. The power set of \(A\) is \(\mathcal P(A)=\{\varnothing,\{r\},\{s\},\{r,s\}\}\). Note that \(\mathcal P(\varnothing)=\{\varnothing\}\) has one element, and that \(A\times\varnothing=\varnothing\): a pair needs a second entry, and \(\varnothing\) offers none.
+\end{myexam}
+\notebookref{0.1}{Chapter00}{C0S1_SetsAndProducts.nb}{\S\S5--6: products as grids of points, and all subsets of a small set as a diagram. Computer Exercises.}
+
+\subsection*{Counting finite sets}
+For a finite set \(A\) we write \(|A|\) for the number of its elements (its \emph{cardinality}).
+
+\begin{myprp}{Counting rules}{finite-counts}
+Let \(A\) and \(B\) be finite sets.
+\begin{enumerate}
+\item If \(A\) and \(B\) are disjoint, \(|A\cup B|=|A|+|B|\).
+\item In general, \(|A\cup B|=|A|+|B|-|A\cap B|\) (\emph{inclusion--exclusion}).
+\item \(|A\times B|=|A|\,|B|\), and more generally \(|A_1\times\cdots\times A_n|=|A_1|\cdots|A_n|\).
+\item If \(|A|=n\), then \(|\mathcal P(A)|=2^n\).
+\end{enumerate}
+\end{myprp}
+\begin{proof}
+(a) Counting the elements of \(A\) and then those of \(B\) counts each element of the union exactly once, because no element is in both.
+\par\noindent(b) Write \(A\cup B\) as the disjoint union of \(A\setminus B\), \(A\cap B\) and \(B\setminus A\). By (a), \(|A|=|A\setminus B|+|A\cap B|\) and \(|B|=|B\setminus A|+|A\cap B|\), so
+\(|A\cup B|=|A\setminus B|+|A\cap B|+|B\setminus A|=|A|+|B|-|A\cap B|\).
+\par\noindent(c) For each of the \(|A|\) choices of a first entry there are \(|B|\) choices of a second, and different choices give different pairs. The general case follows in the same way (or by induction, Section~\ref{sec:proof}).
+\par\noindent(d) A subset \(S\) of \(A=\{a_1,\ldots,a_n\}\) is determined by \(n\) independent yes/no decisions, ``is \(a_i\) in \(S\)?''. There are \(2\cdot2\cdots2=2^n\) ways to make these decisions. For \(n=0\) the only subset is \(\varnothing\), and \(2^0=1\).
+\end{proof}
+
+\begin{myexam}{Inclusion--exclusion in practice}{incl-excl}
+How many integers in \(\{1,\ldots,100\}\) are divisible by \(2\) or by \(3\)? Let \(A\) be the multiples of \(2\) and \(B\) the multiples of \(3\). Then \(|A|=50\), \(|B|=33\), and \(A\cap B\) is the set of multiples of \(6\), with \(|A\cap B|=16\). Hence \(|A\cup B|=50+33-16=67\), and \(33\) numbers are divisible by neither. Simply adding \(50+33\) would count the multiples of \(6\) twice.
+\end{myexam}
+
+\subsection*{From conditions to solution sets}
+Let \(U\) be a universe and let \(P(u)\), \(Q(u)\) be conditions on its elements. Write \(S_P=\{u\in U:P(u)\}\) for the set where \(P\) holds. Then
+\[
+S_{P\text{ and }Q}=S_P\cap S_Q,\qquad S_{P\text{ or }Q}=S_P\cup S_Q,\qquad S_{\text{not }P}=(S_P)^c .
+\]
+This simple observation is the bridge between logic and sets. The solution set of a \emph{system} of equations, which asks for all equations to hold at once, is the intersection of the solution sets of the single equations. An equation such as \(xy=0\), which holds if \(x=0\) or \(y=0\), has as solution set in \(\mathbb R^2\) the union of the two coordinate axes.
+\notebookref{0.1}{Chapter00}{C0S1_SetsAndProducts.nb}{\S7: the solution set of two equations on a grid of points, interactively. Computer Exercises.}
+
+\subsection*{Families versus sets}
+More generally, a \emph{family} \((x_i)_{i\in I}\) of elements of a set \(X\), indexed by a set \(I\), assigns an element \(x_i\in X\) to every index \(i\in I\); the same element may be assigned to several indices. For \(I=\{1,\ldots,n\}\) a family is the same thing as an \(n\)-tuple \((x_1,\ldots,x_n)\in X^n\). (In Section~\ref{sec:functions} we shall see that a family is simply a function \(I\to X\).) An indexed family remembers positions; a set does not. The family \((a_1,a_2,a_3)=(5,7,5)\) has three positions, the first and third carrying the same value; the set of its values is \(\{5,7\}\). This matters whenever repetitions carry information: the roots of \((x-1)^2(x-2)\), listed with their multiplicities, form the family \((1,1,2)\), while the set of roots is \(\{1,2\}\).
+
+\subsection*{Going further: a word on paradoxes}
+One might hope that every condition \(P(x)\) defines a set \(\{x:P(x)\}\). Russell observed that this is impossible. Suppose \(R=\{x: x\notin x\}\) were a set. If \(R\in R\), then \(R\) fails the defining condition, so \(R\notin R\); if \(R\notin R\), then \(R\) satisfies the condition, so \(R\in R\). Either way we reach a contradiction. The way out, used throughout mathematics, is to form sets by a condition only \emph{inside a set already given}: \(\{x\in A:P(x)\}\). All set-builder expressions in this book are of that form, sometimes with \(A\) understood from the context.
+
+\subsection*{Exercises}
+\exgroup{A. Practice}
+\begin{enumerate}[label=\textbf{0.1.\arabic*.},ref=0.1.\arabic*,leftmargin=*,itemsep=4pt,series=exsec]\raggedright
+\item List the elements of \(\{n\in\mathbb Z: -2\le n^3\le 30\}\) and of \(\{x\in\mathbb R:x^2=-1\}\).
+\item Describe by a condition: \(\{3,6,9,12,\ldots\}\); \(\{1,2,4,8,16,\ldots\}\); the set of odd integers.
+\item Explain the differences between \(\varnothing\), \(\{\varnothing\}\), \(\{\{\varnothing\}\}\) and \(\{\varnothing,\{\varnothing\}\}\). Give their cardinalities.
+\item Let \(A=\{1,2,\{1,2\}\}\). Decide which of the following are true: \(1\in A\); \(\{1\}\in A\); \(\{1\}\subseteq A\); \(\{1,2\}\in A\); \(\{1,2\}\subseteq A\); \(\{\{1,2\}\}\subseteq A\); \(\varnothing\in A\); \(\varnothing\subseteq A\).
+\item In \(U=\{0,1,\ldots,11\}\) let \(A\) be the multiples of three and \(B\) the odd numbers. Find \(A\cup B\), \(A\cap B\), \(A\setminus B\), \(B\setminus A\), \(A^c\), \(A\triangle B\), and the four regions of the Venn diagram.
+\item Let \(A=\{a,b,c,d\}\), \(B=\{b,d,e,f\}\), \(C=\{a,f,g\}\). Compute \(A\cap(B\cup C)\), \((A\cap B)\cup C\) and \(A\setminus(B\setminus C)\).
+\item Write down all elements of \(A\times B\times C\) for \(A=\{1\}\), \(B=\{1,2\}\), \(C=\{1,2,3\}\).
+\item List all elements of \(\mathcal P(\{1,2,3\})\). How many of them contain the element \(1\)?
+\item Compute \(\bigcup_{n\in\mathbb N}[1/n,2]\) and \(\bigcap_{n\in\mathbb N}(-1/n,1+1/n)\).
+\item How many integers in \(\{1,\ldots,1000\}\) are divisible by neither \(5\) nor \(7\)?
+\item Sketch in the plane: \([0,1]\times[0,2]\), \(\{0,1\}\times[0,1]\), and the solution set of \(xy=0\) in \(\mathbb R^2\).
+\end{enumerate}
+\exgroup{B. Proofs}
+\begin{enumerate}[resume*=exsec]
+\item\label{ex:setlaws-rest} Prove the parts of Theorem~\ref{th:set-laws} that were not proved in the text.
+\item Prove that the following are equivalent: \(A\subseteq B\); \(A\cap B=A\); \(A\cup B=B\); \(A\setminus B=\varnothing\).
+\item Prove \(A=(A\cap B)\cup(A\setminus B)\), and that the two sets on the right are disjoint.
+\item Prove that \(A\triangle B=(A\cup B)\setminus(A\cap B)\), that \(A\triangle B=\varnothing\) if and only if \(A=B\), and that \(A\triangle(A\triangle B)=B\).
+\item For an indexed family of subsets of \(U\) prove \(\bigl(\bigcup_iA_i\bigr)^c=\bigcap_iA_i^c\) and \(\bigl(\bigcap_iA_i\bigr)^c=\bigcup_iA_i^c\). Check that the conventions for the empty index set are consistent with these laws.
+\item Prove \(A\times(B\cup C)=(A\times B)\cup(A\times C)\) and \(A\times(B\cap C)=(A\times B)\cap(A\times C)\).
+\item Show that \((A\times B)\cup(C\times D)\subseteq(A\cup C)\times(B\cup D)\), and give an example where the inclusion is proper.
+\item If \(C\neq\varnothing\) and \(A\times C=B\times C\), prove that \(A=B\). Why is the hypothesis \(C\neq\varnothing\) needed?
+\item Prove that \(\mathcal P(A)\cap\mathcal P(B)=\mathcal P(A\cap B)\) and \(\mathcal P(A)\cup\mathcal P(B)\subseteq\mathcal P(A\cup B)\). Show that equality holds in the second statement exactly when \(A\subseteq B\) or \(B\subseteq A\).
+\item Prove the inclusion--exclusion formula for three finite sets:
+\(|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|\).
+\item Decide whether \(A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)\) and \(A\setminus(B\cap C)=(A\setminus B)\cap(A\setminus C)\) hold for all sets. Prove the true one and give a counterexample to the false one.
+\end{enumerate}
+\exgroup{C. Challenges}
+\begin{enumerate}[resume*=exsec]
+\item Show that symmetric difference is associative: \((A\triangle B)\triangle C\) equals \(A\triangle(B\triangle C)\). Describe \(A_1\triangle A_2\triangle\cdots\triangle A_n\) in terms of how many of the \(A_i\) contain a given element.
+\item A set \(A\) has \(n\) elements. How many pairs \((S,T)\) of subsets of \(A\) satisfy \(S\subseteq T\)? How many satisfy \(S\cap T=\varnothing\)? (Hint: a pair \((S,T)\) is determined by answering, for every \(x\in A\), the two questions ``is \(x\in S\)?'' and ``is \(x\in T\)?''. Of the four possible answers, how many does the condition allow? Why can the answers for different elements be chosen independently?)
+\item Let \(A_0=\varnothing\) and \(A_{k+1}=A_k\cup\{A_k\}\). Write \(A_1,A_2,A_3\) explicitly, show that \(|A_k|=k\), and show that \(A_j\in A_k\) and \(A_j\subseteq A_k\) whenever \(j<k\).
+\item In a class of 30 students, 18 study French, 14 study German and 11 study Italian; 7 study French and German, 6 French and Italian, 5 German and Italian, and 3 study all three. How many study none of the three languages? Then give a general formula for \(|A_1\cup\cdots\cup A_n|\) and prove it.
+\item Find an infinite family of nonempty subsets \(A_1\supseteq A_2\supseteq\cdots\) of \(\mathbb N\) whose intersection is empty. Can such a family exist if all \(A_n\) are finite?
+\end{enumerate}
+\computerexercises{0.1}{Chapter00}{C0S1_SetsAndProducts.nb}{M0.1.1--M0.1.6}
+
+\section{Statements, logical operations and quantifiers}
+\label{sec:logic}
+
+Mathematical writing consists of statements: definitions, theorems, assumptions and conclusions. To read and write proofs we must know exactly when a compound statement is true. This section introduces the logical operations, the two quantifiers ``for all'' and ``there exists'', and the rules for negating them. The rules are few, but beginners lose many marks by applying them carelessly, especially when several quantifiers occur in one statement.
+
+\subsection*{Statements and logical operations}
+A \emph{statement} is a sentence that is either true or false: ``\(7\) is prime'' (true), ``\(2+2=5\)'' (false). The sentence ``\(x^2=1\)'' is not yet a statement, because its truth depends on \(x\); such a sentence is called a \emph{predicate} or an \emph{open statement}, and we write it \(P(x)\). It becomes a statement when \(x\) is given a value or when \(x\) is bound by a quantifier.
+
+\begin{mydef}{Logical operations}{connectives}
+For statements \(P\) and \(Q\):
+\begin{itemize}
+\item the \emph{negation} \(\neg P\) (``not \(P\)'') is true exactly when \(P\) is false;
+\item the \emph{conjunction} \(P\land Q\) (``\(P\) and \(Q\)'') is true exactly when both are true;
+\item the \emph{disjunction} \(P\lor Q\) (``\(P\) or \(Q\)'') is true when at least one is true;
+\item the \emph{implication} \(P\Rightarrow Q\) (``if \(P\), then \(Q\)'') is false only when \(P\) is true and \(Q\) is false;
+\item the \emph{equivalence} \(P\Leftrightarrow Q\) (``\(P\) if and only if \(Q\)'') is true when \(P\) and \(Q\) have the same truth value.
+\end{itemize}
+\end{mydef}
+
+All five operations are summarized in the truth table:
+\begin{center}
+\begin{tabular}{cc|ccccc}
+\(P\)&\(Q\)&\(\neg P\)&\(P\land Q\)&\(P\lor Q\)&\(P\Rightarrow Q\)&\(P\Leftrightarrow Q\)\\\hline
+\(T\)&\(T\)&\(F\)&\(T\)&\(T\)&\(T\)&\(T\)\\
+\(T\)&\(F\)&\(F\)&\(F\)&\(T\)&\(F\)&\(F\)\\
+\(F\)&\(T\)&\(T\)&\(F\)&\(T\)&\(T\)&\(F\)\\
+\(F\)&\(F\)&\(T\)&\(F\)&\(F\)&\(T\)&\(T\)
+\end{tabular}
+\end{center}
+
+\paragraph{The ``or'' of mathematics is inclusive.} ``\(n\) is even or \(n\) is a square'' is true for \(n=4\). If an exclusive meaning is intended, mathematicians say ``either \ldots\ or \ldots, but not both''.
+
+\paragraph{Implication.} The last two rows of the table say that an implication with a false hypothesis is true. This is not a trick but a necessity. The statement ``for every integer \(n\), if \(n\) is divisible by \(4\), then \(n\) is even'' is a true theorem, and it must remain true when we look at \(n=3\) (false hypothesis, false conclusion) or \(n=6\) (false hypothesis, true conclusion). An implication is a promise about what happens \emph{when} the hypothesis holds; it says nothing otherwise.
+
+There are many ways to say \(P\Rightarrow Q\) in words: \emph{if \(P\) then \(Q\)}; \emph{\(P\) implies \(Q\)}; \emph{\(Q\) whenever \(P\)}; \emph{\(P\) only if \(Q\)}; \emph{\(P\) is sufficient for \(Q\)}; \emph{\(Q\) is necessary for \(P\)}. Being divisible by \(4\) is sufficient for being even; being even is necessary for being divisible by \(4\).
+
+\begin{mydef}{Converse and contrapositive}{converse-def}
+The \emph{converse} of \(P\Rightarrow Q\) is \(Q\Rightarrow P\). The \emph{contrapositive} is \(\neg Q\Rightarrow\neg P\).
+\end{mydef}
+
+\begin{myexam}{A converse with different content}{converse}
+``If \(n\) is divisible by \(4\), then \(n\) is even'' is true. Its converse, ``if \(n\) is even, then \(n\) is divisible by \(4\)'', is false: \(n=2\) is a counterexample. Its contrapositive, ``if \(n\) is odd, then \(n\) is not divisible by \(4\)'', is true, and it says the same thing as the original statement in different words.
+\end{myexam}
+\notebookref{0.2}{Chapter00}{C0S2_LogicAndQuantifiers.nb}{\S3: an implication and its converse on a number line. Computer Exercises.}
+
+Two compound statements are \emph{logically equivalent} if they have the same truth value for every choice of truth values of their components; a statement that is true for every choice is a \emph{tautology}. Both can be checked with a truth table.
+
+\begin{myprp}{Useful logical equivalences}{logical-laws}
+For statements \(P,Q,R\) the following are logically equivalent pairs:
+\begin{enumerate}
+\item \(P\Rightarrow Q\) and \(\neg Q\Rightarrow\neg P\) (contrapositive);
+\item \(P\Rightarrow Q\) and \(\neg P\lor Q\);
+\item \(\neg(P\Rightarrow Q)\) and \(P\land\neg Q\);
+\item \(\neg(P\land Q)\) and \(\neg P\lor\neg Q\); \(\neg(P\lor Q)\) and \(\neg P\land\neg Q\) (De Morgan);
+\item \(P\Leftrightarrow Q\) and \((P\Rightarrow Q)\land(Q\Rightarrow P)\);
+\item \(P\land(Q\lor R)\) and \((P\land Q)\lor(P\land R)\); \(P\lor(Q\land R)\) and \((P\lor Q)\land(P\lor R)\).
+\end{enumerate}
+\end{myprp}
+\begin{proof}
+Each pair has the same column in a truth table. For example, \(P\Rightarrow Q\), \(\neg Q\Rightarrow\neg P\) and \(\neg P\lor Q\) are all false in the single row \(P=T\), \(Q=F\), and true in the other three rows; this proves (a) and (b), and (c) follows by negating (b) and applying De Morgan. The remaining parts are left as Exercise~\ref{ex:logic-tables}.
+\end{proof}
+\notebookref{0.2}{Chapter00}{C0S2_LogicAndQuantifiers.nb}{\S\S1--2: truth tables, the truth values of $P$ and $Q$ set with switches, and equivalences checked by computer. Computer Exercises.}
+
+Part (c) is worth remembering: \emph{the negation of an implication is not an implication}. ``It is not true that if \(n\) is even then \(n\) is divisible by \(4\)'' means ``there is a case where \(n\) is even and \(n\) is not divisible by \(4\)''. The parallel between (d) and De Morgan's laws for sets in Theorem~\ref{th:set-laws} is no coincidence: by the dictionary at the end of Section~\ref{sec:sets}, ``and'' corresponds to intersection, ``or'' to union and ``not'' to complement.
+
+\subsection*{Quantifiers}
+
+\begin{mydef}{Quantifiers}{quantifiers}
+Let \(P(x)\) be a predicate whose variable ranges over a set \(A\).
+\begin{itemize}
+\item \(\forall x\in A:\ P(x)\) (``for all \(x\) in \(A\), \(P(x)\)'') is true when \(P(x)\) is true for every element \(x\) of \(A\);
+\item \(\exists x\in A:\ P(x)\) (``there exists \(x\) in \(A\) such that \(P(x)\)'') is true when \(P(x)\) is true for at least one element of \(A\);
+\item \(\exists!\,x\in A:\ P(x)\) (``there exists a unique \(x\)'') is true when \(P(x)\) holds for exactly one element of \(A\).
+\end{itemize}
+The variable \(x\) is \emph{bound} by the quantifier: \(\forall x\in A:P(x)\) and \(\forall t\in A:P(t)\) are the same statement.
+\end{mydef}
+
+The set \(A\) is an essential part of a quantified statement. ``\(\exists x: x^2=2\)'' is true in \(\mathbb R\) and false in \(\mathbb Q\); ``\(\forall x: x^2\ge0\)'' is true in \(\mathbb R\) but fails in \(\mathbb C\): for \(x=i\) we get \(x^2=-1\), and in general the inequality \(x^2\ge0\) has no meaning for a non-real \(x^2\), because \(\mathbb C\) has no order (Exercise~0.6.18). When the set is not written, it must be clear from the context.
+
+\paragraph{Empty domains.} If \(A=\varnothing\), then \(\forall x\in A:P(x)\) is true (there is no \(x\) to check; such a statement is called \emph{vacuously true}) and \(\exists x\in A:P(x)\) is false. This explains the conventions \(\bigcap_{i\in\varnothing}A_i=U\) and \(\bigcup_{i\in\varnothing}A_i=\varnothing\) of Section~\ref{sec:sets}.
+
+\paragraph{Proving and disproving.} The four basic tasks are:
+\begin{center}
+\begin{tabular}{p{0.38\linewidth}|p{0.52\linewidth}}
+to prove \(\forall x\in A:P(x)\) & take an \emph{arbitrary} \(x\in A\) and show \(P(x)\)\\
+to disprove \(\forall x\in A:P(x)\) & find \emph{one} \(x\in A\) with \(\neg P(x)\) (a \emph{counterexample})\\
+to prove \(\exists x\in A:P(x)\) & find (or construct) one \(x\in A\) with \(P(x)\) (a \emph{witness})\\
+to disprove \(\exists x\in A:P(x)\) & show \(\neg P(x)\) for an arbitrary \(x\in A\)
+\end{tabular}
+\end{center}
+Checking examples, however many, never proves a ``for all'' statement over an infinite set; a single counterexample always disproves it.
+
+\begin{mytheo}{Negating quantifiers}{negation}
+For a predicate \(P(x)\) on a set \(A\),
+\begin{align*}
+\neg\bigl(\forall x\in A:P(x)\bigr)&\Leftrightarrow\exists x\in A:\neg P(x),\\
+\neg\bigl(\exists x\in A:P(x)\bigr)&\Leftrightarrow\forall x\in A:\neg P(x).
+\end{align*}
+\end{mytheo}
+\begin{proof}
+``\(P(x)\) holds for every \(x\)'' is false exactly when there is at least one \(x\) for which \(P(x)\) fails. ``Some \(x\) satisfies \(P\)'' is false exactly when every \(x\) fails \(P\).
+\end{proof}
+
+To negate a statement with several quantifiers, move the negation from left to right: every \(\forall\) becomes \(\exists\), every \(\exists\) becomes \(\forall\), and the inner predicate is negated, with the rules of Proposition~\ref{po:logical-laws}.
+
+\begin{myexam}{Negating a definition}{negating-definition}
+A function \(f:\mathbb R\to\mathbb R\) is \emph{bounded} if
+\[
+\exists M\in\mathbb R\ \forall x\in\mathbb R:\ |f(x)|\le M .
+\]
+So \(f\) is \emph{unbounded} if
+\[
+\forall M\in\mathbb R\ \exists x\in\mathbb R:\ |f(x)|>M,
+\]
+that is, no proposed bound works. The function \(f(x)=x\) is unbounded: given \(M\), the input \(x=|M|+1\) gives \(|f(x)|>M\). Notice that the witness \(x\) depends on \(M\).
+\end{myexam}
+
+\subsection*{The order of quantifiers}
+Quantifiers of the same kind may be exchanged: \(\forall x\forall y\) means the same as \(\forall y\forall x\), and \(\exists x\exists y\) the same as \(\exists y\exists x\). Quantifiers of \emph{different} kinds may not.
+
+\begin{myexam}{A witness depending on its input}{quantifier-order}
+Compare, for integers,
+\[
+\text{(i)}\quad \forall x\in\mathbb Z\ \exists y\in\mathbb Z:\ x+y=0,\qquad
+\text{(ii)}\quad \exists y\in\mathbb Z\ \forall x\in\mathbb Z:\ x+y=0 .
+\]
+Statement (i) is true: for each \(x\), take \(y=-x\). Here \(y\) may depend on \(x\). Statement (ii) is false: it asks for one \(y\) that works for all \(x\) simultaneously; taking \(x=0\) forces \(y=0\), and then \(x=1\) gives \(1+0\neq0\). In general \(\exists y\forall x\) implies \(\forall x\exists y\), but not conversely.
+\end{myexam}
+\notebookref{0.2}{Chapter00}{C0S2_LogicAndQuantifiers.nb}{\S4: the order of quantifiers, seen in tables of a predicate \(P(x,y)\) in two variables. Computer Exercises.}
+
+\begin{myexam}{One counterexample settles a universal claim}{square-counterexample}
+Claim: ``for every real \(x\), if \(x^2>4\) then \(x>2\).'' The negation is ``there is a real \(x\) with \(x^2>4\) and \(x\le2\)''. The number \(x=-3\) is such an \(x\), so the claim is false. The corrected statement is ``if \(x^2>4\), then \(x>2\) or \(x<-2\)''.
+\end{myexam}
+\notebookref{0.2}{Chapter00}{C0S2_LogicAndQuantifiers.nb}{\S5: a picture of all counterexamples in a finite range. Computer Exercises.}
+
+\subsection*{Existence and uniqueness}
+The statement \(\exists!\,x\in A:P(x)\) contains two claims, and a proof of it usually has two parts:
+\begin{itemize}
+\item \emph{existence}: some \(x\in A\) satisfies \(P(x)\);
+\item \emph{uniqueness}: if \(x,x'\in A\) both satisfy \(P\), then \(x=x'\).
+\end{itemize}
+For example, every real number \(a\) has a unique additive inverse: \(-a\) exists, and if \(a+b=0=a+b'\), then \(b=b+(a+b')=(b+a)+b'=b'\). Mathematics is full of existence-and-uniqueness theorems: division with remainder gives exactly one quotient and one remainder (Theorem~\ref{th:division}), every integer \(n\ge2\) is a product of primes in exactly one way up to the order of the factors, and in a field the equation \(ax=b\) with \(a\neq0\) has exactly one solution (Section~\ref{sec:scalars}).
+
+\subsection*{Reading a theorem before using it}
+Before you use or test a statement, identify its parts: the objects and the sets they range over; the hypotheses; the conclusion; and the order of the quantifiers. Many mistakes come from omitting one of these. For example, ``every nonzero real number has a multiplicative inverse'' is the statement
+\[
+\forall a\in\mathbb R:\ \bigl(a\neq0\Rightarrow\exists b\in\mathbb R:\ ab=1\bigr),
+\]
+in which the inverse \(b\) depends on \(a\), and the hypothesis \(a\neq0\) cannot be dropped. In the same way, many definitions hide a quantifier: ``the integer \(n>1\) is prime'' means ``\emph{for all} positive integers \(a,b\), if \(n=ab\) then \(a=1\) or \(b=1\)''.
+
+\subsection*{Exercises}
+\exgroup{A. Practice}
+\begin{enumerate}[label=\textbf{0.2.\arabic*.},ref=0.2.\arabic*,leftmargin=*,itemsep=4pt,series=exsec]\raggedright
+\item Which of the following are statements? For those that are, decide whether they are true. (a) \(17\) is prime. (b) \(x+1=3\). (c) Every integer is even or odd. (d) \(\exists x\in\mathbb N: x+1=0\).
+\item Write the truth tables of \(P\Rightarrow(Q\Rightarrow P)\) and \((P\Rightarrow Q)\Rightarrow P\). Which is a tautology?
+\item Write the converse and the contrapositive of: ``If an integer is divisible by \(6\), then it is even.'' Which of the three statements are equivalent?
+\item Rewrite with ``if \ldots\ then'': (a) Being a square is necessary for being a perfect fourth power. (b) \(n\) is prime only if \(n\neq1\). (c) Continuity is sufficient for integrability on \([0,1]\).
+\item Negate, without using the word ``not'' in front of the whole sentence: (a) Every student passed the exam. (b) Some prime is even. (c) For every \(\varepsilon>0\) there is \(\delta>0\) with \(\delta<\varepsilon\). (d) If it rains, then the match is cancelled.
+\item Decide which are true, with \(x,y\) ranging over \(\mathbb R\): (a) \(\forall x\exists y:y^2=x\); (b) \(\forall x\exists y:y=x^2\); (c) \(\exists y\forall x:xy=0\); (d) \(\exists x\forall y:x\le y^2\); (e) \(\forall y\exists x:x>y^2\).
+\item Repeat the previous exercise with \(x,y\) ranging over \(\mathbb N\), and then over \(\mathbb C\) for (a).
+\item Find a counterexample: ``for all real \(a,b\), if \(a^2=b^2\) then \(a=b\)''; ``every odd number greater than \(1\) is prime''; ``for all sets \(A,B\), \(A\setminus B=B\setminus A\)''.
+\item Write in symbols, then negate: ``\(f\) is increasing on \(\mathbb R\)'', i.e. for all \(x<y\) we have \(f(x)\le f(y)\).
+\item Is \(\exists!\,x\in\mathbb R:x^2=x\) true? Is \(\exists!\,x\in\mathbb R:x^3=x\)? Is \(\exists!\,x\in\mathbb N:x^2=x\)?
+\end{enumerate}
+\exgroup{B. Proofs}
+\begin{enumerate}[resume*=exsec]
+\item\label{ex:logic-tables} Prove the remaining parts of Proposition~\ref{po:logical-laws} with truth tables.
+\item Show that \((P\Rightarrow Q)\land(Q\Rightarrow R)\) implies \(P\Rightarrow R\), and that \(P\Rightarrow(Q\lor R)\) is equivalent to \((P\land\neg Q)\Rightarrow R\). Explain why the second equivalence is the logical form of a ``proof by cases''.
+\item Show that \(\exists x\forall y:P(x,y)\) implies \(\forall y\exists x:P(x,y)\), and give a predicate on \(\mathbb N\times\mathbb N\) for which the converse fails.
+\item Prove that \(\forall x:(P(x)\land Q(x))\) is equivalent to \((\forall x:P(x))\land(\forall x:Q(x))\). Show by an example that the analogous statement for \(\forall\) and \(\lor\) is false. State and prove the corresponding facts for \(\exists\).
+\item A sequence \((a_n)\) of reals \emph{converges to \(0\)} if \(\forall\varepsilon>0\ \exists N\in\mathbb N\ \forall n\ge N:\ |a_n|<\varepsilon\). Write the negation, and use it to show that \(a_n=(-1)^n\) does not converge to \(0\).
+\item Prove that ``\(\exists!\,x\in A:P(x)\)'' is equivalent to ``\(\exists x\in A:\bigl(P(x)\land\forall y\in A:(P(y)\Rightarrow y=x)\bigr)\)''.
+\item Use the last paragraph of the section to write ``the integer \(n>1\) is not prime'' as a statement with quantifiers, without the word ``not''.
+\end{enumerate}
+\exgroup{C. Challenges}
+\begin{enumerate}[resume*=exsec]
+\item Show that every truth table in two variables \(P,Q\) is the truth table of some expression built from \(P,Q\) using only \(\neg\) and \(\land\). Then show that the single operation \(P\uparrow Q=\neg(P\land Q)\) (``nand'') suffices.
+\item How many logically different statements in two variables \(P,Q\) are there? In \(n\) variables?
+\item On an island, knights always tell the truth and knaves always lie. \(A\) says: ``If I am a knight, then \(B\) is a knave.'' Determine \(A\) and \(B\). Formalize your reasoning with truth tables.
+\item A function \(f:\mathbb R\to\mathbb R\) is \emph{continuous at \(a\)} if \(\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ |x-a|<\delta\Rightarrow|f(x)-f(a)|<\varepsilon\). It is \emph{uniformly continuous} if \(\forall\varepsilon>0\ \exists\delta>0\ \forall a\ \forall x:\ |x-a|<\delta\Rightarrow|f(x)-f(a)|<\varepsilon\). Explain the difference using the order of quantifiers, and show that \(f(x)=x^2\) is continuous at every point but not uniformly continuous.
+\end{enumerate}
+\computerexercises{0.2}{Chapter00}{C0S2_LogicAndQuantifiers.nb}{M0.2.1--M0.2.5}
+
+\section{Methods of proof and induction}
+\label{sec:proof}
+
+A proof is a finite chain of statements, each of which is an assumption, a definition, a previously proved result, or a logical consequence of earlier statements in the chain, ending with the statement to be proved. There is no single recipe for finding a proof, but almost all proofs in this book use a few standard patterns. Knowing the patterns helps in two ways: it suggests how to start, and it lets the reader see the structure of an argument at a glance.
+
+\subsection*{Direct proof}
+To prove \(P\Rightarrow Q\) directly, assume \(P\) and deduce \(Q\). To prove \(\forall x\in A:P(x)\), let \(x\) be an \emph{arbitrary} element of \(A\) (do not choose a particular one!) and prove \(P(x)\). Before starting, write down the definitions of all terms in the hypothesis and the conclusion; very often the proof consists of connecting the two definitions.
+
+\begin{mydef}{Divisibility, even and odd integers}{parity}
+For integers \(a,b\) we say that \(a\) \emph{divides} \(b\), written \(a\mid b\), if \(b=ak\) for some \(k\in\mathbb Z\). An integer \(n\) is \emph{even} if \(2\mid n\), that is, \(n=2k\) for some \(k\in\mathbb Z\), and \emph{odd} if \(n=2k+1\) for some \(k\in\mathbb Z\). Every integer is either even or odd, and not both.
+\end{mydef}
+
+\begin{myexam}{A direct proof}{direct-proof}
+\emph{Claim.} If \(a\mid b\) and \(b\mid c\), then \(a\mid c\).
+
+\emph{Proof.} By definition there are integers \(k,l\) with \(b=ak\) and \(c=bl\). Then \(c=(ak)l=a(kl)\), and \(kl\in\mathbb Z\), so \(a\mid c\).
+\qed
+
+Notice how the definition of ``divides'' told us both what we may use (the integers \(k,l\)) and what we must produce (an integer \(m\) with \(c=am\)).
+\end{myexam}
+
+\begin{myprp}{Parity of a square}{square-parity}
+For every integer \(n\): \(n\) is even if and only if \(n^2\) is even.
+\end{myprp}
+\begin{proof}
+\((\Rightarrow)\) If \(n=2k\), then \(n^2=2(2k^2)\) is even.
+\((\Leftarrow)\) We prove the contrapositive: if \(n\) is odd, then \(n^2\) is odd. If \(n=2k+1\), then \(n^2=4k^2+4k+1=2(2k^2+2k)+1\) is odd.
+\end{proof}
+
+\subsection*{Contraposition and contradiction}
+\emph{Proof by contraposition} proves \(P\Rightarrow Q\) by proving the equivalent statement \(\neg Q\Rightarrow\neg P\), as in the second half of the proof above. It is useful when \(\neg Q\) gives something concrete to work with (``\(n\) is odd'' gives \(n=2k+1\)) and \(Q\) does not (``\(n^2\) is even'' says little about \(n\) directly).
+
+\emph{Proof by contradiction} assumes that the statement to be proved is false and deduces something impossible, for example a statement together with its negation. Then the assumption cannot hold.
+
+\begin{mytheo}{An irrational real number}{sqrt-two}
+There is no rational number \(r\) with \(r^2=2\). In other words, \(\sqrt2\) is irrational.
+\end{mytheo}
+\begin{proof}
+Suppose, for a contradiction, that \(r^2=2\) with \(r\) rational. Write \(r=p/q\) with integers \(p,q\), \(q\neq0\), and the fraction in lowest terms, so that \(p\) and \(q\) are not both even. From \(p^2=2q^2\), \(p^2\) is even, so \(p\) is even by Proposition~\ref{po:square-parity}; write \(p=2m\). Then \(4m^2=2q^2\), so \(q^2=2m^2\) is even, and \(q\) is even. Thus \(p\) and \(q\) are both even, a contradiction.
+\end{proof}
+\notebookref{0.3}{Chapter00}{C0S3_ProofAndInduction.nb}{\S2: how close a fraction $p/q$ can come to $\sqrt2$. Computer Exercises.}
+
+A computer can confirm that no fraction with denominator below a million squares to \(2\), but only the proof above settles the question for all fractions.
+
+\begin{myrem}{Contraposition or contradiction?}{contra-vs-contra}
+The two methods are related but not identical. In a proof of \(P\Rightarrow Q\) by contraposition we assume \(\neg Q\) and aim at the specific goal \(\neg P\). In a proof by contradiction we assume \(P\) and \(\neg Q\) and are free to aim at \emph{any} contradiction. When a proof by contradiction ends by deducing \(\neg P\), it is really a proof by contraposition, and it is clearer to write it as one.
+\end{myrem}
+
+\subsection*{Proof by cases and the division algorithm}
+If every element of \(A\) falls into one of finitely many cases, we may prove \(\forall x\in A:P(x)\) separately in each case. The cases must cover all possibilities; they need not be disjoint.
+
+\begin{mytheo}{Division with remainder}{division}
+Let \(a\in\mathbb Z\) and \(m\in\mathbb N\). There are unique integers \(q\) and \(r\) with
+\[
+a=qm+r,\qquad 0\le r<m .
+\]
+The number \(r\) is the \emph{remainder} of \(a\) modulo \(m\), written \(a\bmod m\).
+\end{mytheo}
+\begin{proof}
+\emph{Existence.} The set \(S=\{a-qm: q\in\mathbb Z\}\cap\mathbb N_0\) is nonempty (take \(q=-|a|\)). By the well-ordering principle below it has a least element \(r=a-qm\ge0\). If \(r\ge m\), then \(r-m=a-(q+1)m\) would be a smaller element of \(S\); hence \(r<m\).
+\emph{Uniqueness.} If \(qm+r=q'm+r'\) with \(0\le r,r'<m\), then \(m\mid r-r'\), and \(|r-r'|<m\); the only multiple of \(m\) of absolute value less than \(m\) is \(0\), so \(r=r'\) and then \(q=q'\).
+\end{proof}
+
+\begin{myexam}{Squares modulo 4}{squares-mod4}
+\emph{Claim.} For every integer \(n\), \(n^2\bmod 4\) is \(0\) or \(1\). \emph{Proof by cases.} If \(n=2k\), then \(n^2=4k^2\) has remainder \(0\). If \(n=2k+1\), then \(n^2=4(k^2+k)+1\) has remainder \(1\). \qed
+\par
+Consequently no integer of the form \(4m+3\) is a sum of two squares: two squares leave remainders \(0+0\), \(0+1\) or \(1+1\), never \(3\).
+\end{myexam}
+
+\subsection*{Induction and well-ordering}
+Many statements are of the form ``\(P(n)\) for every \(n\in\mathbb N\)''. Induction proves such statements in two steps.
+
+\begin{mytheo}{Mathematical induction}{induction}
+Let \(n_0\in\mathbb Z\) and let \(P(n)\) be a predicate on the integers \(n\ge n_0\). Suppose
+\begin{enumerate}
+\item (\emph{base case}) \(P(n_0)\) is true, and
+\item (\emph{induction step}) for every \(k\ge n_0\), \(P(k)\) implies \(P(k+1)\).
+\end{enumerate}
+Then \(P(n)\) is true for every integer \(n\ge n_0\).
+\end{mytheo}
+
+We take induction as a basic property of the integers. It is equivalent to the \emph{well-ordering principle}: every nonempty subset of \(\mathbb N_0\) has a least element. (If \(P\) satisfied (a) and (b) but failed somewhere, the set \(\{n-n_0: n\ge n_0,\ P(n)\text{ false}\}\subseteq\mathbb N_0\) would be nonempty and would have a least element \(m-n_0\). Then \(m>n_0\) by (a), and \(P(m-1)\) would be true while \(P(m)\) is false, contradicting (b).)
+
+In the induction step, the assumption \(P(k)\) is called the \emph{induction hypothesis}. The step must be proved for an arbitrary \(k\ge n_0\), not for a particular one.
+
+\begin{myexam}{Sum of the first \(n\) squares}{squares-sum}
+\emph{Claim.} For every \(n\in\mathbb N_0\),
+\[
+\sum_{k=1}^n k^2=\frac{n(n+1)(2n+1)}6 .
+\]
+\emph{Base case} \(n=0\): both sides are \(0\) (the empty sum is zero; see Section~\ref{sec:indices}).
+\emph{Induction step.} Assume the formula for some \(n\ge0\). Then
+\begin{align*}
+\sum_{k=1}^{n+1}k^2&=\frac{n(n+1)(2n+1)}6+(n+1)^2=\frac{(n+1)\bigl(n(2n+1)+6(n+1)\bigr)}6\\
+&=\frac{(n+1)(2n^2+7n+6)}6=\frac{(n+1)(n+2)(2n+3)}6,
+\end{align*}
+which is the formula for \(n+1\). By induction it holds for every \(n\ge0\).
+\end{myexam}
+\notebookref{0.3}{Chapter00}{C0S3_ProofAndInduction.nb}{\S3: the sum of squares as a pyramid of cubes, and the induction step checked symbolically. Computer Exercises.}
+
+Induction verifies a formula; it does not tell you where the formula came from. Formulas are usually found by experiment, by a picture, or by a clever argument, and then proved by induction.
+
+\begin{myexam}{An inequality by induction}{bernoulli}
+\emph{Bernoulli's inequality.} For real \(x\ge-1\) and \(n\in\mathbb N_0\), \((1+x)^n\ge1+nx\).
+The case \(n=0\) reads \(1\ge1\). If \((1+x)^n\ge1+nx\), multiply by \(1+x\ge0\) (this is where the hypothesis \(x\ge-1\) is used):
+\[
+(1+x)^{n+1}\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x .
+\]
+\end{myexam}
+
+\begin{mytheo}{Strong induction}{strong-induction}
+Let \(P(n)\) be a predicate on the integers \(n\ge n_0\). Suppose that for every \(n\ge n_0\), the truth of \(P(k)\) for all \(k\) with \(n_0\le k<n\) implies the truth of \(P(n)\). Then \(P(n)\) holds for every \(n\ge n_0\).
+\end{mytheo}
+\begin{proof}
+Apply ordinary induction to the predicate \(Q(n)\): ``\(P(k)\) holds for all \(n_0\le k\le n\)''. For \(n=n_0\) the hypothesis, applied with no earlier cases, gives \(P(n_0)\). If \(Q(n)\) holds, the hypothesis gives \(P(n+1)\), hence \(Q(n+1)\).
+\end{proof}
+
+\begin{myexam}{Every integer \(n\ge2\) is a product of primes}{prime-factor}
+Recall that \(p\ge2\) is \emph{prime} if its only positive divisors are \(1\) and \(p\). Let \(n\ge2\) and assume every \(k\) with \(2\le k<n\) is a product of primes. If \(n\) is prime, we are done. Otherwise \(n=ab\) with \(2\le a,b<n\), and \(a\), \(b\) are products of primes by the hypothesis, hence so is \(n\). Strong induction is natural here because the factors \(a,b\) can be much smaller than \(n-1\).
+\end{myexam}
+
+The factorization into primes is in fact unique up to the order of the factors (the \emph{fundamental theorem of arithmetic}); we shall use this fact freely.
+
+\begin{myexam}{An attractive but false pattern}{prime-pattern}
+The numbers \(n(n+1)+41=n^2+n+41\) are prime for \(n=0,1,\ldots,39\) (for \(n=0\) the number is \(41\) itself); this example goes back to Euler. Nevertheless the statement ``\(n^2+n+41\) is prime for every \(n\in\mathbb N_0\)'' is false: for \(n=40\) we get \(40\cdot41+41=41^2\), and for \(n=41\) we get \(41\cdot43\). Forty confirming cases prove nothing; one counterexample disproves the claim.
+
+In the language of induction, let \(P(n)\) be the statement ``\(n^2+n+41\) is prime''. The base case \(P(0)\) holds, and so do \(P(1),\ldots,P(39)\), but the induction step cannot be proved: \(P(39)\) is true and \(P(40)\) is false, so the implication \(P(39)\Rightarrow P(40)\) fails. An induction proof needs the step \(P(k)\Rightarrow P(k+1)\) for \emph{every} \(k\), not only many checked cases.
+\end{myexam}
+\notebookref{0.3}{Chapter00}{C0S3_ProofAndInduction.nb}{\S4: the values of $n^2+n+c$ for several constants $c$, and a table of $n^2+n+41$ for $n=0,\ldots,41$ with factorizations. Computer Exercises.}
+
+\begin{myrem}{A faulty induction}{faulty-induction}
+``All horses have the same colour.'' \emph{Proof:} one horse has one colour. If any \(k\) horses have one colour, take \(k+1\) horses; the first \(k\) have one colour, the last \(k\) have one colour, and the two groups overlap, so all \(k+1\) have one colour. The error: for \(k=1\) the two groups of one horse do not overlap. The induction step must be valid for \emph{every} \(k\ge n_0\), including the smallest.
+\end{myrem}
+
+\subsection*{The pigeonhole principle}
+\begin{myprp}{Pigeonhole principle}{pigeonhole}
+If more than \(n\) objects are placed in \(n\) boxes, some box contains at least two objects. More generally, if \(N\) objects are placed in \(n\) boxes, some box contains at least \(\lceil N/n\rceil\) objects.
+\end{myprp}
+\begin{proof}
+If every box contained fewer than \(\lceil N/n\rceil\) objects, that is, at most \(\lceil N/n\rceil-1<N/n\), the total would be less than \(n\cdot N/n=N\).
+\end{proof}
+
+\begin{myexam}{Pigeonholes with remainders}{pigeonhole-example}
+Among any \(m+1\) integers, two have the same remainder modulo \(m\), so their difference is divisible by \(m\). For instance, among any \(8\) integers two differ by a multiple of \(7\). The boxes are the \(m\) possible remainders.
+\end{myexam}
+
+\subsection*{Patterns of proof}
+The proofs of this section are short, but the same patterns recur throughout mathematics. A set is shown to be closed under an operation by a direct proof with arbitrary elements; a uniqueness statement is proved by assuming two candidates and showing that they are equal; a statement about every integer \(n\ge n_0\) is proved by induction or by a ``smallest counterexample'' argument; and many statements about finite sets are, at heart, pigeonhole arguments.
+
+\subsection*{How to write a complete argument}
+\begin{enumerate}
+\item State what is assumed and what is to be proved; for an implication, which method you use.
+\item Introduce every symbol before using it (``let \(x\in A\) be arbitrary'', ``choose \(k\in\mathbb Z\) with \(n=2k\)'').
+\item Justify every step by a definition, an earlier result or a computation.
+\item Mark where each hypothesis is used. A hypothesis that is never used is a warning: either it is unnecessary, or the proof is wrong.
+\item End by stating that the claim has been proved.
+\end{enumerate}
+
+\subsection*{Exercises}
+\exgroup{A. Practice}
+\begin{enumerate}[label=\textbf{0.3.\arabic*.},ref=0.3.\arabic*,leftmargin=*,itemsep=4pt,series=exsec]\raggedright
+\item Prove that the sum of two odd integers is even and that the product of two odd integers is odd.
+\item Prove by contraposition that an integer whose square is odd must itself be odd. Compare the direction of this argument with the proof of Proposition~\ref{po:square-parity}.
+\item Prove that \(3\mid n^3-n\) for every integer \(n\), by considering the remainder of \(n\) modulo \(3\).
+\item Find \(q\) and \(r\) in Theorem~\ref{th:division} for \((a,m)=(47,6)\), \((-47,6)\), \((5,9)\).
+\item Prove by induction: \(1+3+5+\cdots+(2n-1)=n^2\) for \(n\in\mathbb N\).
+\item Prove by induction: \(\sum_{k=1}^nk^3=\bigl(n(n+1)/2\bigr)^2\).
+\item Prove by induction: \(2^n>n^2\) for every \(n\ge5\). Which is the first \(n\) for which the induction step works?
+\item Prove that among any five integers there are two whose difference is divisible by \(4\).
+\item Find the error in the following ``proof'' that \(1=2\): let \(a=b\); then \(a^2=ab\), so \(a^2-b^2=ab-b^2\), so \((a+b)(a-b)=b(a-b)\), so \(a+b=b\), so \(2b=b\), so \(2=1\).
+\end{enumerate}
+\exgroup{B. Proofs}
+\begin{enumerate}[resume*=exsec]
+\item Prove that \(\sqrt3\) is irrational. Where does the proof break down if you try to prove that \(\sqrt4\) is irrational?
+\item Prove that \(\sqrt p\) is irrational for every prime \(p\), and that \(\sqrt2+\sqrt3\) is irrational.
+\item Prove that there are infinitely many primes. (Hint: given primes \(p_1,\ldots,p_k\), consider \(p_1\cdots p_k+1\).)
+\item Prove by induction that \(6\mid n^3+5n\) for every \(n\in\mathbb N_0\).
+\item Prove that every integer \(n\ge12\) can be written as \(4a+5b\) with \(a,b\in\mathbb N_0\), using strong induction.
+\item The Fibonacci numbers are \(F_1=F_2=1\), \(F_{n+2}=F_{n+1}+F_n\). Prove that \(F_1+\cdots+F_n=F_{n+2}-1\) and \(F_n<2^n\).
+\item Prove that a set with \(n\) elements has exactly \(n(n-1)/2\) two-element subsets.
+\item Prove that if \(x\) is irrational and \(r\neq0\) is rational, then \(x+r\) and \(rx\) are irrational. Is the sum of two irrational numbers always irrational?
+\item Prove that any set of \(n+1\) numbers from \(\{1,2,\ldots,2n\}\) contains two consecutive numbers.
+\end{enumerate}
+\exgroup{C. Challenges}
+\begin{enumerate}[resume*=exsec]
+\item Prove that any set of \(n+1\) numbers from \(\{1,2,\ldots,2n\}\) contains two numbers one of which divides the other. (Hint: write each number as \(2^ku\) with \(u\) odd.)
+\item Prove that every positive integer can be written in a unique way as a sum of distinct powers of \(2\).
+\item Show that for every \(n\in\mathbb N\) there is a multiple of \(n\) whose decimal digits are only \(0\) and \(1\). (Consider the numbers \(1,11,111,\ldots\).)
+\item Prove that the well-ordering principle implies the principle of induction, and conversely.
+\item Prove that there are irrational numbers \(a,b\) with \(a^b\) rational. (Hint: consider \(\sqrt2^{\sqrt2}\); the proof does not need to decide whether this number is rational.) Explain why this proof is called non-constructive.
+\end{enumerate}
+\computerexercises{0.3}{Chapter00}{C0S3_ProofAndInduction.nb}{M0.3.1--M0.3.5}
+
+\section{Relations, equivalence classes and partitions}
+\label{sec:relations}
+
+Mathematics constantly compares objects: one number is smaller than another, one integer divides another, two integers leave the same remainder when divided by \(m\), two fractions represent the same rational number. A relation is the general form of such a comparison. The most important kind is an \emph{equivalence relation}, which says when two objects are ``the same for the present purpose''. Grouping equivalent objects into classes is one of the basic constructions of algebra; for example, it produces the integers modulo \(m\).
+
+\subsection*{Relations and their properties}
+
+\begin{mydef}{Relations}{relation}
+A \emph{relation} on a set \(A\) is a subset \(R\subseteq A\times A\). We write \(x\,R\,y\) (or \(x\sim y\)) when \((x,y)\in R\). The relation is
+\begin{itemize}
+\item \emph{reflexive} if \(x\,R\,x\) for all \(x\in A\);
+\item \emph{symmetric} if \(x\,R\,y\) implies \(y\,R\,x\);
+\item \emph{antisymmetric} if \(x\,R\,y\) and \(y\,R\,x\) imply \(x=y\);
+\item \emph{transitive} if \(x\,R\,y\) and \(y\,R\,z\) imply \(x\,R\,z\).
+\end{itemize}
+\end{mydef}
+
+A relation on a finite set can be drawn as a table (a square of cells, cell \((x,y)\) marked when \(x\,R\,y\)) or as a directed graph (an arrow from \(x\) to \(y\) when \(x\,R\,y\)). Reflexivity means that the diagonal of the table is fully marked; symmetry means that the table is symmetric about its diagonal.
+
+\begin{myexam}{Familiar relations}{relation-examples}
+On \(\mathbb R\), the relation \(\le\) is reflexive, antisymmetric and transitive, but not symmetric. On \(\mathbb N\), divisibility \(a\mid b\) is reflexive, antisymmetric and transitive. On \(\mathbb Z\), divisibility is not antisymmetric, because \(2\mid-2\) and \(-2\mid2\). The relation ``\(x\neq y\)'' on any set with two or more elements is symmetric but neither reflexive nor transitive. Equality is reflexive, symmetric, antisymmetric and transitive.
+\end{myexam}
+
+A relation that is reflexive, antisymmetric and transitive is called a \emph{partial order}; \(\le\) on \(\mathbb R\), divisibility on \(\mathbb N\) and inclusion \(\subseteq\) on \(\mathcal P(A)\) are examples. We shall not need partial orders in this module; the central notion here is the following.
+
+\begin{mydef}{Equivalence relations}{equivalence}
+A relation \(\sim\) on \(A\) is an \emph{equivalence relation} if it is reflexive, symmetric and transitive. The \emph{equivalence class} of \(a\in A\) is
+\[
+[a]=\{x\in A: x\sim a\}.
+\]
+Any element of a class is called a \emph{representative} of that class.
+\end{mydef}
+
+\begin{myexam}{Congruence modulo \(m\)}{congruence}
+Fix \(m\in\mathbb N\). For integers \(a,b\) write \(a\equiv b\pmod m\) if \(m\mid a-b\). This is an equivalence relation on \(\mathbb Z\):
+\begin{itemize}
+\item reflexive: \(a-a=0=m\cdot0\);
+\item symmetric: if \(a-b=mk\), then \(b-a=m(-k)\);
+\item transitive: if \(a-b=mk\) and \(b-c=ml\), then \(a-c=m(k+l)\).
+\end{itemize}
+By Theorem~\ref{th:division}, \(a\equiv b\pmod m\) exactly when \(a\) and \(b\) have the same remainder modulo \(m\). Hence there are exactly \(m\) classes, \([0],[1],\ldots,[m-1]\). For \(m=3\):
+\begin{gather*}
+[0]=\{\ldots,-3,0,3,6,\ldots\},\qquad[1]=\{\ldots,-2,1,4,7,\ldots\},\\
+[2]=\{\ldots,-1,2,5,8,\ldots\}.
+\end{gather*}
+Note that \([7]=[1]=[-2]\): a class has many representatives.
+\end{myexam}
+\notebookref{0.4}{Chapter00}{C0S4_RelationsAndPartitions.nb}{\S2: congruence classes on a number line and as a graph, for any modulus. Computer Exercises.}
+
+\begin{mytheo}{Classes are equal or disjoint}{classes}
+Let \(\sim\) be an equivalence relation on \(A\) and \(a,b\in A\). Then
+\[
+[a]=[b]\iff a\sim b,\qquad\text{and if }a\not\sim b\text{ then }[a]\cap[b]=\varnothing .
+\]
+Moreover \(a\in[a]\), so every element lies in exactly one class.
+\end{mytheo}
+\begin{proof}
+By reflexivity \(a\in[a]\).
+
+Suppose \(a\sim b\). If \(x\in[a]\), then \(x\sim a\) and \(a\sim b\), so \(x\sim b\) by transitivity; thus \([a]\subseteq[b]\). By symmetry \(b\sim a\), and the same argument gives \([b]\subseteq[a]\). Hence \([a]=[b]\). Conversely, if \([a]=[b]\), then \(a\in[a]=[b]\), so \(a\sim b\).
+
+Suppose \([a]\cap[b]\) contains an element \(x\). Then \(x\sim a\) and \(x\sim b\); by symmetry \(a\sim x\), and by transitivity \(a\sim b\). So if \(a\not\sim b\), the classes are disjoint.
+\end{proof}
+
+\subsection*{Partitions and quotient sets}
+
+\begin{mydef}{Partitions and the quotient set}{partition}
+A \emph{partition} of a set \(A\) is a set \(\mathcal B\) of nonempty subsets of \(A\) (the \emph{blocks}) such that every element of \(A\) lies in exactly one block. For an equivalence relation \(\sim\) on \(A\), the set of all equivalence classes is the \emph{quotient set}
+\[
+A/{\sim}=\{[a]:a\in A\}.
+\]
+The map \(\pi:A\to A/{\sim}\), \(\pi(a)=[a]\), is the \emph{canonical projection}.
+\end{mydef}
+
+\begin{mytheo}{Equivalence relations and partitions}{relation-partition}
+For every equivalence relation \(\sim\) on \(A\), the quotient set \(A/{\sim}\) is a partition of \(A\). Conversely, for every partition \(\mathcal B\) of \(A\), the relation ``\(x\sim y\) if \(x\) and \(y\) lie in the same block'' is an equivalence relation whose classes are exactly the blocks. These two constructions are inverse to each other.
+\end{mytheo}
+\begin{proof}
+The first statement is Theorem~\ref{th:classes}: classes are nonempty, cover \(A\), and two distinct classes are disjoint. For the converse, ``lying in the same block as'' is reflexive and symmetric by its wording, and transitive because if \(x,y\) share a block and \(y,z\) share a block, these blocks both contain \(y\) and therefore coincide. The class of \(x\) consists of the elements in the block of \(x\), so the classes are the blocks. Starting from a relation, forming the partition and then the relation again gives back the original relation, and similarly in the other order.
+\end{proof}
+
+So ``equivalence relation on \(A\)'' and ``partition of \(A\)'' are two descriptions of the same thing. The set \(\mathbb Z/{\equiv_m}\) of congruence classes modulo \(m\) is usually written \(\mathbb Z/m\mathbb Z\) or \(\mathbb Z_m\); it has \(m\) elements.
+
+\begin{myexam}{Two properties do not imply the third}{nontransitive}
+On \(A=\{1,2,3\}\) let \(R=\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3),(3,2)\}\). It is reflexive and symmetric, but \(1\,R\,2\) and \(2\,R\,3\) while \(1\not R\,3\), so it is not transitive. The ``classes'' \(\{x:x\,R\,2\}=\{1,2,3\}\) and \(\{x:x\,R\,1\}=\{1,2\}\) overlap without being equal, exactly what Theorem~\ref{th:classes} rules out for equivalence relations. Similar examples show that none of the three properties follows from the other two (Exercise~\ref{ex:three-props}).
+\end{myexam}
+\notebookref{0.4}{Chapter00}{C0S4_RelationsAndPartitions.nb}{\S\S1, 3: relations drawn as tables, with the three properties tested. Computer Exercises.}
+
+\subsection*{Classes of equal values}
+A very common source of equivalence relations is a function. If \(f\) assigns a value \(f(x)\) to every element of \(A\), define \(x\sim_f y\) if \(f(x)=f(y)\). This is an equivalence relation (because equality is), and its classes are the sets \(\{x\in A:f(x)=c\}\) of elements with a common value \(c\). For example, ``having the same remainder modulo \(m\)'' is \(\sim_f\) for \(f(a)=a\bmod m\); ``lying on the same horizontal line'' in the plane is \(\sim_f\) for \(f(x,y)=y\).
+\notebookref{0.4}{Chapter00}{C0S4_RelationsAndPartitions.nb}{\S4: arrow diagrams showing the blocks of inputs with equal values. Computer Exercises.}
+
+\subsection*{Well-defined operations on classes}
+To compute with classes we usually compute with representatives. This is legitimate only if the result does not depend on which representatives are chosen; one then says that the operation is \emph{well defined}.
+
+\begin{myprp}{Arithmetic modulo \(m\)}{mod-arithmetic}
+If \(a\equiv a'\) and \(b\equiv b'\pmod m\), then \(a+b\equiv a'+b'\) and \(ab\equiv a'b'\pmod m\). Hence the rules
+\[
+[a]+[b]=[a+b],\qquad [a]\cdot[b]=[ab]
+\]
+define an addition and a multiplication on \(\mathbb Z/m\mathbb Z\).
+\end{myprp}
+\begin{proof}
+Write \(a'=a+mk\), \(b'=b+ml\). Then \(a'+b'=(a+b)+m(k+l)\) and \(a'b'=ab+m(al+bk+mkl)\).
+\end{proof}
+
+\begin{myexam}{An operation that is not well defined}{not-well-defined}
+Try to define an ``addition'' of fractions by adding numerators and denominators: \(\frac ab\oplus\frac cd=\frac{a+c}{b+d}\). Since \(\frac12=\frac24\), we would need \(\frac12\oplus\frac11=\frac24\oplus\frac11\); but the left side is \(\frac23\) and the right side is \(\frac35\). Here a rational number is a class of pairs \((a,b)\), \(b\neq0\), under \((a,b)\sim(c,d)\iff ad=bc\), and a fraction \(\frac ab\) is one representative of its class; \(\frac12\) and \(\frac24\) are two representatives of the same number. The rule depends on the chosen representatives, not on the numbers themselves, so it does not define an operation on \(\mathbb Q\).
+\end{myexam}
+
+Whenever a definition is made ``by choosing a representative'', you must check that the result is independent of the choice. In this module the check appears for the addition and multiplication of residue classes (Proposition~\ref{po:mod-arithmetic}).
+
+\subsection*{Classes describe objects; representatives name them}
+An equivalence class is a single object of the quotient set, even though it may contain infinitely many elements of \(A\). Statements about classes must not depend on the representative: ``\([a]\) is even'' makes sense in \(\mathbb Z/4\mathbb Z\) (all representatives have the same parity) but ``\([a]\) is positive'' does not. In proofs we often fix a convenient representative, such as the remainder \(0\le r<m\), and we must then remember that the class has other representatives. A representative is a name for its class: a class has many names, and a statement about the class must be true whichever name is used.
+
+\subsection*{Exercises}
+\exgroup{A. Practice}
+\begin{enumerate}[label=\textbf{0.4.\arabic*.},ref=0.4.\arabic*,leftmargin=*,itemsep=4pt,series=exsec]\raggedright
+\item For each relation on \(\{1,2,3,4\}\), decide which of the four properties of Definition~\ref{or:relation} hold: (a) \(x<y\); (b) \(x\mid y\); (c) \(x+y\) is even; (d) \(|x-y|\le1\); (e) \(R=\varnothing\).
+\item List the classes of congruence modulo \(4\) and modulo \(5\). In which class modulo \(5\) does \(-17\) lie? And \(2026\)?
+\item Compute in \(\mathbb Z/7\mathbb Z\): \([3]+[6]\), \([3]\cdot[6]\), \([5]^3\), and find \([x]\) with \([3][x]=[1]\).
+\item On \(\mathbb R^2\) let \((x,y)\sim(x',y')\) if \(x^2+y^2=x'^2+y'^2\). Show that this is an equivalence relation and describe its classes geometrically.
+\item On \(\mathbb R\) let \(x\sim y\) if \(x-y\in\mathbb Z\). Show that \(\sim\) is an equivalence relation and that every class has exactly one representative in \([0,1)\).
+\item Determine all equivalence relations on the set \(\{1,2\}\) and on the set \(\{1,2,3\}\).
+\item Write the partition of \(\{1,\ldots,10\}\) into the classes of \(x\sim_f y\) for \(f(x)=x\bmod3\), and for \(f(x)=\) the number of decimal digits of \(x^2\).
+\item Find the last digit of \(7^{2026}\) by computing modulo \(10\).
+\end{enumerate}
+\exgroup{B. Proofs}
+\begin{enumerate}[resume*=exsec]
+\item\label{ex:three-props} Give relations on \(\{1,2,3\}\) that have exactly two of the properties reflexive, symmetric, transitive, for each of the three choices of two.
+\item What is wrong with the following ``proof'' that a symmetric and transitive relation is reflexive: ``from \(x\sim y\) we get \(y\sim x\) by symmetry, and then \(x\sim x\) by transitivity''? Give a counterexample.
+\item Prove that the intersection of two equivalence relations on \(A\) (as subsets of \(A\times A\)) is an equivalence relation. Is the union always one?
+\item On \(\mathbb Z\times(\mathbb Z\setminus\{0\})\) define \((a,b)\sim(c,d)\) if \(ad=bc\). Prove that \(\sim\) is an equivalence relation, and that the addition \([(a,b)]+[(c,d)]=[(ad+bc,bd)]\) is well defined.
+\item Prove that \(a\equiv b\pmod m\) implies \(a^n\equiv b^n\pmod m\) for all \(n\in\mathbb N\). Deduce that an integer is divisible by \(9\) if and only if the sum of its decimal digits is.
+\item Show that on \(\mathbb Z/4\mathbb Z\) the rule ``\(f([a])=a^2\)'' does not define a function to \(\mathbb Z\), while ``\(f([a])=[a^2]\)'' defines a function to \(\mathbb Z/4\mathbb Z\).
+\item Let \(\sim\) be an equivalence relation on a finite set \(A\) in which every class has exactly \(k\) elements. Prove that \(k\) divides \(|A|\) and that \(|A/{\sim}|=|A|/k\).
+\item Prove that for every partition of \(A\) there is a function \(f\) on \(A\) whose classes of equal values are exactly the blocks.
+\end{enumerate}
+\exgroup{C. Challenges}
+\begin{enumerate}[resume*=exsec]
+\item Count the equivalence relations on a set with \(4\) elements. (The numbers \(1,1,2,5,15,52,\ldots\) of partitions of sets with \(0,1,2,\ldots\) elements are the \emph{Bell numbers}; find a recursion for them.)
+\item On the set of all functions \(\mathbb R\to\mathbb R\), write \(f\sim g\) if \(f-g\) is a constant function. Prove that \(\sim\) is an equivalence relation, and describe the class of \(f(x)=x^2\).
+\item Let \(R\) be any relation on \(A\). Show that there is a smallest equivalence relation containing \(R\), namely the intersection of all equivalence relations containing \(R\), and describe it in terms of chains \(x=x_0,x_1,\ldots,x_k=y\).
+\item Prove that \(\mathbb Z/m\mathbb Z\) has an element \([x]\) with \([2][x]=[1]\) if and only if \(m\) is odd. More generally, find the condition on \(a\) and \(m\) for \([a][x]=[1]\) to have a solution.
+\end{enumerate}
+\computerexercises{0.4}{Chapter00}{C0S4_RelationsAndPartitions.nb}{M0.4.1--M0.4.4}
+
+\section{Functions, images, composition and inverses}
+\label{sec:functions}
+
+Functions are the second basic notion of mathematics after sets. Almost every construction in mathematics is described by functions, and the vocabulary of this section (image, preimage, injective, surjective, inverse) is used everywhere.
+
+\subsection*{Functions}
+
+\begin{mydef}{Functions and equality of functions}{function}
+A \emph{function} (or \emph{map}) \(f:A\to B\) consists of a set \(A\) (the \emph{domain}), a set \(B\) (the \emph{codomain}) and a rule that assigns to each \(a\in A\) exactly one element \(f(a)\in B\), the \emph{value} of \(f\) at \(a\). We write \(a\mapsto f(a)\). Two functions \(f,g:A\to B\) with the same domain and codomain are \emph{equal} if \(f(a)=g(a)\) for every \(a\in A\). The set of all functions from \(A\) to \(B\) is denoted \(B^A\) or \(\mathrm{Map}(A,B)\).
+\end{mydef}
+
+The two requirements ``to \emph{each} \(a\)'' and ``\emph{exactly one} value'' are both essential. The rule \(x\mapsto1/x\) does not define a function \(\mathbb R\to\mathbb R\) (no value at \(0\)), but it does define one \(\mathbb R\setminus\{0\}\to\mathbb R\). The ``rule'' \(x\mapsto\pm\sqrt x\) does not define a function at all (two values). Formally, a function can be identified with its \emph{graph} \(\{(a,f(a)):a\in A\}\subseteq A\times B\), a subset containing exactly one pair with first entry \(a\) for each \(a\in A\).
+
+The domain and codomain are part of the function. The squaring rule gives different functions \(\mathbb R\to\mathbb R\), \(\mathbb R\to[0,\infty)\) and \([0,\infty)\to[0,\infty)\), and we shall see that they have different properties.
+
+\begin{myexam}{Examples of functions}{function-examples}
+\begin{enumerate}
+\item Four real numbers \(a,b,c,d\) define the function \(\mathbb R^2\to\mathbb R^2\), \((x,y)\mapsto(ax+by,cx+dy)\).
+\item A sequence of real numbers is a function \(\mathbb N\to\mathbb R\), \(n\mapsto a_n\). A family \((x_1,\ldots,x_n)\) of elements of \(X\), that is, an \(n\)-tuple in \(X^n\), is a function \(\{1,\ldots,n\}\to X\), \(i\mapsto x_i\); more generally, a family \((x_i)_{i\in I}\) is a function \(I\to X\).
+\item For every set \(A\) the \emph{identity} \(\mathrm{id}_A:A\to A\), \(a\mapsto a\).
+\item For \(S\subseteq A\) the \emph{inclusion} \(S\to A\), \(s\mapsto s\), and for \(f:A\to B\) the \emph{restriction} \(f|_S:S\to B\), \(s\mapsto f(s)\).
+\item The \emph{projections} \(A\times B\to A\), \((a,b)\mapsto a\), and the canonical projection \(A\to A/{\sim}\) of Section~\ref{sec:relations}.
+\end{enumerate}
+\end{myexam}
+
+\subsection*{Images and preimages}
+
+\begin{mydef}{Images, preimages and fibers}{image-preimage}
+Let \(f:A\to B\). For \(S\subseteq A\) and \(T\subseteq B\) define the \emph{image} of \(S\) and the \emph{preimage} of \(T\) by
+\[
+f(S)=\{f(s):s\in S\}\subseteq B,\qquad f^{-1}(T)=\{a\in A:f(a)\in T\}\subseteq A .
+\]
+The set \(f(A)\) is called the \emph{image} (or range) of \(f\) and written \(\im f\). For \(b\in B\), the \emph{fiber} of \(f\) over \(b\) is \(f^{-1}(b)=f^{-1}(\{b\})\), the set of all solutions \(a\) of the equation \(f(a)=b\).
+\end{mydef}
+
+The notation \(f^{-1}(T)\) is defined for \emph{every} function; it does \emph{not} require \(f\) to have an inverse function. The fibers of \(f\) are exactly the classes of the equivalence relation \(\sim_f\) of Section~\ref{sec:relations} (the empty fibers excepted).
+
+\begin{myexam}{A shared value need not have a shared input}{squaring}
+Let \(f:\mathbb R\to\mathbb R\), \(f(x)=x^2\). Then
+\begin{gather*}
+f([-1,2])=[0,4],\qquad f^{-1}([1,4])=[-2,-1]\cup[1,2],\\
+f^{-1}(4)=\{-2,2\},\qquad f^{-1}(-1)=\varnothing .
+\end{gather*}
+With \(S=[-2,0]\) and \(S'=[0,2]\) we have \(f(S\cap S')=f(\{0\})=\{0\}\), but \(f(S)\cap f(S')=[0,4]\). Two different inputs can share a value, so the image of an intersection may be smaller than the intersection of the images.
+\end{myexam}
+\notebookref{0.5}{Chapter00}{C0S5_Functions.nb}{\S\S1--2: images, preimages and fibers in arrow diagrams and on the graph of $x^2$. Computer Exercises.}
+
+\begin{myprp}{How images and preimages treat sets}{set-maps}
+Let \(f:A\to B\), \(S,S'\subseteq A\), \(T,T'\subseteq B\). Then
+\begin{enumerate}
+\item \(f^{-1}(T\cup T')=f^{-1}(T)\cup f^{-1}(T')\), \(f^{-1}(T\cap T')=f^{-1}(T)\cap f^{-1}(T')\), \(f^{-1}(B\setminus T)=A\setminus f^{-1}(T)\);
+\item \(f(S\cup S')=f(S)\cup f(S')\), but only \(f(S\cap S')\subseteq f(S)\cap f(S')\) in general;
+\item \(S\subseteq f^{-1}(f(S))\) and \(f(f^{-1}(T))=T\cap\im f\subseteq T\).
+\end{enumerate}
+\end{myprp}
+\begin{proof}
+(a) \(a\in f^{-1}(T\cap T')\) means \(f(a)\in T\cap T'\), i.e. \(f(a)\in T\) and \(f(a)\in T'\), i.e. \(a\in f^{-1}(T)\cap f^{-1}(T')\). The other two are similar.
+\par\noindent(b) \(b\in f(S\cup S')\) means \(b=f(s)\) for some \(s\) in \(S\) or in \(S'\), which means \(b\in f(S)\cup f(S')\). If \(b=f(s)\) with \(s\in S\cap S'\), then \(b\) lies in both images; Example~\ref{pa:squaring} shows that the converse fails.
+\par\noindent(c) If \(s\in S\), then \(f(s)\in f(S)\), so \(s\in f^{-1}(f(S))\). An element of \(f(f^{-1}(T))\) is \(f(a)\) with \(f(a)\in T\); it lies in \(T\) and in \(\im f\); conversely each \(b\in T\cap\im f\) is \(f(a)\) for some \(a\in f^{-1}(T)\).
+\end{proof}
+
+Preimages respect all set operations; images respect only unions. This asymmetry reflects the fact that a function sends each input to one output, but an output may come from many inputs or from none.
+
+\subsection*{Injective, surjective and bijective functions}
+
+\begin{mydef}{Injective, surjective and bijective}{bijection}
+A function \(f:A\to B\) is
+\begin{itemize}
+\item \emph{injective} (one-to-one) if \(f(a)=f(a')\) implies \(a=a'\); equivalently, every fiber has at most one element;
+\item \emph{surjective} (onto) if \(\im f=B\); equivalently, every fiber is nonempty;
+\item \emph{bijective} if it is injective and surjective; equivalently, every equation \(f(a)=b\) with \(b\in B\) has exactly one solution \(a\in A\).
+\end{itemize}
+\end{mydef}
+
+These three properties are exactly the three questions about an equation \(f(x)=b\): is there \emph{at most one} solution, is there \emph{at least one} solution, is there \emph{exactly one}? For example, for \(f:\mathbb R^2\to\mathbb R^2\), \((x,y)\mapsto(x+y,x-y)\), the statement ``the system \(x+y=b_1\), \(x-y=b_2\) has exactly one solution for every \((b_1,b_2)\)'' says precisely that \(f\) is bijective; the solution is \(x=(b_1+b_2)/2\), \(y=(b_1-b_2)/2\).
+
+\begin{myexam}{Domain and codomain matter}{squaring-variants}
+The squaring rule \(x\mapsto x^2\) gives
+\begin{center}
+\begin{tabular}{l|cc}
+function & injective & surjective\\\hline
+\(\mathbb R\to\mathbb R\) & no (\(f(-1)=f(1)\)) & no (\(-1\notin\im f\))\\
+\(\mathbb R\to[0,\infty)\) & no & yes\\
+\([0,\infty)\to\mathbb R\) & yes & no\\
+\([0,\infty)\to[0,\infty)\) & yes & yes
+\end{tabular}
+\end{center}
+To prove injectivity of the last one: if \(x,x'\ge0\) and \(x^2=x'^2\), then \((x-x')(x+x')=0\); if \(x+x'=0\) then \(x=x'=0\), otherwise \(x=x'\).
+\end{myexam}
+
+\begin{myprp}{Maps between finite sets of equal size}{finite-bijection}
+Let \(A\) and \(B\) be finite sets with \(|A|=|B|\), and let \(f:A\to B\). Then \(f\) is injective if and only if it is surjective, and hence if and only if it is bijective.
+\end{myprp}
+\begin{proof}
+The fibers \(f^{-1}(b)\), \(b\in B\), are disjoint and their union is \(A\), so \(\sum_{b\in B}|f^{-1}(b)|=|A|=|B|\). This is a sum of \(|B|\) nonnegative integers with total \(|B|\). All of them are \(\le1\) (injectivity) if and only if all of them are \(\ge1\) (surjectivity), because either condition forces every term to equal \(1\).
+\end{proof}
+\notebookref{0.5}{Chapter00}{C0S5_Functions.nb}{\S3: the maps $x\mapsto kx \bmod n$ as arrow diagrams; when are they bijections? Computer Exercises.}
+
+This proposition fails for infinite sets: \(n\mapsto n+1\) is an injective map \(\mathbb N\to\mathbb N\) that is not surjective.
+
+\subsection*{Composition and inverses}
+
+\begin{mydef}{Composition and identity}{composition}
+For \(f:A\to B\) and \(g:B\to C\) the \emph{composition} \(g\circ f:A\to C\) is defined by \((g\circ f)(a)=g(f(a))\). Note the order: \(g\circ f\) means ``first \(f\), then \(g\)''.
+\end{mydef}
+
+\begin{myprp}{Composition laws}{composition-laws}
+For \(f:A\to B\), \(g:B\to C\), \(h:C\to D\):
+\begin{enumerate}
+\item \(h\circ(g\circ f)=(h\circ g)\circ f\) and \(f\circ\mathrm{id}_A=f=\mathrm{id}_B\circ f\);
+\item if \(f\) and \(g\) are injective (surjective, bijective), so is \(g\circ f\);
+\item if \(g\circ f\) is injective, then \(f\) is injective; if \(g\circ f\) is surjective, then \(g\) is surjective.
+\end{enumerate}
+Composition is in general not commutative: \(g\circ f\neq f\circ g\) even when both are defined.
+\end{myprp}
+\begin{proof}
+(a) Both sides of the first identity send \(a\) to \(h(g(f(a)))\).
+\par\noindent(b) If \(g(f(a))=g(f(a'))\), injectivity of \(g\) gives \(f(a)=f(a')\), and injectivity of \(f\) gives \(a=a'\). If \(c\in C\), choose \(b\) with \(g(b)=c\) and then \(a\) with \(f(a)=b\).
+\par\noindent(c) If \(f(a)=f(a')\), then \(g(f(a))=g(f(a'))\), so \(a=a'\). Every \(c\in C\) is \(g(f(a))\) for some \(a\), hence a value of \(g\). For non-commutativity take \(f(x)=x+1\), \(g(x)=2x\) on \(\mathbb R\): \(g(f(x))=2x+2\) but \(f(g(x))=2x+1\).
+\end{proof}
+
+\begin{mytheo}{The inverse of a bijection}{inverse}
+Let \(f:A\to B\).
+\begin{enumerate}
+\item \(f\) is bijective if and only if there is a function \(g:B\to A\) with \(g\circ f=\mathrm{id}_A\) and \(f\circ g=\mathrm{id}_B\).
+\item Such a \(g\) is unique; it is called the \emph{inverse} of \(f\) and written \(f^{-1}\). It sends \(b\) to the unique solution of \(f(a)=b\), and it is itself bijective with \((f^{-1})^{-1}=f\).
+\item If \(f:A\to B\) and \(g:B\to C\) are bijective, then \((g\circ f)^{-1}=f^{-1}\circ g^{-1}\).
+\end{enumerate}
+\end{mytheo}
+\begin{proof}
+(a) If \(f\) is bijective, define \(g(b)\) to be the unique \(a\) with \(f(a)=b\). Then \(f(g(b))=b\), and \(g(f(a))\) is the unique solution of \(f(x)=f(a)\), which is \(a\). Conversely, if such a \(g\) exists, then \(g\circ f=\mathrm{id}_A\) is injective, so \(f\) is injective by Proposition~\ref{po:composition-laws}(c), and \(f\circ g=\mathrm{id}_B\) is surjective, so \(f\) is surjective.
+\par\noindent(b) If \(g'\) also has the two properties, then \(g'=g'\circ\mathrm{id}_B=g'\circ(f\circ g)=(g'\circ f)\circ g=\mathrm{id}_A\circ g=g\). The two identities in (a) are symmetric in \(f\) and \(g\), so \(g\) is bijective with inverse \(f\).
+\par\noindent(c) \((f^{-1}\circ g^{-1})\circ(g\circ f)=f^{-1}\circ(g^{-1}\circ g)\circ f=f^{-1}\circ f=\mathrm{id}_A\), and similarly in the other order.
+\end{proof}
+
+The ``socks and shoes'' rule (c) reverses the order: to undo ``first \(f\), then \(g\)'' we first undo \(g\).
+
+\begin{myexam}{An inverse represented by reversed pairs}{inverse-example}
+Let \(f:\mathbb R\to\mathbb R\), \(f(x)=3x-5\). Solving \(3x-5=y\) for \(x\) gives the unique solution \(x=(y+5)/3\), so \(f\) is bijective and \(f^{-1}(y)=(y+5)/3\). The graph of \(f^{-1}\) is obtained from the graph of \(f\) by reversing every pair, \((x,y)\mapsto(y,x)\), that is, by reflecting in the line \(y=x\).
+\end{myexam}
+\notebookref{0.5}{Chapter00}{C0S5_Functions.nb}{\S\S4--5: composition as chained arrow diagrams; an inverse as a mirror image in the line $y=x$. Computer Exercises.}
+
+\subsection*{One-sided inverses}
+\begin{myprp}{Left and right inverses}{one-sided}
+Let \(f:A\to B\) with \(A\neq\varnothing\).
+\begin{enumerate}
+\item \(f\) is injective if and only if there is \(g:B\to A\) with \(g\circ f=\mathrm{id}_A\) (a \emph{left inverse}).
+\item \(f\) is surjective if and only if there is \(h:B\to A\) with \(f\circ h=\mathrm{id}_B\) (a \emph{right inverse}).
+\end{enumerate}
+\end{myprp}
+\begin{proof}
+(a) If \(f\) is injective, fix \(a_0\in A\) and let \(g(b)\) be the unique \(a\) with \(f(a)=b\) when \(b\in\im f\), and \(g(b)=a_0\) otherwise. Then \(g(f(a))=a\). The converse is Proposition~\ref{po:composition-laws}(c).
+\par\noindent(b) If \(f\) is surjective, choose for each \(b\in B\) one element \(h(b)\in f^{-1}(b)\); then \(f(h(b))=b\). (For infinite \(B\), making infinitely many such choices at once is the \emph{axiom of choice}, which we accept.) The converse is again Proposition~\ref{po:composition-laws}(c).
+\end{proof}
+
+A one-sided inverse is usually not unique: \(f:\mathbb N\to\mathbb N\), \(f(n)=n+1\), has the left inverses \(g(n)=n-1\) for \(n\ge2\), with \(g(1)\) arbitrary.
+
+\subsection*{Counting functions}
+\begin{myprp}{Counting functions between finite sets}{count-maps}
+Let \(|A|=m\) and \(|B|=n\). There are \(n^m\) functions \(A\to B\), and \(n(n-1)\cdots(n-m+1)\) injective ones. If \(m=n\), there are \(n!\) bijections.
+\end{myprp}
+\begin{proof}
+List \(A=\{a_1,\ldots,a_m\}\). A function is determined by the values \(f(a_1),\ldots,f(a_m)\), each chosen freely from \(n\) possibilities: \(n^m\) choices. For an injective function the value \(f(a_k)\) must avoid the \(k-1\) values already used, leaving \(n-k+1\) choices.
+\end{proof}
+
+The bijections of a set \(\{1,\ldots,n\}\) to itself are called \emph{permutations}.
+
+\subsection*{Three different questions about an equation}
+For a given \(b\in B\), the equation \(f(x)=b\) asks for the fiber \(f^{-1}(b)\). Existence asks whether \(b\in\im f\); uniqueness asks whether the fiber has at most one element; and solving asks for an explicit description of the fiber.
+
+\subsection*{Exercises}
+\exgroup{A. Practice}
+\begin{enumerate}[label=\textbf{0.5.\arabic*.},ref=0.5.\arabic*,leftmargin=*,itemsep=4pt,series=exsec]\raggedright
+\item Which of the following rules define functions \(\mathbb R\to\mathbb R\)? (a) \(x\mapsto\sqrt{x}\); (b) \(x\mapsto\sqrt{x^2+1}\); (c) \(x\mapsto y\) where \(y^3=x\); (d) \(x\mapsto y\) where \(y^2=x^2\).
+\item For \(f:\mathbb R\to\mathbb R\), \(f(x)=x^2-2x\), compute \(f([0,3])\), \(f^{-1}([0,3])\), \(f^{-1}(-1)\), \(f^{-1}(-2)\).
+\item Decide which are injective, surjective, bijective: (a) \(\mathbb R\setminus\{0\}\to\mathbb R\), \(x\mapsto1/x\); (b) \(\mathbb R^2\to\mathbb R\), \((x,y)\mapsto x+y\); (c) \(\mathbb Z\to\mathbb Z\), \(n\mapsto2n\); (d) \(\mathbb Z\to\mathbb Z\), \(n\mapsto n+5\); (e) \(\mathbb R^2\to\mathbb R^2\), \((x,y)\mapsto(x+y,x-y)\).
+\item For \(f(x)=x+1\) and \(g(x)=x^2\) on \(\mathbb R\), compute \(f\circ g\), \(g\circ f\), \(f\circ f\) and \(g\circ g\).
+\item Find the inverse of \(f:\mathbb R\setminus\{1\}\to\mathbb R\setminus\{2\}\), \(f(x)=\dfrac{2x+1}{x-1}\), after checking that \(f\) is bijective.
+\item How many functions \(\{1,2,3\}\to\{a,b\}\) are there? How many are surjective? How many injective?
+\item For which \(k\in\{0,1,\ldots,7\}\) is \(\mathbb Z/8\mathbb Z\to\mathbb Z/8\mathbb Z\), \([x]\mapsto[kx]\), a bijection? Make a conjecture for general \(n\).
+\item Describe the fibers of \(f:\mathbb R^2\to\mathbb R\), \(f(x,y)=2x-y\), and of \(g:\mathbb R^3\to\mathbb R^2\), \(g(x,y,z)=(x,y)\).
+\end{enumerate}
+\exgroup{B. Proofs}
+\begin{enumerate}[resume*=exsec]
+\item Complete the proof of Proposition~\ref{po:set-maps}(a), and show that \(f(S\cap S')=f(S)\cap f(S')\) for all \(S,S'\) if and only if \(f\) is injective.
+\item Prove that \(f^{-1}(f(S))=S\) for all \(S\subseteq A\) if and only if \(f\) is injective, and \(f(f^{-1}(T))=T\) for all \(T\subseteq B\) if and only if \(f\) is surjective.
+\item Find maps \(f,g:\mathbb N\to\mathbb N\) such that \(f\) is not surjective, \(g\) is not injective, and \(g\circ f\) is bijective.
+\item Prove: if \(g\circ f\) is bijective, then \(f\) is injective and \(g\) is surjective. Give an example where neither \(f\) nor \(g\) is bijective.
+\item Let \(f:A\to B\) and suppose \(g,h:B\to A\) satisfy \(g\circ f=\mathrm{id}_A\) and \(f\circ h=\mathrm{id}_B\). Prove that \(g=h\) and that \(f\) is bijective.
+\item Prove that \(a\mapsto f_a\), where \(f_a:\mathbb Z\to\mathbb Z\), \(f_a(x)=x+a\), gives bijections, and that \(f_a\circ f_b=f_{a+b}\) and \(f_a^{-1}=f_{-a}\).
+\item Let \(f:A\to B\). Show that \(f=\iota\circ\bar f\circ\pi\), where \(\pi:A\to A/{\sim_f}\) is the canonical projection, \(\bar f([a])=f(a)\) is a well-defined bijection \(A/{\sim_f}\to\im f\), and \(\iota:\im f\to B\) is the inclusion. (This is the \emph{canonical factorization} of \(f\).)
+\item Prove that the number of surjective maps from a set with \(m\) elements onto a set with \(2\) elements is \(2^m-2\).
+\end{enumerate}
+\exgroup{C. Challenges}
+\begin{enumerate}[resume*=exsec]
+\item Prove that there is no surjective map \(A\to\mathcal P(A)\) for any set \(A\). (Cantor; given \(f\), consider \(\{a\in A:a\notin f(a)\}\).) Deduce that \(\mathcal P(\mathbb N)\) is not countable.
+\item Find an explicit bijection \(\mathbb N\to\mathbb Z\), and an explicit bijection \(\mathbb N\times\mathbb N\to\mathbb N\).
+\item Count the surjective maps from a set with \(m\) elements onto a set with \(3\) elements, using inclusion--exclusion.
+\item Let \(f:A\to A\) be a map of a finite set with \(f\circ f=f\). Show that \(f\) restricted to \(\im f\) is the identity. Such maps are called \emph{idempotent}.
+\item Let \(A\) be finite and \(f:A\to A\) injective. Prove that some power \(f^k=f\circ\cdots\circ f\) (\(k\ge1\)) is the identity.
+\end{enumerate}
+\computerexercises{0.5}{Chapter00}{C0S5_Functions.nb}{M0.5.1--M0.5.4}
+
+\section{Real and complex numbers; fields and scalars}
+\label{sec:scalars}
+
+Solving equations requires numbers with which we can add, subtract, multiply and divide. The familiar choices are \(\mathbb Q\) and \(\mathbb R\); the complex numbers \(\mathbb C\) are needed to solve every polynomial equation, and in coding theory and computer algebra one uses finite number systems. Rather than redo the same algebra for each case, we identify the rules of arithmetic that the computations use. A number system obeying these rules is called a \emph{field}, and its elements are often called \emph{scalars}.
+
+\subsection*{Binary operations and groups}
+A \emph{binary operation} on a set \(G\) is a map \(G\times G\to G\), \((a,b)\mapsto a*b\). Addition and multiplication of numbers, composition of functions \(A\to A\), and addition of vectors are examples.
+
+\begin{mydef}{Groups}{group}
+A \emph{group} is a set \(G\) with a binary operation \(*\) such that
+\begin{enumerate}
+\item (\emph{associativity}) \((a*b)*c=a*(b*c)\) for all \(a,b,c\in G\);
+\item (\emph{neutral element}) there is \(e\in G\) with \(e*a=a*e=a\) for all \(a\in G\);
+\item (\emph{inverses}) for every \(a\in G\) there is \(a'\in G\) with \(a*a'=a'*a=e\).
+\end{enumerate}
+The group is \emph{commutative} (or \emph{abelian}) if moreover \(a*b=b*a\) for all \(a,b\).
+\end{mydef}
+
+\begin{myexam}{Groups and non-groups}{group-examples}
+\((\mathbb Z,+)\), \((\mathbb Q,+)\), \((\mathbb R\setminus\{0\},\cdot)\) and \((\mathbb Z/m\mathbb Z,+)\) are commutative groups. \((\mathbb N_0,+)\) is not a group (\(1\) has no inverse), and \((\mathbb Z\setminus\{0\},\cdot)\) is not a group (\(2\) has no inverse). The set of bijections \(A\to A\) with composition is a group (Theorem~\ref{th:inverse}), not commutative when \(A\) has three or more elements; for \(A=\{1,\ldots,n\}\) it is the \emph{symmetric group} \(S_n\), with \(n!\) elements.
+\end{myexam}
+
+In a group the neutral element is unique (if \(e,e'\) are both neutral, \(e=e*e'=e'\)), every element has a unique inverse (the argument of Section~\ref{sec:logic}), and the cancellation laws hold: \(a*b=a*c\) implies \(b=c\). We write the operation as \(+\) with neutral element \(0\) and inverse \(-a\) when the group is commutative and the operation is an addition, and as \(\cdot\) with neutral element \(1\) and inverse \(a^{-1}\) for multiplications.
+
+\subsection*{The field axioms}
+\begin{mydef}{A field}{field}
+A \emph{field} is a set \(K\) with two binary operations, addition \(+\) and multiplication \(\cdot\), such that
+\begin{enumerate}
+\item \((K,+)\) is a commutative group, with neutral element \(0\);
+\item \((K\setminus\{0\},\cdot)\) is a commutative group, with neutral element \(1\neq0\);
+\item (\emph{distributivity}) \(a(b+c)=ab+ac\) for all \(a,b,c\in K\).
+\end{enumerate}
+Elements of \(K\) are called \emph{scalars}. We write \(a-b=a+(-b)\) and, for \(b\neq0\), \(a/b=ab^{-1}\).
+\end{mydef}
+
+Written out, the axioms say: addition and multiplication are associative and commutative; \(0\) and \(1\) are neutral; every \(a\) has a negative \(-a\) and every \(a\neq0\) has an inverse \(a^{-1}\); multiplication distributes over addition; and \(0\neq1\). The sets \(\mathbb Q\) and \(\mathbb R\) with their usual operations are fields; \(\mathbb Z\) is not (\(2\) has no multiplicative inverse in \(\mathbb Z\)).
+
+\begin{myprp}{Consequences of the field axioms}{field-rules}
+In every field \(K\), for all \(a,b\in K\):
+\begin{enumerate}
+\item \(0\cdot a=0\), \((-1)a=-a\), \((-a)(-b)=ab\);
+\item if \(ab=0\), then \(a=0\) or \(b=0\) (\emph{no zero divisors});
+\item for \(a\neq0\), the equation \(ax=b\) has the unique solution \(x=a^{-1}b\).
+\end{enumerate}
+\end{myprp}
+\begin{proof}
+(a) \(0\cdot a=(0+0)a=0\cdot a+0\cdot a\); adding \(-(0\cdot a)\) gives \(0=0\cdot a\). Then \(a+(-1)a=(1+(-1))a=0\cdot a=0\), so \((-1)a\) is the negative of \(a\). Finally \((-a)(-b)=(-1)(-1)ab\), and \((-1)(-1)=-(-1)=1\).
+\par\noindent(b) If \(ab=0\) and \(a\neq0\), then \(b=a^{-1}(ab)=a^{-1}\cdot0=0\).
+\par\noindent(c) \(x=a^{-1}b\) is a solution, and if \(ax=b\) then \(x=a^{-1}(ax)=a^{-1}b\).
+\end{proof}
+
+Part (c) is the whole of ``solving one linear equation in one unknown''. Solving a system of linear equations by elimination uses nothing else: every step multiplies an equation by a nonzero scalar or adds a multiple of one equation to another. This is why such systems can be solved in the same way over every field.
+
+\subsection*{Complex numbers}
+\begin{mydef}{Complex numbers}{complex}
+A \emph{complex number} is an expression \(z=a+bi\) with \(a,b\in\mathbb R\); formally, the pair \((a,b)\in\mathbb R^2\). The numbers \(a=\mathrm{Re}\,z\) and \(b=\mathrm{Im}\,z\) are its \emph{real} and \emph{imaginary parts}. Addition and multiplication are
+\[
+(a+bi)+(c+di)=(a+c)+(b+d)i,\qquad (a+bi)(c+di)=(ac-bd)+(ad+bc)i,
+\]
+so that \(i^2=-1\). The \emph{conjugate} of \(z\) is \(\bar z=a-bi\), and its \emph{modulus} is \(|z|=\sqrt{a^2+b^2}\).
+\end{mydef}
+
+The multiplication rule is what one obtains by multiplying out \((a+bi)(c+di)\) as for real expressions and replacing \(i^2\) by \(-1\). Geometrically, \(z=a+bi\) is the point \((a,b)\) of the plane; addition is addition of vectors (the parallelogram rule), \(|z|\) is the distance from the origin, and conjugation is reflection in the real axis.
+
+\begin{myprp}{Conjugation, modulus and division}{complex-laws}
+For complex numbers \(z,w\):
+\[
+\overline{z+w}=\bar z+\bar w,\quad \overline{zw}=\bar z\,\bar w,\quad z\bar z=|z|^2,\quad |zw|=|z|\,|w|,\quad |z+w|\le|z|+|w| .
+\]
+If \(z\neq0\), then \(z^{-1}=\bar z/|z|^2\).
+\end{myprp}
+\begin{proof}
+The first two identities and \(z\bar z=a^2+b^2\) are direct computations. Then \(|zw|^2=zw\,\overline{zw}=z\bar z\,w\bar w=|z|^2|w|^2\). For \(z\neq0\), \(z\cdot\bar z/|z|^2=1\). For the triangle inequality, \(|z+w|^2=|z|^2+|w|^2+2\,\mathrm{Re}(z\bar w)\) and \(\mathrm{Re}(z\bar w)\le|z\bar w|=|z||w|\), so \(|z+w|^2\le(|z|+|w|)^2\).
+\end{proof}
+
+\begin{myprp}{The complex field}{complex-field}
+\(\mathbb C\) with the operations above is a field, and \(\mathbb R\) is contained in it as the numbers \(a+0i\), with the same operations.
+\end{myprp}
+\begin{proof}
+Associativity, commutativity and distributivity are verified by expanding both sides; for instance both sides of the distributive law equal the result of multiplying out a product of real expressions with \(i^2=-1\). The neutral elements are \(0=0+0i\) and \(1=1+0i\), the negative of \(a+bi\) is \(-a-bi\), and the inverse of \(z\neq0\) was found in Proposition~\ref{po:complex-laws}.
+\end{proof}
+
+\begin{myexam}{Computing with complex numbers}{complex-example}
+For \(z=2+i\) and \(w=1-3i\): \(z+w=3-2i\), \(zw=2-6i+i-3i^2=5-5i\), \(|z|=\sqrt5\), \(|w|=\sqrt{10}\), \(|zw|=\sqrt{50}=\sqrt5\sqrt{10}\), and
+\[
+\frac zw=\frac{z\bar w}{|w|^2}=\frac{(2+i)(1+3i)}{10}=\frac{-1+7i}{10}.
+\]
+\end{myexam}
+\notebookref{0.6}{Chapter00}{C0S6_ComplexNumbersAndFields.nb}{\S\S1--2: complex numbers as points of the plane; drag $z$ and $w$ to see $z+w$ and $zw$. Computer Exercises.}
+
+\paragraph{Polar form.} Every \(z\neq0\) can be written \(z=r(\cos\varphi+i\sin\varphi)\) with \(r=|z|>0\) and an angle \(\varphi\) (the \emph{argument}, determined up to multiples of \(2\pi\)). The addition formulas of sine and cosine give
+\[
+r(\cos\varphi+i\sin\varphi)\cdot s(\cos\psi+i\sin\psi)=rs\bigl(\cos(\varphi+\psi)+i\sin(\varphi+\psi)\bigr):
+\]
+\emph{to multiply complex numbers, multiply the moduli and add the angles}. By induction, \((\cos\varphi+i\sin\varphi)^n=\cos n\varphi+i\sin n\varphi\) (de Moivre's formula). Hence the equation \(z^n=1\) has the \(n\) distinct solutions
+\[
+\zeta_k=\cos\frac{2\pi k}n+i\sin\frac{2\pi k}n,\qquad k=0,1,\ldots,n-1,
+\]
+the \emph{\(n\)-th roots of unity}, which form a regular \(n\)-gon on the unit circle. Multiplication by \(\cos\varphi+i\sin\varphi\) rotates the plane by the angle \(\varphi\).
+\notebookref{0.6}{Chapter00}{C0S6_ComplexNumbersAndFields.nb}{\S6: polar form, multiplication as rotation and stretching, and the $n$-th roots of unity. Computer Exercises.}
+
+The real reason for introducing \(\mathbb C\) is the following theorem, which we state without proof.
+
+\begin{mytheo}{Fundamental theorem of algebra}{fta}
+Every polynomial \(c_nz^n+\cdots+c_1z+c_0\) of degree \(n\ge1\) with complex coefficients has a complex root. Consequently it factors as \(c_n(z-z_1)\cdots(z-z_n)\) with \(z_1,\ldots,z_n\in\mathbb C\).
+\end{mytheo}
+
+Over \(\mathbb R\) this fails (\(x^2+1\) has no real root).
+
+\subsection*{Residues and finite fields}
+Proposition~\ref{po:mod-arithmetic} gave an addition and a multiplication on \(\mathbb Z/m\mathbb Z=\{[0],[1],\ldots,[m-1]\}\). All the field axioms except possibly the existence of multiplicative inverses follow from the corresponding rules in \(\mathbb Z\), because every operation is computed on representatives. The question is therefore which classes are invertible.
+
+\begin{mytheo}{Which residue systems are fields?}{residue-field}
+Let \(m\ge2\). Then \(\mathbb Z/m\mathbb Z\) is a field if and only if \(m\) is prime. For a prime \(p\) this field is denoted \(\mathbb F_p\).
+\end{mytheo}
+\begin{proof}
+If \(m=ab\) with \(1<a,b<m\), then \([a][b]=[m]=[0]\) with \([a],[b]\neq[0]\). This is impossible in a field by Proposition~\ref{po:field-rules}(b).
+
+Let \(m=p\) be prime and \([a]\neq[0]\), so \(p\nmid a\). Consider the map \(\mathbb Z/p\mathbb Z\to\mathbb Z/p\mathbb Z\), \([x]\mapsto[ax]\). It is injective: if \([ax]=[ay]\), then \(p\mid a(x-y)\); since \(p\) is prime and \(p\nmid a\), we get \(p\mid x-y\) (this uses unique prime factorization), so \([x]=[y]\). By Proposition~\ref{po:finite-bijection} the map is surjective, so some \([x]\) satisfies \([ax]=[1]\).
+\end{proof}
+
+\begin{myexam}{Prime and composite moduli}{modular-example}
+In \(\mathbb F_5\) the inverses are \([1]^{-1}=[1]\), \([2]^{-1}=[3]\), \([3]^{-1}=[2]\), \([4]^{-1}=[4]\); check \(2\cdot3=6\equiv1\). In \(\mathbb F_2=\{0,1\}\) we have \(1+1=0\): the field of bits. In \(\mathbb Z/6\mathbb Z\) the class \([2]\) has no inverse, because \(2x\) is always even and so never \(\equiv1\pmod6\); and \([2][3]=[0]\).
+\end{myexam}
+\notebookref{0.6}{Chapter00}{C0S6_ComplexNumbersAndFields.nb}{\S\S3--4: multiplication tables modulo $m$ as pictures, and inverses from the greatest common divisor. Computer Exercises.}
+
+In practice inverses modulo \(p\) are computed with the Euclidean algorithm: if \(\gcd(a,m)=1\), it produces integers \(u,v\) with \(ua+vm=1\), and then \([u]=[a]^{-1}\) in \(\mathbb Z/m\mathbb Z\).
+
+\begin{mydef}{Characteristic}{characteristic}
+The \emph{characteristic} of a field \(K\) is the smallest \(n\in\mathbb N\) with \(1+1+\cdots+1=0\) (\(n\) terms), if such \(n\) exists, and \(0\) otherwise.
+\end{mydef}
+
+\(\mathbb Q,\mathbb R,\mathbb C\) have characteristic \(0\); \(\mathbb F_p\) has characteristic \(p\). The characteristic of a field is always \(0\) or a prime (Exercise~\ref{ex:char-prime}). In characteristic \(2\) we have \(a=-a\) for every \(a\), so some familiar arguments (``\(a=-a\) implies \(a=0\)'') break down; we shall point this out where it matters.
+\notebookref{0.6}{Chapter00}{C0S6_ComplexNumbersAndFields.nb}{\S5: the characteristic. Computer Exercises.}
+
+\subsection*{An integer coefficient must be read in its field}
+An integer \(n\) appearing in a formula over a field \(K\) means \(1+\cdots+1\) (\(n\) terms) in \(K\). Over \(\mathbb F_3\), the equation \(3x=1\) has no solution, because \(3=0\) in \(\mathbb F_3\); the same equation has the solution \(x=1/3\) over \(\mathbb Q\). The number of solutions of an equation can therefore depend on the field, even when all its coefficients are integers. The notebooks compute over \(\mathbb F_p\) with the option \texttt{Modulus -> p}.
+
+\subsection*{Going further: subfields and other examples}
+A subset \(L\subseteq K\) containing \(0\) and \(1\) and closed under \(+\), \(\cdot\), negatives and inverses of nonzero elements is itself a field, a \emph{subfield} of \(K\). For example
+\[
+\mathbb Q(\sqrt2)=\{a+b\sqrt2:a,b\in\mathbb Q\}
+\]
+is a subfield of \(\mathbb R\): the only nontrivial point is that \((a+b\sqrt2)^{-1}=\dfrac{a-b\sqrt2}{a^2-2b^2}\), and the denominator is nonzero because \(\sqrt2\) is irrational. There are also finite fields with \(p^k\) elements for every prime power \(p^k\) (but not \(\mathbb Z/p^k\mathbb Z\) when \(k\ge2\)), and the field of rational functions \(\mathbb R(t)\). All of these fields are used in mathematics.
+
+\subsection*{Exercises}
+\exgroup{A. Practice}
+\begin{enumerate}[label=\textbf{0.6.\arabic*.},ref=0.6.\arabic*,leftmargin=*,itemsep=4pt,series=exsec]\raggedright
+\item Decide whether each is a group: \((\mathbb N,+)\); \((\mathbb Q_{>0},\cdot)\); \((\{1,-1,i,-i\},\cdot)\); \((\mathbb Z/6\mathbb Z\setminus\{[0]\},\cdot)\); \((\{x\in\mathbb R:x>0\},*)\) with \(a*b=a^b\).
+\item Write \((3+4i)(1-2i)\), \((3+4i)/(1-2i)\), \(i^{2026}\) and \(|(1+i)^{10}|\) in the form \(a+bi\) or as a real number.
+\item Find all complex \(z\) with \(z^2=-4\), \(z^2=i\), \(z^3=1\), \(z^4=-1\). Mark them in the plane.
+\item Write \(1+i\), \(-2\), \(\sqrt3-i\) in polar form, and compute \((1+i)^8\) and \((\sqrt3-i)^6\).
+\item Describe geometrically the sets \(\{z:|z-1|=2\}\), \(\{z:\mathrm{Re}\,z>0\}\), \(\{z:|z-i|=|z+i|\}\).
+\item Write the addition and multiplication tables of \(\mathbb F_2\) and \(\mathbb F_3\), and of \(\mathbb Z/4\mathbb Z\). Which elements of \(\mathbb Z/4\mathbb Z\) are invertible?
+\item Find the inverse of \([7]\) in \(\mathbb F_{11}\), \(\mathbb F_{13}\) and \(\mathbb Z/15\mathbb Z\), using the Euclidean algorithm.
+\item Solve \(3x+4=1\) in \(\mathbb Q\), \(\mathbb F_5\), \(\mathbb F_7\) and \(\mathbb F_3\).
+\item Is \(\{a+b\sqrt3:a,b\in\mathbb Z\}\) a field? Is \(\{a+b\sqrt3:a,b\in\mathbb Q\}\)?
+\end{enumerate}
+\exgroup{B. Proofs}
+\begin{enumerate}[resume*=exsec]
+\item In a group, prove that \((a*b)^{-1}=b^{-1}*a^{-1}\) and \((a^{-1})^{-1}=a\), and that the equation \(a*x=b\) has exactly one solution.
+\item Prove from the field axioms: \(-(-a)=a\); \(-(a+b)=(-a)+(-b)\); \((ab)^{-1}=a^{-1}b^{-1}\) for \(a,b\neq0\); \(a/b+c/d=(ad+bc)/(bd)\) for \(b,d\neq0\).
+\item Prove that \(\bar z=z\) if and only if \(z\) is real, and that \(z+\bar z\) and \(z\bar z\) are always real. Deduce that if a polynomial with real coefficients has a complex root \(z\), then \(\bar z\) is also a root.
+\item Prove de Moivre's formula by induction, and show that the \(n\)-th roots of unity \(\zeta_0,\ldots,\zeta_{n-1}\) are distinct and satisfy \(\zeta_0+\zeta_1+\cdots+\zeta_{n-1}=0\) for \(n\ge2\).
+\item\label{ex:char-prime} Prove that the characteristic of a field is either \(0\) or a prime number.
+\item Prove that in a field of characteristic \(p\) the identity \((a+b)^p=a^p+b^p\) holds. (Use the binomial theorem of Section~\ref{sec:indices}.)
+\item Prove Fermat's little theorem: if \(p\) is prime and \(p\nmid a\), then \(a^{p-1}\equiv1\pmod p\). (Hint: \([x]\mapsto[ax]\) permutes the nonzero classes; multiply all of them.)
+\item Prove that \(\mathbb Q(\sqrt2)\) is a subfield of \(\mathbb R\), giving full details.
+\end{enumerate}
+\exgroup{C. Challenges}
+\begin{enumerate}[resume*=exsec]
+\item Show that there is no way to order \(\mathbb C\) (a relation \(<\) with the usual properties: \(a<b\) implies \(a+c<b+c\), and \(a,b>0\) implies \(ab>0\), and exactly one of \(a<0\), \(a=0\), \(a>0\) holds). (Consider \(i^2\).)
+\item Construct a field with four elements: take the set \(\{0,1,\alpha,\alpha+1\}\) with arithmetic modulo \(2\) and the rule \(\alpha^2=\alpha+1\). Write its tables and check the axioms. Why is \(\mathbb Z/4\mathbb Z\) not this field?
+\item Consider the square arrays \(\begin{pmatrix}a&-b\\b&a\end{pmatrix}\), \(a,b\in\mathbb R\), added entry by entry and multiplied by the rule \[\begin{pmatrix}a&-b\\b&a\end{pmatrix}\begin{pmatrix}c&-d\\d&c\end{pmatrix}=\begin{pmatrix}ac-bd&-(ad+bc)\\ad+bc&ac-bd\end{pmatrix}.\] Show that they behave exactly like \(\mathbb C\). Which array corresponds to \(i\)?
+\item Prove Wilson's theorem: \((p-1)!\equiv-1\pmod p\) for every prime \(p\). (Pair each nonzero class with its inverse.)
+\item Let \(K\) be a finite field with \(q\) elements. Show that \(a^q=a\) for every \(a\in K\).
+\end{enumerate}
+\computerexercises{0.6}{Chapter00}{C0S6_ComplexNumbersAndFields.nb}{M0.6.1--M0.6.5}
+
+\section{Indexed notation, finite sums and products}
+\label{sec:indices}
+
+A point of \(\mathbb R^n\) has \(n\) coordinates, a polynomial of degree \(n\) has \(n+1\) coefficients, and a table of numbers with \(m\) rows and \(n\) columns has \(mn\) entries. To work with such objects for arbitrary \(n\) we need a compact and reliable notation for sums and products with an index. This section introduces it, together with the rules for manipulating sums: changing the index, splitting, interchanging double sums. These rules are elementary, but most computational errors are errors in handling indices.
+
+\subsection*{Sums and products with an index}
+
+\begin{mydef}{Finite sums and products}{sums}
+Let \(a_m,a_{m+1},\ldots,a_n\) be elements of a field \(K\) (or of \(\mathbb Z\)). Define
+\[
+\sum_{k=m}^na_k=a_m+a_{m+1}+\cdots+a_n,\qquad \prod_{k=m}^na_k=a_ma_{m+1}\cdots a_n .
+\]
+If \(n<m\), the sum is \emph{empty} and equals \(0\), and the product is empty and equals \(1\). More generally, for a finite index set \(I\) we write \(\sum_{i\in I}a_i\) and \(\prod_{i\in I}a_i\); by commutativity and associativity the order of the terms does not matter. Formally, \(\sum_{k=m}^{n}a_k\) is defined recursively by \(\sum_{k=m}^{m-1}a_k=0\) and \(\sum_{k=m}^{n+1}a_k=\bigl(\sum_{k=m}^na_k\bigr)+a_{n+1}\).
+\end{mydef}
+
+The letter \(k\) is a \emph{bound} (or dummy) index: \(\sum_{k=1}^nk^2\) and \(\sum_{j=1}^nj^2\) are the same number, and the index has no meaning outside the sum. The conventions for empty sums and products are chosen so that rules such as \(\sum_{k=1}^{n}a_k=\sum_{k=1}^{n-1}a_k+a_n\) remain valid for \(n=1\). We also write \(n!=\prod_{k=1}^nk\) (so \(0!=1\)) and \(a^n=\prod_{k=1}^na\) (so \(a^0=1\)).
+
+\begin{myexam}{Reading sum notation}{sum-reading}
+\begin{gather*}
+\sum_{k=1}^4(2k-1)=1+3+5+7=16,\qquad \sum_{k=0}^3 2^k=15,\qquad \sum_{k=5}^{3}k^2=0,\\
+\prod_{k=1}^5\frac{k}{k+1}=\frac12\cdot\frac23\cdots\frac56=\frac16 .
+\end{gather*}
+In the product almost everything cancels: each numerator cancels the preceding denominator. Such products, and the corresponding sums, are called \emph{telescoping}.
+\end{myexam}
+
+\begin{myprp}{Linearity and reindexing of finite sums}{sum-laws}
+For scalars \(a_k,b_k,c\) and integers \(m\le n+1\):
+\begin{enumerate}
+\item \(\sum_{k=m}^n(a_k+b_k)=\sum_{k=m}^na_k+\sum_{k=m}^nb_k\) and \(\sum_{k=m}^nca_k=c\sum_{k=m}^na_k\);
+\item (\emph{splitting}) \(\sum_{k=m}^na_k=\sum_{k=m}^la_k+\sum_{k=l+1}^na_k\) for \(m-1\le l\le n\);
+\item (\emph{shifting}) \(\sum_{k=m}^na_k=\sum_{j=m+r}^{n+r}a_{j-r}\) for every integer \(r\);
+\item (\emph{reversing}) \(\sum_{k=m}^na_k=\sum_{j=m}^na_{m+n-j}\);
+\item (\emph{telescoping}) \(\sum_{k=m}^n(a_{k+1}-a_k)=a_{n+1}-a_m\).
+\end{enumerate}
+\end{myprp}
+\begin{proof}
+(a), (b) These follow from commutativity, associativity and distributivity by induction on \(n\); for example (a) holds for the empty sum, and if it holds for \(n\), then adding \(a_{n+1}+b_{n+1}\) to both sides gives it for \(n+1\).
+\par\noindent(c), (d) These only rename the terms: \(j=k+r\) and \(j=m+n-k\) run through the stated ranges exactly once.
+\par\noindent(e) By (a) and (c), \(\sum_{k=m}^na_{k+1}-\sum_{k=m}^na_k=\sum_{j=m+1}^{n+1}a_j-\sum_{k=m}^na_k=a_{n+1}-a_m\).
+\end{proof}
+
+\begin{myexam}{Gauss's trick and telescoping}{gauss-sum}
+Let \(S=\sum_{k=1}^nk\). Reversing gives \(S=\sum_{k=1}^n(n+1-k)\); adding the two expressions term by term, \(2S=\sum_{k=1}^n(n+1)=n(n+1)\), so \(S=n(n+1)/2\).
+
+Since \(\frac1{k(k+1)}=\frac1k-\frac1{k+1}\), telescoping gives \(\displaystyle\sum_{k=1}^n\frac1{k(k+1)}=1-\frac1{n+1}\).
+\end{myexam}
+
+\begin{myprp}{A finite geometric sum}{geometric}
+For \(r\) in a field and \(n\in\mathbb N_0\),
+\[
+(1-r)\sum_{k=0}^nr^k=1-r^{n+1},\qquad\text{hence}\qquad \sum_{k=0}^nr^k=\frac{1-r^{n+1}}{1-r}\quad(r\neq1).
+\]
+For \(r=1\) the sum is \(n+1\).
+\end{myprp}
+\begin{proof}
+\((1-r)\sum_{k=0}^nr^k=\sum_{k=0}^n(r^k-r^{k+1})=1-r^{n+1}\) by telescoping. Divide by \(1-r\neq0\).
+\end{proof}
+\notebookref{0.7}{Chapter00}{C0S7_SumsAndProducts.nb}{\S\S1--3: sums as pictures, and geometric partial sums approaching their limit. Computer Exercises.}
+
+The formula with denominator must not be used when \(1-r=0\) in the field under consideration; in \(\mathbb F_2\), for instance, \(r=1\) gives the sum \(n+1\), which is \(0\) or \(1\) according to the parity of \(n\).
+
+\subsection*{Binomial coefficients}
+\begin{mydef}{Binomial coefficients}{binomial-def}
+For integers \(0\le k\le n\) let \(\displaystyle\binom nk=\frac{n!}{k!\,(n-k)!}\), and \(\binom nk=0\) for \(k<0\) or \(k>n\).
+\end{mydef}
+
+\begin{mytheo}{Pascal's rule and the binomial theorem}{binomial}
+\begin{enumerate}
+\item \(\binom nk\) is the number of \(k\)-element subsets of an \(n\)-element set; in particular it is an integer.
+\item \(\binom{n+1}k=\binom nk+\binom n{k-1}\) for all \(n\ge0\) and all \(k\).
+\item For \(a,b\) in a field (or in any commutative ring) and \(n\in\mathbb N_0\),
+\[
+(a+b)^n=\sum_{k=0}^n\binom nk a^kb^{n-k}.
+\]
+\end{enumerate}
+\end{mytheo}
+\begin{proof}
+(b) For \(1\le k\le n\), \(\binom nk+\binom n{k-1}=\frac{n!}{k!(n-k+1)!}\bigl((n-k+1)+k\bigr)=\binom{n+1}k\); the remaining cases are checked directly.
+\par\noindent(a) Let \(C(n,k)\) be the number of \(k\)-element subsets of \(\{1,\ldots,n\}\), with \(C(n,k)=0\) for \(k<0\) or \(k>n\). A \(k\)-subset of \(\{1,\ldots,n+1\}\) either avoids \(n+1\), and is then a \(k\)-subset of \(\{1,\ldots,n\}\), or contains \(n+1\), and is then obtained from a \((k-1)\)-subset of \(\{1,\ldots,n\}\) by adding \(n+1\). Hence \(C(n+1,k)=C(n,k)+C(n,k-1)\). The numbers \(C(n,k)\) and \(\binom nk\) satisfy the same rule (b) and agree for \(n=0\); by induction on \(n\) they agree for all \(n\).
+\par\noindent(c) Expanding \((a+b)\cdots(a+b)\) (\(n\) factors) means choosing \(a\) or \(b\) from each factor. The term \(a^kb^{n-k}\) arises once for every choice of the \(k\) factors that contribute \(a\), that is, \(\binom nk\) times.
+\end{proof}
+\notebookref{0.7}{Chapter00}{C0S7_SumsAndProducts.nb}{\S8: Pascal\textquotesingle s triangle, the binomial theorem, and Pascal\textquotesingle s triangle modulo $p$. Computer Exercises.}
+
+\subsection*{Double indices}
+
+\begin{mydef}{Two indices and the Kronecker symbol}{double-indices}
+A \emph{doubly indexed family} \((a_{ij})_{1\le i\le m,\,1\le j\le n}\) assigns a scalar \(a_{ij}\) to every pair \((i,j)\); it is a function \(\{1,\ldots,m\}\times\{1,\ldots,n\}\to K\), and it is usually displayed as a rectangular array with \(m\) rows and \(n\) columns, \(a_{ij}\) in row \(i\) and column \(j\). The \emph{Kronecker symbol} is
+\[
+\delta_{ij}=\begin{cases}1,&i=j,\\0,&i\neq j.\end{cases}
+\]
+\end{mydef}
+
+\begin{mytheo}{Finite double sums and coordinate selection}{double-sums}
+For a doubly indexed family \((a_{ij})\) and scalars \(a_i,b_j,x_j\):
+\begin{enumerate}
+\item (\emph{interchange}) \(\displaystyle\sum_{i=1}^m\sum_{j=1}^na_{ij}=\sum_{j=1}^n\sum_{i=1}^ma_{ij}=\sum_{(i,j)}a_{ij}\);
+\item (\emph{product of sums}) \(\displaystyle\Bigl(\sum_{i=1}^ma_i\Bigr)\Bigl(\sum_{j=1}^nb_j\Bigr)=\sum_{i=1}^m\sum_{j=1}^na_ib_j\);
+\item (\emph{selection}) \(\displaystyle\sum_{j=1}^n\delta_{ij}x_j=x_i\) for every \(1\le i\le n\);
+\item (\emph{triangular interchange}) \(\displaystyle\sum_{i=1}^n\sum_{j=1}^ia_{ij}=\sum_{j=1}^n\sum_{i=j}^na_{ij}\).
+\end{enumerate}
+\end{mytheo}
+\begin{proof}
+(a) Both iterated sums add every entry of the array exactly once, the first row by row, the second column by column; by commutativity and associativity the totals agree.
+\par\noindent(b) By distributivity, \(\bigl(\sum_ia_i\bigr)\bigl(\sum_jb_j\bigr)=\sum_ia_i\sum_jb_j=\sum_i\sum_ja_ib_j\): every choice of one term from each factor contributes one product.
+\par\noindent(c) In the sum only the term \(j=i\) has \(\delta_{ij}\neq0\).
+\par\noindent(d) Both sides add \(a_{ij}\) over the pairs with \(1\le j\le i\le n\), the left side row by row, the right side column by column.
+\end{proof}
+
+\begin{myexam}{A rectangular family}{array-example}
+Let \(a_{ij}=2i-j\) for \(1\le i\le2\), \(1\le j\le3\):
+\[
+\begin{array}{c|ccc|c}
+ & j=1 & j=2 & j=3 & \text{row sum}\\\hline
+i=1 & 1 & 0 & -1 & 0\\
+i=2 & 3 & 2 & 1 & 6\\\hline
+\text{column sum} & 4 & 2 & 0 & 6
+\end{array}
+\]
+The row sums add up to \(6\), and so do the column sums, as Theorem~\ref{th:double-sums}(a) predicts. For \((x_1,x_2,x_3,x_4)=(3,-2,7,5)\), the selection rule with \(i=3\) gives \(\sum_{j=1}^4\delta_{3j}x_j=7\).
+\end{myexam}
+\notebookref{0.7}{Chapter00}{C0S7_SumsAndProducts.nb}{\S\S4--7: row, column and total sums of a family; the Kronecker symbol; sums in a finite field. Computer Exercises.}
+
+\begin{myexam}{Two classical sums by interchange}{interchange-example}
+Using Theorem~\ref{th:double-sums}(d) with \(a_{ij}=1\):
+\(\sum_{i=1}^n i=\sum_{i=1}^n\sum_{j=1}^i1=\sum_{j=1}^n\sum_{i=j}^n1=\sum_{j=1}^n(n-j+1)\), which is the reversal used by Gauss. With \(a_{ij}=r^{i}\) one obtains \(\sum_{i=1}^n i\,r^i\) as a sum of geometric sums.
+\end{myexam}
+
+\subsection*{Free indices specify a family of equalities}
+An expression such as
+\[
+y_i=\sum_{j=1}^na_{ij}x_j\qquad(1\le i\le m)
+\]
+specifies \(m\) equations, one for each value of the \emph{free} index \(i\); the index \(j\) is bound by the sum. This is exactly how a system of \(m\) linear equations in \(n\) unknowns \(x_1,\ldots,x_n\) is written in one line. Two rules prevent most mistakes: a bound index may be renamed throughout its sum without changing anything, but it must not be used outside that sum; and a free index must have the same name on both sides of an equation. For instance, \(\sum_jb_{ij}\sum_kc_{jk}\) is fine, while \(\sum_jb_{ij}\sum_jc_{jk}\) is ambiguous: the two \(j\) must be different letters, \(\sum_jb_{ij}\sum_lc_{lk}\).
+
+\paragraph{Sums in a field of positive characteristic.} Repeated addition is interpreted in the field: the sum of six copies of \(1\) is \(6\) in \(\mathbb Q\) and \(0\) in \(\mathbb F_3\). The empty sum and the empty product are \(0\) and \(1\) in every field.
+
+\subsection*{Exercises}
+\exgroup{A. Practice}
+\begin{enumerate}[label=\textbf{0.7.\arabic*.},ref=0.7.\arabic*,leftmargin=*,itemsep=4pt,series=exsec]\raggedright
+\item Compute \(\sum_{k=1}^5k^2\), \(\sum_{k=0}^43^k\), \(\prod_{k=2}^6(1-1/k)\), \(\sum_{k=10}^{9}k\) and \(\prod_{k=1}^{0}k\).
+\item Write with \(\sum\) or \(\prod\): \(2+4+6+\cdots+100\); \(1-\frac12+\frac13-\cdots-\frac1{100}\); \(1\cdot3\cdot5\cdots(2n+1)\).
+\item Reindex \(\sum_{j=3}^{9}(2j-1)\) so that it starts at \(0\), and compute its value using the sum of odd integers.
+\item Evaluate \(1+r+\cdots+r^n\) at \(r=0\) and \(r=1\), including \(n=0\). Why should these cases be handled before using the formula with denominator \(1-r\)?
+\item Compute \(\sum_{k=1}^{99}\frac1{k(k+1)}\) and \(\sum_{k=2}^{n}\log\bigl(1-\frac1{k^2}\bigr)\) by telescoping.
+\item Expand \((x+y)^5\) and \((2-x)^4\). Find the coefficient of \(x^3\) in \((1+2x)^7\).
+\item Compute \(\sum_{i=1}^3\sum_{j=1}^4(i+2j)\) in both orders.
+\item Compute \(\sum_{j=1}^3\delta_{2j}\), \(\sum_{i=1}^3\sum_{j=1}^3\delta_{ij}\), and \(\sum_{j=1}^3(1-\delta_{1j})j\).
+\item Compute \(1+1+\cdots+1\) (\(10\) terms) in \(\mathbb F_2,\mathbb F_3,\mathbb F_5,\mathbb F_7\), and \(\sum_{k=0}^{4}2^k\) in \(\mathbb F_3\).
+\end{enumerate}
+\exgroup{B. Proofs}
+\begin{enumerate}[resume*=exsec]
+\item Prove that \(\sum_{i=1}^m\sum_{j=1}^n(i+j)=mn(m+n+2)/2\) for \(m,n\in\mathbb N_0\), including the empty cases.
+\item Prove \(\prod_{k=1}^n\frac k{k+1}=\frac1{n+1}\) for \(n\in\mathbb N_0\), both by cancellation and by induction.
+\item For \(1\le i,k\le n\) prove \(\sum_{j=1}^n\delta_{ij}\delta_{jk}=\delta_{ik}\).
+\item Prove \(\sum_{k=0}^n\binom nk=2^n\) and \(\sum_{k=0}^n(-1)^k\binom nk=0\) for \(n\ge1\), both from the binomial theorem and by counting subsets.
+\item Prove \(\sum_{k=0}^nk\binom nk=n2^{n-1}\) and \(\sum_{k=0}^n\binom nk^2=\binom{2n}n\).
+\item Group the product \(\bigl(\sum_{j=0}^ma_jt^j\bigr)\bigl(\sum_{k=0}^nb_kt^k\bigr)\) by powers of \(t\), and prove that the coefficient of \(t^r\) is \(\sum_{j=\max(0,r-n)}^{\min(m,r)}a_jb_{r-j}\) for \(0\le r\le m+n\).
+\item Prove that \(\bigl|\sum_{k=1}^na_k\bigr|\le\sum_{k=1}^n|a_k|\) for complex numbers \(a_k\).
+\item Prove that \(\binom pk\) is divisible by \(p\) for a prime \(p\) and \(0<k<p\).
+\end{enumerate}
+\exgroup{C. Challenges}
+\begin{enumerate}[resume*=exsec]
+\item Compute \(\sum_{k=1}^nk\,r^{k}\) for \(r\neq1\) in closed form, using a double sum or by differentiating the geometric sum.
+\item Prove the Cauchy--Schwarz inequality \[\Bigl(\sum_{k=1}^na_kb_k\Bigr)^2\le\Bigl(\sum_{k=1}^na_k^2\Bigr)\Bigl(\sum_{k=1}^nb_k^2\Bigr)\] for real numbers, by expanding \(\sum_{i,j}(a_ib_j-a_jb_i)^2\ge0\).
+\item Prove Vandermonde's identity \(\binom{m+n}r=\sum_{k}\binom mk\binom n{r-k}\) in two ways: by counting and by comparing coefficients in \((1+t)^{m+n}=(1+t)^m(1+t)^n\).
+\item Show that the number of odd entries in row \(n\) of Pascal's triangle is \(2^s\), where \(s\) is the number of \(1\)'s in the binary expansion of \(n\).
+\item Let \(\varepsilon_{ijk}\) (\(i,j,k\in\{1,2,3\}\)) be \(1\) if \((i,j,k)\) is \((1,2,3)\), \((2,3,1)\) or \((3,1,2)\), \(-1\) if it is \((1,3,2)\), \((3,2,1)\) or \((2,1,3)\), and \(0\) otherwise. Prove \(\sum_{k=1}^3\varepsilon_{ijk}\varepsilon_{lmk}=\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl}\).
+\end{enumerate}
+\computerexercises{0.7}{Chapter00}{C0S7_SumsAndProducts.nb}{M0.7.1--M0.7.5}
+
+\backmatter
+
+\chapter*{Answers and hints}
+\addcontentsline{toc}{chapter}{Answers and hints}\markboth{Answers and hints}{Answers and hints}
+This part gives answers to the practice exercises (group A) and hints or outlines for the proofs (group B) and the challenges (group C) of this module. A hint is meant to get you started; write out the complete argument yourself. The numbering matches the exercises in the text.
+
+\section*{Section 0.1}
+\begin{enumerate}[label=\textbf{0.1.\arabic*.},leftmargin=*,itemsep=5pt]\raggedright
+\item \(\{-1,0,1,2,3\}\) (note \((-2)^3=-8<-2\)); the second set is \(\varnothing\).
+\item \(\{3n:n\in\mathbb N\}\); \(\{2^n:n\in\mathbb N_0\}\); \(\{2k+1:k\in\mathbb Z\}\).
+\item \(\varnothing\) has no elements; \(\{\varnothing\}\) and \(\{\{\varnothing\}\}\) have one element each (different ones); \(\{\varnothing,\{\varnothing\}\}\) has two. Cardinalities \(0,1,1,2\).
+\item True: \(1\in A\), \(\{1\}\subseteq A\), \(\{1,2\}\in A\), \(\{1,2\}\subseteq A\), \(\{\{1,2\}\}\subseteq A\), \(\varnothing\subseteq A\). False: \(\{1\}\in A\), \(\varnothing\in A\).
+\item \(A=\{0,3,6,9\}\), \(B=\{1,3,5,7,9,11\}\). \(A\cup B=\{0,1,3,5,6,7,9,11\}\), \(A\cap B=\{3,9\}\), \(A\setminus B=\{0,6\}\), \(B\setminus A=\{1,5,7,11\}\), \(A^c=\{1,2,4,5,7,8,10,11\}\), \(A\triangle B=\{0,1,5,6,7,11\}\). Regions: \(\{0,6\}\), \(\{3,9\}\), \(\{1,5,7,11\}\), \(\{2,4,8,10\}\).
+\item \(A\cap(B\cup C)=\{a,b,d\}\); \((A\cap B)\cup C=\{a,b,d,f,g\}\); \(A\setminus(B\setminus C)=\{a,c\}\).
+\item The six triples \((1,b,c)\) with \(b\in\{1,2\}\), \(c\in\{1,2,3\}\).
+\item \(\varnothing,\{1\},\{2\},\{3\},\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}\); four of them contain \(1\).
+\item \((0,2]\) and \([0,1]\).
+\item \(200\) multiples of \(5\), \(142\) of \(7\), \(28\) of \(35\); so \(1000-(200+142-28)=686\).
+\item A rectangle; two vertical segments; the union of the two coordinate axes.
+\item Follow one element, as in the text.
+\item Show \(A\subseteq B\Rightarrow A\cap B=A\Rightarrow A\cup B=B\Rightarrow A\subseteq B\), and \(A\subseteq B\Leftrightarrow A\setminus B=\varnothing\) directly from the definitions.
+\item An element of \(A\) is in \(B\) or not in \(B\), and not both.
+\item For the last identity use associativity (Exercise 0.1.23) or check the four regions.
+\item An element is outside the union iff it is outside every \(A_i\). For \(I=\varnothing\): \(\bigl(\bigcup_\varnothing\bigr)^c=\varnothing^c=U=\bigcap_\varnothing\), as required.
+\item \((a,x)\) lies in either side iff \(a\in A\) and \(x\) lies in \(B\) or in \(C\) (resp.\ in both).
+\item Proper example: \(A=B=\{1\}\), \(C=D=\{2\}\); the pair \((1,2)\) lies on the right only.
+\item If \(a\in A\), pick \(c\in C\); then \((a,c)\in A\times C=B\times C\), so \(a\in B\). If \(C=\varnothing\), both products are empty for every \(A,B\).
+\item For the equality case: if neither set contains the other, pick \(a\in A\setminus B\) and \(b\in B\setminus A\); then \(\{a,b\}\subseteq A\cup B\) is in neither power set.
+\item Apply the two-set formula to \(A\cup B\) and \(C\), and use distributivity for \((A\cup B)\cap C\).
+\item The first is true (De Morgan inside \(A\)); the second fails for \(A=\{1,2\}\), \(B=\{1\}\), \(C=\{2\}\): the left side is \(A\), the right side \(\varnothing\).
+\item An element lies in \(A_1\triangle\cdots\triangle A_n\) iff it lies in an \emph{odd} number of the \(A_i\). Prove this by induction; associativity follows.
+\item The condition \(S\subseteq T\) holds exactly when it holds for each element separately: no \(x\) lies in \(S\) but not in \(T\). So for each \(x\) three of the four possibilities are allowed (in neither, only in \(T\), in both), and the choices for different elements are independent: \(3^n\) pairs. Likewise \(S\cap T=\varnothing\) excludes only ``\(x\) in both'', so there are \(3^n\) disjoint pairs. (Equivalently, \((S,T)\mapsto(S,T\setminus S)\) is a bijection from the first kind of pair to the second.)
+\item \(A_1=\{\varnothing\}\), \(A_2=\{\varnothing,\{\varnothing\}\}\), \(A_3=\{A_0,A_1,A_2\}\). By induction \(A_k=\{A_0,\ldots,A_{k-1}\}\).
+\item \(18+14+11-7-6-5+3=28\) study at least one language, so \(2\) study none. In general \(|\bigcup A_i|=\sum_{\varnothing\neq J}(-1)^{|J|+1}|\bigcap_{j\in J}A_j|\); prove it by counting how often an element of exactly \(r\ge1\) sets is counted: \(\sum_{k\ge1}(-1)^{k+1}\binom rk=1\).
+\item \(A_n=\{n,n+1,\ldots\}\). For finite nonempty \(A_1\supseteq A_2\supseteq\cdots\) the sizes decrease and must stabilize, so from some point on all \(A_n\) are equal and the intersection is that nonempty set.
+\end{enumerate}
+
+\section*{Section 0.2}
+\begin{enumerate}[label=\textbf{0.2.\arabic*.},leftmargin=*,itemsep=5pt]\raggedright
+\item (a) true statement; (b) not a statement; (c) true statement; (d) false statement.
+\item \(P\Rightarrow(Q\Rightarrow P)\) is a tautology. \((P\Rightarrow Q)\Rightarrow P\) is false when \(P\) is false.
+\item Converse: if an integer is even, then it is divisible by \(6\) (false: \(2\)). Contrapositive: if an integer is odd, then it is not divisible by \(6\) (true, equivalent to the statement).
+\item (a) If a number is a perfect fourth power, then it is a square. (b) If \(n\) is prime, then \(n\neq1\). (c) If \(f\) is continuous on \([0,1]\), then it is integrable there.
+\item (a) Some student failed. (b) Every prime is odd. (c) There is \(\varepsilon>0\) such that every \(\delta>0\) satisfies \(\delta\ge\varepsilon\). (d) It rains and the match is not cancelled.
+\item (a) false (\(x=-1\)); (b) true; (c) true (\(y=0\)); (d) true (\(x=0\)); (e) true.
+\item Over \(\mathbb N\): (a) false (\(x=2\)); (b) true; (c) false (\(y=0\notin\mathbb N\)); (d) true (\(x=1\)); (e) true. Over \(\mathbb C\), (a) is true.
+\item \(a=1,b=-1\); \(9\); \(A=\{1\}\), \(B=\varnothing\).
+\item \(\forall x,y\in\mathbb R:(x<y\Rightarrow f(x)\le f(y))\). Negation: \(\exists x,y\in\mathbb R:\ x<y\land f(x)>f(y)\).
+\item False (\(0,1\)); false (\(0,\pm1\)); true (\(x=1\)).
+\item Truth tables.
+\item The second equivalence: \(P\Rightarrow(Q\lor R)\equiv\neg P\lor Q\lor R\equiv\neg(P\land\neg Q)\lor R\). In a proof by cases you may assume \(P\) and that the first case \(Q\) fails.
+\item If one \(x\) works for every \(y\), it works for each given \(y\). Counterexample: \(P(x,y)\): ``\(x>y\)'' on \(\mathbb N\).
+\item For \(\lor\): over \(\mathbb Z\), every integer is even or odd, but not every integer is even, and not every integer is odd. Dually, \(\exists x:(P\lor Q)\equiv(\exists x:P)\lor(\exists x:Q)\), while \(\exists\) does not distribute over \(\land\).
+\item \(\exists\varepsilon>0\ \forall N\ \exists n\ge N:|a_n|\ge\varepsilon\). For \(a_n=(-1)^n\) take \(\varepsilon=1\).
+\item Existence plus uniqueness, written in one formula.
+\item There are positive integers \(a,b\) with \(n=ab\), \(a\neq1\) and \(b\neq1\); equivalently, there are integers \(a,b\) with \(1<a<n\), \(1<b<n\) and \(n=ab\).
+\item Each row of a truth table is described by a conjunction of \(P\) or \(\neg P\) with \(Q\) or \(\neg Q\); take the disjunction of the rows where the value is \(T\), and rewrite \(\lor\) by De Morgan. Then \(\neg P=P\uparrow P\) and \(P\land Q=\neg(P\uparrow Q)\).
+\item \(16\); in \(n\) variables \(2^{2^n}\).
+\item If \(A\) were a knave, his statement would be false; but an implication with a false hypothesis (``I am a knight'') is true. So \(A\) is a knight, the statement is true, and \(B\) is a knave.
+\item In uniform continuity \(\delta\) must be chosen before \(a\). For \(x^2\) and \(\varepsilon=1\): \(|(a+\delta/2)^2-a^2|=a\delta+\delta^2/4>1\) for large \(a\), whatever \(\delta\) is.
+\end{enumerate}
+
+\section*{Section 0.3}
+\begin{enumerate}[label=\textbf{0.3.\arabic*.},leftmargin=*,itemsep=5pt]\raggedright
+\item \((2k+1)+(2l+1)=2(k+l+1)\), \((2k+1)(2l+1)=2(2kl+k+l)+1\).
+\item If \(n\) is even, \(n^2\) is even. The text proved ``\(n^2\) even \(\Rightarrow\) \(n\) even'' by the same contraposition.
+\item Cases \(n=3k,3k+1,3k+2\); or note \(n^3-n=(n-1)n(n+1)\).
+\item \(47=7\cdot6+5\); \(-47=(-8)\cdot6+1\); \(5=0\cdot9+5\).
+\item Step: \(n^2+(2n+1)=(n+1)^2\).
+\item Step: \(\bigl(n(n+1)/2\bigr)^2+(n+1)^3=\bigl((n+1)(n+2)/2\bigr)^2\).
+\item \(2^5=32>25\). The step \(2^{n+1}=2\cdot2^n>2n^2\ge(n+1)^2\) needs \(n^2\ge2n+1\), true for \(n\ge3\); but the base cases \(n=3,4\) fail (\(8<9\), \(16=16\)).
+\item Pigeonhole with the four remainders modulo \(4\).
+\item The step ``\(a+b=b\)'' divides by \(a-b=0\).
+\item As for \(\sqrt2\), using ``\(3\mid n^2\Rightarrow3\mid n\)'' (cases mod \(3\)). For \(\sqrt4\) this step fails: \(4\mid n^2\) does not imply \(4\mid n\) (\(n=2\)), and indeed \(\sqrt4=2\).
+\item For \(\sqrt p\) use \(p\mid n^2\Rightarrow p\mid n\) (unique factorization). If \(\sqrt2+\sqrt3=r\in\mathbb Q\), squaring gives \(\sqrt6=(r^2-5)/2\in\mathbb Q\), impossible by a similar argument.
+\item No \(p_i\) divides \(p_1\cdots p_k+1\), but it has a prime factor.
+\item Step: \((n+1)^3+5(n+1)=(n^3+5n)+3n(n+1)+6\), and \(n(n+1)\) is even.
+\item \(12=4\cdot3\), \(13=4\cdot2+5\), \(14=4+2\cdot5\), \(15=3\cdot5\); for \(n\ge16\) use \(n-4\).
+\item Induction for the sum; for \(F_n<2^n\) use strong induction: \(F_{n+2}<2^{n+1}+2^n<2^{n+2}\).
+\item Induction, or: ordered pairs of distinct elements number \(n(n-1)\), and each subset arises from two pairs.
+\item If \(x+r=s\in\mathbb Q\), then \(x=s-r\in\mathbb Q\). The sum \(\sqrt2+(-\sqrt2)=0\) is rational.
+\item Pigeonhole with the \(n\) boxes \(\{1,2\},\{3,4\},\ldots,\{2n-1,2n\}\).
+\item The odd parts \(u\) take only \(n\) values; two numbers \(2^ku\), \(2^lu\) with the same \(u\) divide one another.
+\item Existence by strong induction (subtract the largest power of \(2\) not exceeding \(n\)); uniqueness: the largest power must be that one.
+\item Two of the numbers \(1,11,\ldots\) (\(n+1\) of them) have the same remainder mod \(n\); their difference is \(11\ldots100\ldots0\).
+\item See the remark after Theorem~0.3.8 in the text for one direction.
+\item If \(\sqrt2^{\sqrt2}\) is rational, take \(a=b=\sqrt2\); otherwise take \(a=\sqrt2^{\sqrt2}\), \(b=\sqrt2\), and \(a^b=2\). We do not learn which case occurs.
+\end{enumerate}
+
+\section*{Section 0.4}
+\begin{enumerate}[label=\textbf{0.4.\arabic*.},leftmargin=*,itemsep=5pt]\raggedright
+\item (a) antisymmetric, transitive; (b) reflexive, antisymmetric, transitive; (c) reflexive, symmetric, transitive; (d) reflexive, symmetric; (e) symmetric, antisymmetric, transitive (vacuously), not reflexive.
+\item Mod 4: \([0],[1],[2],[3]\); mod 5: \([0],\ldots,[4]\). \(-17\in[3]\), \(2026\in[1]\) modulo \(5\).
+\item \([2]\), \([4]\), \([6]\), \([x]=[5]\).
+\item The classes are the circles about the origin, together with \(\{(0,0)\}\).
+\item The representative is \(x-\lfloor x\rfloor\).
+\item On \(\{1,2\}\): two. On \(\{1,2,3\}\): five (one block; three ways to split into two blocks; three singletons).
+\item \(\{3,6,9\},\{1,4,7,10\},\{2,5,8\}\); \(\{1,2,3\},\{4,\ldots,9\},\{10\}\).
+\item \(7^k\bmod10\) runs through \(7,9,3,1\); \(2026\equiv2\pmod4\), so the last digit is \(9\).
+\item E.g.\ \(\{(1,1),(2,2),(3,3),(1,2),(2,3),(1,3)\}\) (not symmetric); \(\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3),(3,2)\}\) (not transitive); \(\{(1,1),(1,2),(2,1),(2,2)\}\) on \(\{1,2,3\}\) (not reflexive).
+\item The argument needs some \(y\) with \(x\sim y\). Example: \(\varnothing\) on a nonempty set.
+\item Intersection: check the three properties. Union: congruence mod \(2\) and mod \(3\) on \(\mathbb Z\); \(0\sim2\), \(2\sim5\) but \(0\not\sim5\).
+\item Transitivity: from \(ad=bc\), \(cf=de\) get \(adf=bcf=bde\), so \(d(af-be)=0\) and \(d\neq0\). For addition, replace \((a,b)\) by \((a',b')\) with \(ab'=a'b\) and compare.
+\item Induction using Proposition~0.4.9; \(10\equiv1\pmod9\).
+\item \([1]=[3]\) but \(1^2\neq3^2\) in \(\mathbb Z\); while \(1^2\equiv3^2\pmod4\) (Exercise 0.4.13).
+\item The classes partition \(A\) into blocks of size \(k\).
+\item Send each element to its block.
+\item \(15\). \(B_{n+1}=\sum_{k=0}^n\binom nkB_k\): choose the other members of the block of the new element.
+\item Reflexive: \(f-f=0\) is constant. Symmetric: \(g-f=-(f-g)\). Transitive: \(f-h=(f-g)+(g-h)\) is a sum of constants. The class of \(x^2\) is \(\{x^2+c:c\in\mathbb R\}\), the vertical translates of the parabola.
+\item \(x\sim y\) iff \(x=y\) or there is a chain in which consecutive elements are related by \(R\) or by its reverse.
+\item \([a]\) is invertible iff \(\gcd(a,m)=1\); for \(a=2\) this means \(m\) odd.
+\end{enumerate}
+
+\section*{Section 0.5}
+\begin{enumerate}[label=\textbf{0.5.\arabic*.},leftmargin=*,itemsep=5pt]\raggedright
+\item (a) no (negative inputs); (b) yes; (c) yes (unique real cube root); (d) no (two values).
+\item \(f(x)=(x-1)^2-1\): \(f([0,3])=[-1,3]\); \(f^{-1}([0,3])=[-1,0]\cup[2,3]\); \(f^{-1}(-1)=\{1\}\); \(f^{-1}(-2)=\varnothing\).
+\item (a) injective, not surjective; (b) surjective, not injective; (c) injective, not surjective; (d) bijective; (e) bijective, inverse \((u,v)\mapsto((u+v)/2,(u-v)/2)\).
+\item \(x^2+1\), \((x+1)^2\), \(x+2\), \(x^4\).
+\item \(f(x)=2\) would give \(1=-2\); solving \(y=f(x)\) gives \(f^{-1}(y)=(y+1)/(y-2)\).
+\item \(8\) functions, \(6\) surjective, \(0\) injective.
+\item \(k=1,3,5,7\). Conjecture: exactly when \(\gcd(k,n)=1\).
+\item Parallel lines \(y=2x-c\); vertical lines \(\{(a,b,z):z\in\mathbb R\}\).
+\item If \(f\) is not injective, \(f(a)=f(a')\) with \(a\neq a'\), and \(S=\{a\}\), \(S'=\{a'\}\) give a counterexample.
+\item Use Proposition~0.5.5(c) and the same kind of examples.
+\item \(f(n)=n+1\), \(g(n)=\max(n-1,1)\).
+\item Proposition~0.5.10(c). Example: \(f:\{1\}\to\{1,2\}\), \(g:\{1,2\}\to\{1\}\).
+\item \(g=g\circ(f\circ h)=(g\circ f)\circ h=h\).
+\item \(f_a\circ f_b(x)=x+a+b\); \(f_{-a}\) is the inverse.
+\item \(\bar f\) is well defined because \([a]=[a']\) means \(f(a)=f(a')\); it is injective by the same equivalence.
+\item All maps minus the two constant ones.
+\item If \(f\) were surjective, \(D=\{a:a\notin f(a)\}=f(d)\) for some \(d\), and \(d\in D\iff d\notin D\).
+\item \(n\mapsto n/2\) for even \(n\), \(n\mapsto-(n-1)/2\) for odd \(n\); \((a,b)\mapsto2^{a-1}(2b-1)\).
+\item \(3^m-3\cdot2^m+3\).
+\item If \(b=f(a)\), then \(f(b)=f(f(a))=f(a)=b\).
+\item \(f\) is bijective; among the finitely many powers \(f,f^2,\ldots\) two coincide, \(f^i=f^j\) with \(i<j\); cancel \(f^i\).
+\end{enumerate}
+
+\section*{Section 0.6}
+\begin{enumerate}[label=\textbf{0.6.\arabic*.},leftmargin=*,itemsep=5pt]\raggedright
+\item No; yes; yes; no (\([2][3]=[0]\), not closed); no (\(a^b\) is not associative: \((2^2)^3\neq2^{(2^3)}\)).
+\item \(11-2i\); \(-1+2i\); \(-1\); \(32\).
+\item \(\pm2i\); \(\pm(1+i)/\sqrt2\); \(1,(-1\pm i\sqrt3)/2\); \((\pm1\pm i)/\sqrt2\).
+\item \(\sqrt2(\cos\frac\pi4+i\sin\frac\pi4)\), \(2(\cos\pi+i\sin\pi)\), \(2(\cos(-\frac\pi6)+i\sin(-\frac\pi6))\); \((1+i)^8=16\), \((\sqrt3-i)^6=-64\).
+\item Circle about \(1\) of radius \(2\); open right half-plane; the real axis.
+\item In \(\mathbb Z/4\mathbb Z\) only \([1]\) and \([3]\) are invertible.
+\item \([8]\), \([2]\), \([13]\).
+\item \(x=-1\) in \(\mathbb Q\); \(x=4\) in \(\mathbb F_5\); \(x=6\) in \(\mathbb F_7\). In \(\mathbb F_3\) the equation reads \(1=1\): every \(x\) is a solution.
+\item The first is not a field (\(1/2\) is missing); the second is (rationalize the denominator).
+\item Check that \(b^{-1}a^{-1}\) is an inverse of \(ab\); \(x=a^{-1}b\).
+\item Use uniqueness of negatives and inverses.
+\item If \(p(z)=0\) with real coefficients, conjugate the equation.
+\item The roots are distinct points of the circle; the sum is \((1-\zeta_1^n)/(1-\zeta_1)=0\).
+\item If the characteristic is \(n=ab\) with \(1<a,b<n\), then \((1+\cdots+1)(1+\cdots+1)=0\) with \(a\) and \(b\) terms, contradicting Proposition~0.6.4(b).
+\item The middle binomial coefficients are divisible by \(p\) (Exercise 0.7.17).
+\item Multiply \(a\cdot1,a\cdot2,\ldots,a\cdot(p-1)\) and compare with \((p-1)!\).
+\item Closure under products: \((a+b\sqrt2)(c+d\sqrt2)=(ac+2bd)+(ad+bc)\sqrt2\).
+\item Either \(i>0\) or \(-i>0\); in both cases \(i^2=(-i)^2=-1>0\), and also \(1=1^2>0\).
+\item \(\alpha(\alpha+1)=\alpha^2+\alpha=1\), so every nonzero element is invertible. In \(\mathbb Z/4\mathbb Z\), \(1+1\neq0\).
+\item \(a+bi\leftrightarrow\begin{pmatrix}a&-b\\b&a\end{pmatrix}\); \(i\leftrightarrow\begin{pmatrix}0&-1\\1&0\end{pmatrix}\).
+\item Only \(1\) and \(p-1\) are their own inverses.
+\item The nonzero elements form a group of order \(q-1\); argue as in Fermat's theorem.
+\end{enumerate}
+
+\section*{Section 0.7}
+\begin{enumerate}[label=\textbf{0.7.\arabic*.},leftmargin=*,itemsep=5pt]\raggedright
+\item \(55\); \(121\); \(1/6\); \(0\); \(1\).
+\item \(\sum_{k=1}^{50}2k\); \(\sum_{k=1}^{100}(-1)^{k+1}/k\); \(\prod_{k=0}^{n}(2k+1)\).
+\item \(\sum_{i=0}^{6}(2i+5)=77\).
+\item At \(r=0\) the sum is \(1\) (\(0^0=1\)); at \(r=1\) it is \(n+1\); the formula divides by \(1-r\).
+\item \(99/100\); \(\log\frac{n+1}{2n}\).
+\item \(x^5+5x^4y+10x^3y^2+10x^2y^3+5xy^4+y^5\); \(16-32x+24x^2-8x^3+x^4\); \(\binom73\,2^3=280\).
+\item \(84\).
+\item \(1\); \(3\); \(5\).
+\item \(0,1,0,3\); \(31=1\) in \(\mathbb F_3\).
+\item Split the sum and use \(\sum i=m(m+1)/2\).
+\item The product telescopes.
+\item Only \(j=i\) contributes, giving \(\delta_{ik}\).
+\item Put \(a=b=1\) and \(a=-1,b=1\); a set has as many subsets of even as of odd size.
+\item Count pairs (subset, chosen element); for the second, Vandermonde with \(m=n=r\).
+\item Collect the products \(a_jb_k\) with \(j+k=r\).
+\item Triangle inequality and induction.
+\item \(p\) divides \(p!\) but not \(k!(p-k)!\).
+\item \(\displaystyle\frac{r-(n+1)r^{n+1}+nr^{n+2}}{(1-r)^2}\).
+\item Expand: \(\sum_{i,j}(a_ib_j-a_jb_i)^2=2\bigl(\sum a_i^2\sum b_j^2-(\sum a_ib_i)^2\bigr)\).
+\item Choose \(r\) people from \(m\) men and \(n\) women.
+\item Use Pascal's rule modulo \(2\), or Lucas's theorem.
+\item Both sides change sign when \(i,j\) are exchanged; check the cases \(i=l,j=m\) and \(i=m,j=l\).
+\end{enumerate}
+
+\chapter*{References and reading notes}
+\addcontentsline{toc}{chapter}{References and reading notes}
+The foundations draw on Liesen--Mehrmann, Chapters 2--3; Robinson, the scalar-field discussion and induction appendix; Kuttler/Lyryx, the prerequisite appendix; Dillon, Appendix A (logic, sets, well-definedness, counting, equivalence relations, mappings); and Weintraub, \emph{Linear Algebra for the Young Mathematician}, Appendix A (fields). Many exercises are modelled on the exercise sets of these books.
+\begin{thebibliography}{99}
+\bibitem{LM} J\"org Liesen and Volker Mehrmann, \emph{Linear Algebra}, Springer Undergraduate Mathematics Series, Springer, 2015.
+\bibitem{Robinson} Derek J. S. Robinson, \emph{A Course in Linear Algebra with Applications}, second edition, World Scientific, 2006.
+\bibitem{Kuttler} Lyryx Learning, \emph{A First Course in Linear Algebra}, based on the original text by K. Kuttler, Version 2017, Revision A. The supplied edition states Creative Commons Attribution 4.0: \url{https://creativecommons.org/licenses/by/4.0/}.
+\bibitem{Dillon} Meighan I. Dillon, \emph{Linear Algebra: Vector Spaces and Linear Transformations}, Pure and Applied Undergraduate Texts 57, American Mathematical Society, 2022.
+\bibitem{Young} Steven H. Weintraub, \emph{Linear Algebra for the Young Mathematician}, Pure and Applied Undergraduate Texts 42, American Mathematical Society, 2019.
+\end{thebibliography}
+
+\chapter*{List of Mathematica notebooks}\addcontentsline{toc}{chapter}{List of Mathematica notebooks}\markboth{List of Mathematica notebooks}{List of Mathematica notebooks}
+All notebooks are in the subfolder \texttt{programs}.
+\begin{description}[leftmargin=0pt,itemsep=4pt]
+\item[\nbhref{C0S1_SetsAndProducts.nb}{Notebook 0.1}] \nbhref{C0S1_SetsAndProducts.nb}{\texttt{C0S1\_SetsAndProducts.nb}}\\
+Venn diagrams, set operations, products, power sets, solution sets, inclusion--exclusion. Computer Exercises.
+\item[\nbhref{C0S2_LogicAndQuantifiers.nb}{Notebook 0.2}] \nbhref{C0S2_LogicAndQuantifiers.nb}{\texttt{C0S2\_LogicAndQuantifiers.nb}}\\
+Truth tables, converse and contrapositive, quantifiers, counterexamples, existence and uniqueness. Computer Exercises.
+\item[\nbhref{C0S3_ProofAndInduction.nb}{Notebook 0.3}] \nbhref{C0S3_ProofAndInduction.nb}{\texttt{C0S3\_ProofAndInduction.nb}}\\
+Parity, $\sqrt2$, induction, a false pattern of primes, prime factorization, the pigeonhole principle. Computer Exercises.
+\item[\nbhref{C0S4_RelationsAndPartitions.nb}{Notebook 0.4}] \nbhref{C0S4_RelationsAndPartitions.nb}{\texttt{C0S4\_RelationsAndPartitions.nb}}\\
+Properties of relations, congruence classes, fibers, well-defined operations on classes. Computer Exercises.
+\item[\nbhref{C0S5_Functions.nb}{Notebook 0.5}] \nbhref{C0S5_Functions.nb}{\texttt{C0S5\_Functions.nb}}\\
+Images and preimages, injective and surjective maps, composition, inverses, one-sided inverses. Computer Exercises.
+\item[\nbhref{C0S6_ComplexNumbersAndFields.nb}{Notebook 0.6}] \nbhref{C0S6_ComplexNumbersAndFields.nb}{\texttt{C0S6\_ComplexNumbersAndFields.nb}}\\
+Complex numbers in the plane, residues, finite fields, polar form and roots of unity. Computer Exercises.
+\item[\nbhref{C0S7_SumsAndProducts.nb}{Notebook 0.7}] \nbhref{C0S7_SumsAndProducts.nb}{\texttt{C0S7\_SumsAndProducts.nb}}\\
+Finite sums and products, geometric sums, double sums, the Kronecker symbol, Pascal\textquotesingle s triangle and the binomial theorem. Computer Exercises.
+\end{description}
+\end{document}
