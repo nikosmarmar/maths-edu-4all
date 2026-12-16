@@ -9,7 +9,7 @@ A static website: mathematics notes (PDF) with Mathematica notebooks. It needs n
 | `index.html` | Home page with the list of modules |
 | `assets/module.css` | Styles of the module pages |
 | `mathematical_logic_module/index.html` | Module page: PDF notes and programs |
-| `mathematical_logic_module/mathlogic.pdf` | The notes |
+| `mathematical_logic_module/foundations.pdf` | The notes |
 | `mathematical_logic_module/programs/` | Notebooks C0S1-C0S7 and the programs page |
 
 Keep the folders together: the pages and the PDF use relative links (for example, the notebook links in the PDF point to `programs/` beside it).
