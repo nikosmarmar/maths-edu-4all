@@ -11,6 +11,9 @@ A static website: mathematics notes (PDF) with Mathematica notebooks. It needs n
 | `mathematical_logic_module/index.html` | Module page: PDF notes and programs |
 | `mathematical_logic_module/foundations.pdf` | The notes |
 | `mathematical_logic_module/programs/` | Notebooks C0S1-C0S7 and the programs page |
+| `vector_spaces_module/index.html` | Module page of Vector Spaces |
+| `vector_spaces_module/vector_spaces.pdf` | The notes |
+| `vector_spaces_module/programs/` | Notebooks C2S1-C2S9 and the programs page |
 
 Keep the folders together: the pages and the PDF use relative links (for example, the notebook links in the PDF point to `programs/` beside it).
 
