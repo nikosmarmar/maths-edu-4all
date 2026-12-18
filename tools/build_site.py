@@ -87,15 +87,36 @@ FOUND = [
 ]
 V = "vector_spaces_module"
 VEC = [
- ("Vector spaces and their examples", "C2S1_VectorSpaces.nb", "Sums and scalar multiples in the plane, testing the laws (V1)–(V8), polynomials as coefficient lists and over F<sub>p</sub>, functions as vectors."),
- ("Subspaces", "C2S2_Subspaces.nb", "Subsets of the plane that are and are not subspaces, null spaces in space, two planes and their intersection, the subspaces of F<sub>2</sub><sup>2</sup> and F<sub>2</sub><sup>3</sup>."),
- ("Linear combinations and spans", "C2S3_Span.nb", "Combinations in the plane, a plane spanned by two vectors, membership by elimination, equations of a span, the null space as a span."),
- ("Linear independence", "C2S4_Independence.nb", "Independence of two and three vectors in pictures, relations read from the reduced form, sample matrices of functions."),
- ("Bases and coordinates", "C2S5_Bases.nb", "A basis as a grid and coordinates, extracting a basis step by step, coordinates of polynomials, the change-of-coordinates matrix."),
- ("Dimension", "C2S6_Dimension.nb", "The exchange procedure, extending to a basis, counting over finite fields, Fibonacci-type sequences and Binet’s formula, the clubs of Oddtown."),
- ("Sums and direct sums", "C2S7_Sums.nb", "Two planes with their sum and intersection, computing intersections, decomposing a vector along two lines, symmetric/skew and even/odd parts."),
- ("Row space, column space and null space", "C2S8_MatrixSpaces.nb", "Row, column and null spaces, columns of A versus columns of its reduced form, rank plus nullity, the rank factorization."),
- ("An application: error-correcting codes", "C2S9_ErrorCorrectingCodes.nb", "Weights and distances, a code as a null space, encoding with the generator matrix, syndrome decoding with one and two errors, the balls of radius one, Hamming codes with r check bits."),
+ ("matrices_and_linear_systems", "B", "Matrices and linear systems",
+  "Fields, vectors and matrices with their arithmetic, row reduction and rank, homogeneous and inhomogeneous systems, invertible matrices: the facts used in the module, numbered B.1–B.18 and stated without proofs. Also notes on Mathematica and the references.",
+  None, None),
+ ("vector_spaces_and_their_examples", 1, "Vector spaces and their examples",
+  "The definition of a vector space, first examples, consequences of the laws, polynomials, spaces of functions and of sequences, why the field must be declared.",
+  "C2S1_VectorSpaces.nb", "Sums and scalar multiples in the plane, testing the laws (V1)–(V8), polynomials as coefficient lists and over F<sub>p</sub>, functions as vectors."),
+ ("subspaces", 2, "Subspaces",
+  "The subspace test, subspaces of R<sup>2</sup> and R<sup>3</sup>, solution sets of linear systems, subspaces of matrices, polynomials, functions and sequences, intersections and unions.",
+  "C2S2_Subspaces.nb", "Subsets of the plane that are and are not subspaces, null spaces in space, two planes and their intersection, the subspaces of F<sub>2</sub><sup>2</sup> and F<sub>2</sub><sup>3</sup>."),
+ ("linear_combinations_and_spans", 3, "Linear combinations and spans",
+  "Linear combinations, the span as the smallest subspace containing given vectors, deciding membership by elimination, two descriptions of a subspace, spans of polynomials, matrices and functions.",
+  "C2S3_Span.nb", "Combinations in the plane, a plane spanned by two vectors, membership by elimination, equations of a span, the null space as a span."),
+ ("linear_independence", 4, "Linear independence",
+  "Independent and dependent families, testing independence by elimination, dependence as a superfluous vector, independence of polynomials and functions, the role of the field.",
+  "C2S4_Independence.nb", "Independence of two and three vectors in pictures, relations read from the reduced form, sample matrices of functions."),
+ ("bases_and_coordinates", 5, "Bases and coordinates",
+  "Bases and unique representation, standard bases, extracting a basis from a spanning family, coordinates, changing the basis.",
+  "C2S5_Bases.nb", "A basis as a grid and coordinates, extracting a basis step by step, coordinates of polynomials, the change-of-coordinates matrix."),
+ ("dimension", 6, "Dimension",
+  "The exchange theorem, dimension, extending to a basis, dimension of subspaces, infinite-dimensional spaces, two applications: Fibonacci-type sequences and the clubs of Oddtown.",
+  "C2S6_Dimension.nb", "The exchange procedure, extending to a basis, counting over finite fields, Fibonacci-type sequences and Binet’s formula, the clubs of Oddtown."),
+ ("sums_and_direct_sums", 7, "Sums and direct sums",
+  "The sum of subspaces, the dimension formula, computing an intersection, direct sums and complements, more than two summands.",
+  "C2S7_Sums.nb", "Two planes with their sum and intersection, computing intersections, decomposing a vector along two lines, symmetric/skew and even/odd parts."),
+ ("row_column_and_null_spaces", 8, "Row space, column space and null space",
+  "The three subspaces of a matrix, bases from the reduced echelon form, the rank–nullity theorem and its consequences.",
+  "C2S8_MatrixSpaces.nb", "Row, column and null spaces, columns of A versus columns of its reduced form, rank plus nullity, the rank factorization."),
+ ("error_correcting_codes", 9, "An application: error-correcting codes",
+  "Words, weight and distance, linear codes and their minimum distance, detecting and correcting errors, generator and parity-check matrices, the Hamming code, perfect codes.",
+  "C2S9_ErrorCorrectingCodes.nb", "Weights and distances, a code as a null space, encoding with the generator matrix, syndrome decoding with one and two errors, the balls of radius one, Hamming codes with r check bits."),
 ]
 
 def file_box(kind, name, href, desc, sz):
@@ -114,7 +135,7 @@ def pdf_box(kind, name, url, desc, sz):
 def home():
     pre = ""
     found_list = "".join(f"<li>{E(t)}</li>" for _, t, *_ in FOUND)
-    vec_list = "".join(f"<li>{E(t)}</li>" for t, *_ in VEC)
+    vec_list = "".join(f"<li>{E(t)}</li>" for _, n, t, *_ in VEC if n != "B")
     s = head("maths-edu-4all · Mathematics and computer programs",
              "Free mathematics notes with exercises and answers, and Mathematica notebooks for experimenting, for undergraduate and graduate students.", pre)
     s += header(pre, "home")
@@ -190,6 +211,7 @@ def home():
         <p class="muted">Vector spaces over arbitrary fields, from the definition to dimension, the fundamental subspaces of a matrix and error-correcting codes.</p>
         <p class="meta">9 chapters &middot; 9 notebooks &middot; exercises with answers</p>
         <ol>{vec_list}</ol>
+        <p class="muted" style="font-size:.92rem">With a chapter of prerequisites: Matrices and linear systems.</p>
         <div class="btn-row"><a class="btn primary" href="{V}/index.html">Open the module</a></div>
       </article>
     </div>
@@ -276,7 +298,7 @@ def guide():
 # ---------------------------------------------------------------- module pages (book style)
 def module_page(title, lead, facts, complete, chapters, pre="../"):
     toc = '<ol><li><a href="#overview"><span class="n">&middot;</span>Overview</a></li>'
-    toc += "".join(f'<li><a href="#ch{i}"><span class="n">{i}</span>{E(c["title"])}</a></li>' for i, c in enumerate(chapters, 1))
+    toc += "".join(f'<li><a href="#ch{c.get("n", i)}"><span class="n">{c.get("n", i)}</span>{E(c["title"])}</a></li>' for i, c in enumerate(chapters, 1))
     toc += f'</ol><div class="sep"></div><ol><li><a href="{pre}notebooks.html"><span class="n">?</span>How to use the notebooks</a></li><li><a href="{pre}index.html#modules"><span class="n">&larr;</span>All modules</a></li></ol>'
     s = head(f"{title} · maths-edu-4all", lead, pre)
     s += header(pre, "modules")
@@ -294,8 +316,9 @@ def module_page(title, lead, facts, complete, chapters, pre="../"):
 </section>
 """
     for i, c in enumerate(chapters, 1):
-        s += f"""<section class="chapter" id="ch{i}">
-  <h2><span class="n">{i}</span>{E(c['title'])}</h2>
+        n = c.get("n", i)
+        s += f"""<section class="chapter" id="ch{n}">
+  <h2><span class="n">{n}</span>{E(c['title'])}</h2>
   <p class="topics">{c['topics']}</p>
   <div class="files">{''.join(c['files'])}</div>
 </section>
@@ -317,14 +340,18 @@ def foundations():
 
 def vector_spaces():
     chs = []
-    for i, (title, nbf, nbd) in enumerate(VEC, 1):
-        nb = f"{V}/programs/{nbf}"
-        chs.append(dict(title=title, topics=f"Chapter {i} of the notes <a href=\"{reader_url('../', V + '/vector_spaces.pdf', 'Vector Spaces: complete notes')}\">vector_spaces.pdf</a>.", files=[
-            file_box(f"Notebook {i}", nbf, f"programs/{nbf}", nbd, "Mathematica notebook · " + size(nb))]))
-    complete = pdf_box("Complete notes · PDF", "vector_spaces.pdf", reader_url("../", f"{V}/vector_spaces.pdf", "Vector Spaces: complete notes"), "All nine chapters with a background chapter on fields and matrices, exercises, answers and hints", size(f"{V}/vector_spaces.pdf"))
+    for folder, n, title, topics, nbf, nbd in VEC:
+        pdf = f"{V}/{folder}/{folder}.pdf"
+        label = "Chapter" if n != "B" else "Prerequisites"
+        ttl = f"Vector Spaces, Chapter {n}: {title}" if n != "B" else f"Vector Spaces: {title}"
+        files = [pdf_box(f"{label} {n} · PDF" if n != "B" else "Prerequisites · PDF", f"{folder}.pdf", reader_url("../", pdf, ttl), "Text, exercises, answers and hints" if nbf else "Definitions and results, without proofs", size(pdf))]
+        if nbf:
+            nb = f"{V}/{folder}/{nbf}"
+            files.append(file_box(f"Notebook {n}", nbf, f"{folder}/{nbf}", nbd, "Mathematica notebook · " + size(nb)))
+        chs.append(dict(n=n, title=title, topics=topics, files=files))
     return module_page("Vector Spaces",
         "Vector spaces over an arbitrary field: subspaces, spans, independence, bases and dimension, sums, the fundamental subspaces of a matrix, and an application to error-correcting codes.",
-        ["9 chapters", "9 Mathematica notebooks", "Exercises with answers and hints", "Prerequisites: Foundations, linear systems"], complete, chs)
+        ["9 chapters and a chapter of prerequisites", "9 Mathematica notebooks", "Exercises with answers and hints", "Prerequisites: Foundations, linear systems"], "", chs)
 
 def reader():
     pre = ""
