@@ -238,7 +238,7 @@ def home():
 
 <section class="band" id="about">
   <div class="wrap about">
-    <div class="monogram" aria-hidden="true">NM</div>
+    <img class="author-photo" src="assets/img/author.jpg" alt="Nikolaos Marmaridis" width="160" height="160">
     <div>
       <h2><span class="sym">&sub;</span>About</h2>
       <p>The notes and notebooks are written by <strong>Nikolaos Marmaridis</strong>. They are offered freely to students and teachers everywhere.</p>
