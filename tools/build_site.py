@@ -43,7 +43,7 @@ def footer(pre):
     return f"""<footer class="site-footer">
   <div class="wrap">
     <div>
-      <p><strong style="color:var(--ink);font-family:var(--serif);font-size:1.05rem">maths-edu-4all</strong><br>
+      <p><a href="{pre}index.html" style="color:var(--ink);font-family:var(--serif);font-size:1.05rem;font-weight:700;text-decoration:none">maths-edu-4all</a><br>
       Free notes with exercises and answers, and Mathematica notebooks for experimenting, for undergraduate and graduate students.</p>
       <p>&copy; 2026 Nikolaos Marmaridis &middot; see <a href="https://github.com/nikosmarmar/maths-edu-4all/blob/main/LICENSE">licence</a></p>
     </div>
@@ -87,7 +87,7 @@ FOUND = [
 ]
 V = "vector_spaces_module"
 VEC = [
- ("matrices_and_linear_systems", "B", "Matrices and linear systems",
+ ("matrices_and_linear_systems", 0, "Matrices and linear systems",
   "Fields, vectors and matrices with their arithmetic, row reduction and rank, homogeneous and inhomogeneous systems, invertible matrices: the facts used in the module, numbered B.1–B.18 and stated without proofs. Also notes on Mathematica and the references.",
   None, None),
  ("vector_spaces_and_their_examples", 1, "Vector spaces and their examples",
@@ -127,15 +127,14 @@ def reader_url(pre, path, title):
     from urllib.parse import quote
     return f"{pre}read.html?file={quote(path)}&amp;title={quote(title)}"
 
-def pdf_box(kind, name, url, desc, sz):
-    d = f'<span class="desc">{desc}</span>' if desc else ""
-    return f"""<div class="file"><span class="kind">{kind}</span><span class="name">{E(name)}</span>{d}<span class="size">{sz}</span><a class="btn small" href="{url}">Read online</a></div>"""
+def pdf_box(kind, name, url, dl, sz):
+    return f"""<div class="file"><span class="kind">{kind}</span><span class="name">{E(name)}</span><span class="size">{sz}</span><a class="btn small" href="{url}">Read online</a><a class="btn small" href="{dl}" download>Download PDF</a></div>"""
 
 # ---------------------------------------------------------------- home page
 def home():
     pre = ""
     found_list = "".join(f"<li>{E(t)}</li>" for _, t, *_ in FOUND)
-    vec_list = "".join(f"<li>{E(t)}</li>" for _, n, t, *_ in VEC if n != "B")
+    vec_list = "".join(f"<li>{E(t)}</li>" for _, n, t, *_ in VEC)
     s = head("maths-edu-4all · Mathematics and computer programs",
              "Free mathematics notes with exercises and answers, and Mathematica notebooks for experimenting, for undergraduate and graduate students.", pre)
     s += header(pre, "home")
@@ -209,9 +208,8 @@ def home():
       <article class="module-card">
         <p class="kicker">Module 2</p><h3>Vector Spaces</h3>
         <p class="muted">Vector spaces over arbitrary fields, from the definition to dimension, the fundamental subspaces of a matrix and error-correcting codes.</p>
-        <p class="meta">9 chapters &middot; 9 notebooks &middot; exercises with answers</p>
-        <ol>{vec_list}</ol>
-        <p class="muted" style="font-size:.92rem">With a chapter of prerequisites: Matrices and linear systems.</p>
+        <p class="meta">10 chapters &middot; 9 notebooks &middot; exercises with answers</p>
+        <ol start="0">{vec_list}</ol>
         <div class="btn-row"><a class="btn primary" href="{V}/index.html">Open the module</a></div>
       </article>
     </div>
@@ -289,7 +287,7 @@ def guide():
 </ul></li>
 </ol>
 </div>
-<div class="callout"><p>Back to the modules: <a href="mathematical_logic_module/index.html">Foundations</a> &middot; <a href="vector_spaces_module/index.html">Vector Spaces</a></p></div>
+<div class="callout"><p>Back to <a href="index.html">maths-edu-4all</a> &middot; to the modules: <a href="mathematical_logic_module/index.html">Foundations</a> &middot; <a href="vector_spaces_module/index.html">Vector Spaces</a></p></div>
 </div></main>
 """
     s += footer(pre)
@@ -331,7 +329,7 @@ def foundations():
     for i, (folder, title, topics, nbf, nbd) in enumerate(FOUND, 1):
         pdf = f"{F}/{folder}/{folder}.pdf"; nb = f"{F}/{folder}/{nbf}"
         chs.append(dict(title=title, topics=topics, files=[
-            pdf_box(f"Chapter {i} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Foundations, Chapter {i}: {title}"), "Text, exercises, answers and hints", size(pdf)),
+            pdf_box(f"Chapter {i} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Foundations, Chapter {i}: {title}"), f"{folder}/{folder}.pdf", size(pdf)),
             file_box(f"Notebook {i}", nbf, f"{folder}/{nbf}", nbd, "Mathematica notebook · " + size(nb))]))
     complete = ""
     return module_page("Foundations",
@@ -342,16 +340,14 @@ def vector_spaces():
     chs = []
     for folder, n, title, topics, nbf, nbd in VEC:
         pdf = f"{V}/{folder}/{folder}.pdf"
-        label = "Chapter" if n != "B" else "Prerequisites"
-        ttl = f"Vector Spaces, Chapter {n}: {title}" if n != "B" else f"Vector Spaces: {title}"
-        files = [pdf_box(f"{label} {n} · PDF" if n != "B" else "Prerequisites · PDF", f"{folder}.pdf", reader_url("../", pdf, ttl), "Text, exercises, answers and hints" if nbf else "Definitions and results, without proofs", size(pdf))]
+        files = [pdf_box(f"Chapter {n} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Vector Spaces, Chapter {n}: {title}"), f"{folder}/{folder}.pdf", size(pdf))]
         if nbf:
             nb = f"{V}/{folder}/{nbf}"
             files.append(file_box(f"Notebook {n}", nbf, f"{folder}/{nbf}", nbd, "Mathematica notebook · " + size(nb)))
         chs.append(dict(n=n, title=title, topics=topics, files=files))
     return module_page("Vector Spaces",
         "Vector spaces over an arbitrary field: subspaces, spans, independence, bases and dimension, sums, the fundamental subspaces of a matrix, and an application to error-correcting codes.",
-        ["9 chapters and a chapter of prerequisites", "9 Mathematica notebooks", "Exercises with answers and hints", "Prerequisites: Foundations, linear systems"], "", chs)
+        ["10 chapters", "9 Mathematica notebooks", "Exercises with answers and hints", "Prerequisites: Foundations"], "", chs)
 
 def reader():
     pre = ""
