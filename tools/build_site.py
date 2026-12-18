@@ -168,29 +168,29 @@ def home():
       <li><h3>Observe, then explain</h3><p>Computer exercises ask you to observe on examples and then to prove what you observed.</p></li>
       <li><h3>Do the exercises</h3><p>Practice, proofs and challenges at the end of each chapter, in increasing difficulty.</p></li>
       <li><h3>Check your answers</h3><p>Answers and hints follow the exercises; try first, then compare.</p></li>
+      <li class="wide"><h3>How to use the notebooks</h3><p>What you need, how to open and compute a notebook, and how to read the notebooks without Mathematica.</p><a class="btn small" href="notebooks.html" style="margin-top:.9rem">Read the guide</a></li>
     </ol>
-    <p style="margin-top:1.6rem"><a class="btn" href="notebooks.html">How to use the notebooks</a></p>
   </div>
 </section>
 
 <section class="band" id="modules">
   <div class="wrap">
     <div class="band-head"><h2><span class="sym">&sum;</span>Modules</h2>
-      <p>Each module has the complete notes as one PDF, every chapter as a separate PDF, and the Mathematica notebooks.</p></div>
+      <p>Each module consists of chapters; every chapter is a separate PDF and comes with its own Mathematica notebooks.</p></div>
     <div class="grid2">
       <article class="module-card">
         <p class="kicker">Module 1</p><h3>Foundations</h3>
         <p class="muted">The language of mathematics: sets, logic, proof, relations, functions, number systems and sums.</p>
         <p class="meta">7 chapters &middot; 7 notebooks &middot; exercises with answers</p>
         <ol>{found_list}</ol>
-        <div class="btn-row"><a class="btn primary" href="{F}/index.html">Open the module</a><a class="btn" href="{reader_url('', F + '/foundations.pdf', 'Foundations: complete notes')}">Read the notes</a></div>
+        <div class="btn-row"><a class="btn primary" href="{F}/index.html">Open the module</a></div>
       </article>
       <article class="module-card">
         <p class="kicker">Module 2</p><h3>Vector Spaces</h3>
         <p class="muted">Vector spaces over arbitrary fields, from the definition to dimension, the fundamental subspaces of a matrix and error-correcting codes.</p>
         <p class="meta">9 chapters &middot; 9 notebooks &middot; exercises with answers</p>
         <ol>{vec_list}</ol>
-        <div class="btn-row"><a class="btn primary" href="{V}/index.html">Open the module</a><a class="btn" href="{reader_url('', V + '/vector_spaces.pdf', 'Vector Spaces: complete notes')}">Read the notes</a></div>
+        <div class="btn-row"><a class="btn primary" href="{V}/index.html">Open the module</a></div>
       </article>
     </div>
   </div>
@@ -289,7 +289,7 @@ def module_page(title, lead, facts, complete, chapters, pre="../"):
   <h1>{E(title)}</h1>
   <p class="lead">{lead}</p>
   <ul class="facts">{''.join(f'<li>{f}</li>' for f in facts)}</ul>
-  <div class="files" style="grid-template-columns:1fr">{complete}</div>
+  {f'<div class="files" style="grid-template-columns:1fr">{complete}</div>' if complete else ''}
   <div class="callout"><p>Read a chapter first, then experiment with its notebook. New to the notebooks? See <a href="{pre}notebooks.html">How to use the notebooks</a>.</p></div>
 </section>
 """
@@ -310,7 +310,7 @@ def foundations():
         chs.append(dict(title=title, topics=topics, files=[
             pdf_box(f"Chapter {i} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Foundations, Chapter {i}: {title}"), "Text, exercises, answers and hints", size(pdf)),
             file_box(f"Notebook {i}", nbf, f"{folder}/{nbf}", nbd, "Mathematica notebook · " + size(nb))]))
-    complete = pdf_box("Complete notes · PDF", "foundations.pdf", reader_url("../", f"{F}/foundations.pdf", "Foundations: complete notes"), "All seven chapters in one file, with the answers and hints", size(f"{F}/foundations.pdf"))
+    complete = ""
     return module_page("Foundations",
         "The language of mathematics: sets, logic, proof, relations, functions, number systems and finite sums. The module starts from first principles and prepares for every later module.",
         ["7 chapters", "7 Mathematica notebooks", "Exercises with answers and hints", "Prerequisites: school mathematics"], complete, chs)
