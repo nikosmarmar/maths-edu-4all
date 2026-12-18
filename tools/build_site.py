@@ -242,6 +242,9 @@ def home():
     <div>
       <h2><span class="sym">&sub;</span>About</h2>
       <p>The notes and notebooks are written by <strong>Nikolaos Marmaridis</strong>. They are offered freely to students and teachers everywhere.</p>
+      <h3 style="margin-top:1.4rem">About the author</h3>
+      <p>Nikolaos (Nikos) Marmaridis is Professor Emeritus of Mathematics at the University of Ioannina, Greece. He studied mathematics at Aristotle University of Thessaloniki and received his Ph.D. from the University of Zurich in 1978 under the supervision of Peter Gabriel. His research interests include representation theory, category theory, homological algebra, Galois theory, and profinite groups.</p>
+      <p>He has taught undergraduate and postgraduate courses in algebra, linear algebra, number theory, and related subjects, and has supervised doctoral research. He is the author of <em>Group Theory</em> (in Greek) and <em>Basic Galois Theory</em> (Greek and English editions). He has also contributed to the editing and translation of university mathematics textbooks. Through his educational websites, he shares mathematical notes and computational resources for students and teachers.</p>
       <p class="muted">Corrections and suggestions are welcome through the <a href="https://github.com/nikosmarmar/maths-edu-4all/issues">issue page</a> of the project on GitHub.</p>
     </div>
   </div>
