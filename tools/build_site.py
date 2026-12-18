@@ -64,11 +64,14 @@ def footer(pre):
 F = "mathematical_logic_module"
 FOUND = [
  ("sets_notation_and_cartesian_products", "Sets, notation and Cartesian products",
-  "Sets and their description, subsets and equality, operations and Venn diagrams, the laws of set algebra, indexed families, ordered pairs and Cartesian products, power sets, counting finite sets.",
-  "C0S1_SetsAndProducts.nb", "Venn diagrams, set operations, products, power sets, solution sets, inclusion–exclusion."),
+  "What a set is, the empty set, cardinality and the power set, operations on sets and the laws of set algebra, sets and logic, partitions, indexed families, ordered pairs and Cartesian products, words over an alphabet, counting finite sets.",
+  [("new_C0S1a_SetsInMathematica.nb", "1a", "Sets in Mathematica, membership, inclusion and equality, cardinality and power sets, operations and Venn diagrams, partitions."),
+   ("new_C0S1b_SetsLogicCountingWords.nb", "1b", "Set identities and truth tables, Cartesian products, words over an alphabet, inclusion and exclusion.")]),
  ("statements_logical_operations_and_quantifiers", "Statements, logical operations and quantifiers",
-  "Statements and logical operations, truth tables, implication, converse and contrapositive, logical equivalence, quantifiers and their order, negating quantified statements, existence and uniqueness.",
-  "C0S2_LogicAndQuantifiers.nb", "Truth tables, converse and contrapositive, quantifiers, counterexamples, existence and uniqueness."),
+  "Propositional calculus: statements and logical operations, formulas and truth tables, tautologies, logical equivalence, satisfiability, normal forms, logical consequence and rules of inference. First-order logic: predicates and truth sets, quantifiers, free and bound variables, negating quantified statements, the order of quantifiers, rules of inference with quantifiers, existence and uniqueness.",
+  [("new_C0S2a_PropositionalCalculus.nb", "2a", "The logical operations in Mathematica, truth assignments, truth tables, tautologies and logical equivalence, satisfiability."),
+   ("new_C0S2b_NormalFormsAndArguments.nb", "2b", "Normal forms, a formula for every truth table, logical consequence and valid arguments, rules of inference, knights on a chessboard, knights and knaves."),
+   ("new_C0S2c_FirstOrderLogic.nb", "2c", "Predicates and truth sets, quantifiers, laws for quantifiers, arguments with quantifiers.")]),
  ("methods_of_proof_and_induction", "Methods of proof and induction",
   "Direct proof, contrapositive and contradiction, proof by cases, counterexamples, mathematical induction and strong induction, prime factorization, the pigeonhole principle.",
   "C0S3_ProofAndInduction.nb", "Parity, √2, induction, a false pattern of primes, prime factorization, the pigeonhole principle."),
@@ -201,7 +204,7 @@ def home():
       <article class="module-card">
         <p class="kicker">Module 1</p><h3>Foundations</h3>
         <p class="muted">The language of mathematics: sets, logic, proof, relations, functions, number systems and sums.</p>
-        <p class="meta">7 chapters &middot; 7 notebooks &middot; exercises with answers</p>
+        <p class="meta">7 chapters &middot; notebooks for every chapter &middot; exercises with answers</p>
         <ol>{found_list}</ol>
         <div class="btn-row"><a class="btn primary" href="{F}/index.html">Open the module</a></div>
       </article>
@@ -329,15 +332,18 @@ def module_page(title, lead, facts, complete, chapters, pre="../"):
 
 def foundations():
     chs = []
-    for i, (folder, title, topics, nbf, nbd) in enumerate(FOUND, 1):
-        pdf = f"{F}/{folder}/{folder}.pdf"; nb = f"{F}/{folder}/{nbf}"
-        chs.append(dict(title=title, topics=topics, files=[
-            pdf_box(f"Chapter {i} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Foundations, Chapter {i}: {title}"), f"{folder}/{folder}.pdf", size(pdf)),
-            file_box(f"Notebook {i}", nbf, f"{folder}/{nbf}", nbd, "Mathematica notebook · " + size(nb))]))
-    complete = ""
+    for i, entry in enumerate(FOUND, 1):
+        folder, title, topics = entry[:3]
+        nbs = entry[3] if isinstance(entry[3], list) else [(entry[3], str(i), entry[4])]
+        pdf = f"{F}/{folder}/{folder}.pdf"
+        files = [pdf_box(f"Chapter {i} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Foundations, Chapter {i}: {title}"), f"{folder}/{folder}.pdf", size(pdf))]
+        for nbf, lab, nbd in nbs:
+            nb = f"{F}/{folder}/{nbf}"
+            files.append(file_box(f"Notebook {lab}", nbf, f"{folder}/{nbf}", nbd, "Mathematica notebook · " + size(nb)))
+        chs.append(dict(title=title, topics=topics, files=files))
     return module_page("Foundations",
         "The language of mathematics: sets, logic, proof, relations, functions, number systems and finite sums. The module starts from first principles and prepares for every later module.",
-        ["7 chapters", "7 Mathematica notebooks", "Exercises with answers and hints", "Prerequisites: school mathematics"], complete, chs)
+        ["7 chapters", "Mathematica notebooks for every chapter", "Exercises with answers and hints", "Prerequisites: school mathematics"], "", chs)
 
 def vector_spaces():
     chs = []
