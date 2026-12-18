@@ -144,5 +144,5 @@ code,kbd{font:500 .9em ui-monospace,Menlo,Consolas,monospace;background:var(--pa
 #viewer{flex:1;width:100%;border:0;background:#525659}
 @media (max-width:640px){.reader-bar h1{font-size:.95rem}}
 .steps li.wide{grid-column:1/-1}
-.author-photo{width:10rem;height:10rem;border-radius:50%;object-fit:cover;object-position:50% 35%;border:3px solid var(--line);flex:none}
-@media (max-width:700px){.author-photo{width:7rem;height:7rem}}
+.author-photo{width:7rem;height:7rem;border-radius:50%;object-fit:cover;padding:4px;background:var(--card);border:2px solid var(--accent);box-sizing:border-box;flex:none}
+@media (max-width:700px){.author-photo{width:5.5rem;height:5.5rem}}
