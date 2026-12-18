@@ -136,3 +136,10 @@ details p{margin:.8rem 0 0;color:var(--muted)}
 .guide ol{padding-left:1.3rem}.guide li{margin:.6rem 0}
 .guide li ul{margin:.4rem 0;padding-left:1.2rem}
 code,kbd{font:500 .9em ui-monospace,Menlo,Consolas,monospace;background:var(--paper2);border:1px solid var(--line);border-radius:.25rem;padding:.05rem .3rem}
+/* reader page */
+.reader{display:flex;flex-direction:column;height:calc(100vh - 65px)}
+.reader-bar{border-bottom:1px solid var(--line);background:var(--paper2)}
+.reader-bar .wrap{display:flex;align-items:center;gap:1rem;min-height:56px}
+.reader-bar h1{flex:1;font-size:1.1rem;font-weight:600;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewer{flex:1;width:100%;border:0;background:#525659}
+@media (max-width:640px){.reader-bar h1{font-size:.95rem}}

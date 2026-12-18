@@ -102,6 +102,14 @@ def file_box(kind, name, href, desc, sz):
     d = f'<span class="desc">{desc}</span>' if desc else ""
     return f"""<div class="file"><span class="kind">{kind}</span><span class="name">{E(name)}</span>{d}<span class="size">{sz}</span><a class="btn small" href="{href}" download>Download</a></div>"""
 
+def reader_url(pre, path, title):
+    from urllib.parse import quote
+    return f"{pre}read.html?file={quote(path)}&amp;title={quote(title)}"
+
+def pdf_box(kind, name, url, desc, sz):
+    d = f'<span class="desc">{desc}</span>' if desc else ""
+    return f"""<div class="file"><span class="kind">{kind}</span><span class="name">{E(name)}</span>{d}<span class="size">{sz}</span><a class="btn small" href="{url}">Read online</a></div>"""
+
 # ---------------------------------------------------------------- home page
 def home():
     pre = ""
@@ -175,14 +183,14 @@ def home():
         <p class="muted">The language of mathematics: sets, logic, proof, relations, functions, number systems and sums.</p>
         <p class="meta">7 chapters &middot; 7 notebooks &middot; exercises with answers</p>
         <ol>{found_list}</ol>
-        <div class="btn-row"><a class="btn primary" href="{F}/index.html">Open the module</a><a class="btn" href="{F}/foundations.pdf" download>Complete PDF</a></div>
+        <div class="btn-row"><a class="btn primary" href="{F}/index.html">Open the module</a><a class="btn" href="{reader_url('', F + '/foundations.pdf', 'Foundations: complete notes')}">Read the notes</a></div>
       </article>
       <article class="module-card">
         <p class="kicker">Module 2</p><h3>Vector Spaces</h3>
         <p class="muted">Vector spaces over arbitrary fields, from the definition to dimension, the fundamental subspaces of a matrix and error-correcting codes.</p>
         <p class="meta">9 chapters &middot; 9 notebooks &middot; exercises with answers</p>
         <ol>{vec_list}</ol>
-        <div class="btn-row"><a class="btn primary" href="{V}/index.html">Open the module</a><a class="btn" href="{V}/vector_spaces.pdf" download>Complete PDF</a></div>
+        <div class="btn-row"><a class="btn primary" href="{V}/index.html">Open the module</a><a class="btn" href="{reader_url('', V + '/vector_spaces.pdf', 'Vector Spaces: complete notes')}">Read the notes</a></div>
       </article>
     </div>
   </div>
@@ -201,10 +209,10 @@ def home():
         <li>negate quantified statements correctly, without the word &ldquo;not&rdquo; in front;</li>
         <li>prove existence and uniqueness, and check the hypotheses of a theorem before using it.</li>
       </ol>
-      <div class="btn-row"><a class="btn primary" href="{F}/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf">Read the chapter (PDF)</a>
+      <div class="btn-row"><a class="btn primary" href="{reader_url('', F + '/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf', 'Foundations, Chapter 2: Statements, logical operations and quantifiers')}">Read the chapter</a>
         <a class="btn" href="{F}/statements_logical_operations_and_quantifiers/C0S2_LogicAndQuantifiers.nb" download>Its notebook</a></div>
     </div>
-    <a href="{F}/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf"><img src="assets/img/sample-logic-03.jpg" alt="The first page of the chapter Statements, logical operations and quantifiers" loading="lazy" width="737" height="644"></a>
+    <a href="{reader_url('', F + '/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf', 'Foundations, Chapter 2: Statements, logical operations and quantifiers')}"><img src="assets/img/sample-logic-03.jpg" alt="The first page of the chapter Statements, logical operations and quantifiers" loading="lazy" width="737" height="644"></a>
   </div>
 </section>
 
@@ -300,9 +308,9 @@ def foundations():
     for i, (folder, title, topics, nbf, nbd) in enumerate(FOUND, 1):
         pdf = f"{F}/{folder}/{folder}.pdf"; nb = f"{F}/{folder}/{nbf}"
         chs.append(dict(title=title, topics=topics, files=[
-            file_box(f"Chapter {i} · PDF", f"{folder}.pdf", f"{folder}/{folder}.pdf", "Text, exercises, answers and hints", size(pdf)),
+            pdf_box(f"Chapter {i} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Foundations, Chapter {i}: {title}"), "Text, exercises, answers and hints", size(pdf)),
             file_box(f"Notebook {i}", nbf, f"{folder}/{nbf}", nbd, "Mathematica notebook · " + size(nb))]))
-    complete = file_box("Complete notes · PDF", "foundations.pdf", "foundations.pdf", "All seven chapters in one file, with the answers and hints", size(f"{F}/foundations.pdf"))
+    complete = pdf_box("Complete notes · PDF", "foundations.pdf", reader_url("../", f"{F}/foundations.pdf", "Foundations: complete notes"), "All seven chapters in one file, with the answers and hints", size(f"{F}/foundations.pdf"))
     return module_page("Foundations",
         "The language of mathematics: sets, logic, proof, relations, functions, number systems and finite sums. The module starts from first principles and prepares for every later module.",
         ["7 chapters", "7 Mathematica notebooks", "Exercises with answers and hints", "Prerequisites: school mathematics"], complete, chs)
@@ -311,12 +319,46 @@ def vector_spaces():
     chs = []
     for i, (title, nbf, nbd) in enumerate(VEC, 1):
         nb = f"{V}/programs/{nbf}"
-        chs.append(dict(title=title, topics=f"Chapter {i} of the notes <a href=\"vector_spaces.pdf\">vector_spaces.pdf</a>.", files=[
+        chs.append(dict(title=title, topics=f"Chapter {i} of the notes <a href=\"{reader_url('../', V + '/vector_spaces.pdf', 'Vector Spaces: complete notes')}\">vector_spaces.pdf</a>.", files=[
             file_box(f"Notebook {i}", nbf, f"programs/{nbf}", nbd, "Mathematica notebook · " + size(nb))]))
-    complete = file_box("Complete notes · PDF", "vector_spaces.pdf", "vector_spaces.pdf", "All nine chapters with a background chapter on fields and matrices, exercises, answers and hints", size(f"{V}/vector_spaces.pdf"))
+    complete = pdf_box("Complete notes · PDF", "vector_spaces.pdf", reader_url("../", f"{V}/vector_spaces.pdf", "Vector Spaces: complete notes"), "All nine chapters with a background chapter on fields and matrices, exercises, answers and hints", size(f"{V}/vector_spaces.pdf"))
     return module_page("Vector Spaces",
         "Vector spaces over an arbitrary field: subspaces, spans, independence, bases and dimension, sums, the fundamental subspaces of a matrix, and an application to error-correcting codes.",
         ["9 chapters", "9 Mathematica notebooks", "Exercises with answers and hints", "Prerequisites: Foundations, linear systems"], complete, chs)
+
+def reader():
+    pre = ""
+    s = head("Reading · maths-edu-4all", "Read the notes of maths-edu-4all in the browser.", pre)
+    s += header(pre, "modules")
+    s += """<main id="main" class="reader">
+<div class="reader-bar"><div class="wrap">
+  <a class="btn small" id="back" href="index.html#modules">&larr; Back</a>
+  <h1 id="doc-title">Notes</h1>
+  <a class="btn small" id="dl" href="#" download>Download PDF</a>
+</div></div>
+<iframe id="viewer" title="PDF reader" src="about:blank"></iframe>
+<noscript><p class="wrap">This page needs JavaScript. You can download the notes from the module pages instead.</p></noscript>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var file = q.get('file') || '';
+  var ok = /^[A-Za-z0-9_\-\/]+\.pdf$/.test(file) && file.indexOf('..') < 0;
+  var title = q.get('title') || 'Notes';
+  document.getElementById('doc-title').textContent = title;
+  document.title = title + ' \u00b7 maths-edu-4all';
+  if (!ok) { document.getElementById('doc-title').textContent = 'File not found'; return; }
+  document.getElementById('dl').setAttribute('href', file);
+  var mod = file.split('/')[0];
+  document.getElementById('back').setAttribute('href', mod + '/index.html');
+  document.getElementById('viewer').src = 'assets/pdfjs/web/viewer.html?file=' + encodeURIComponent('../../../' + file) + '#zoom=auto&pagemode=none';
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
+"""
+    return s
 
 def redirect(target):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting</title>
@@ -324,7 +366,7 @@ def redirect(target):
 <body><p>This page has moved to <a href="{target}">{target}</a>.</p></body></html>
 """
 
-out = {"index.html": home(), "notebooks.html": guide(), f"{F}/index.html": foundations(), f"{V}/index.html": vector_spaces(),
+out = {"index.html": home(), "notebooks.html": guide(), "read.html": reader(), f"{F}/index.html": foundations(), f"{V}/index.html": vector_spaces(),
        f"{F}/programs/index.html": redirect("../index.html"), f"{V}/programs/index.html": redirect("../index.html")}
 for p, t in out.items():
     open(os.path.join(R, p), "w").write(t)

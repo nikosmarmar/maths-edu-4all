@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading · maths-edu-4all</title>
+<meta name="description" content="Read the notes of maths-edu-4all in the browser.">
+<meta property="og:title" content="Reading · maths-edu-4all">
+<meta property="og:description" content="Read the notes of maths-edu-4all in the browser.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5c4a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3E%E2%88%80%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&forall;</span><span>maths-edu-4all<small>Mathematics and computer programs</small></span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main"><a href="index.html#modules" aria-current="page">Modules</a><a href="index.html#how">How it works</a><a href="notebooks.html">Notebooks guide</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a></nav>
+  </div>
+</header>
+<main id="main" class="reader">
+<div class="reader-bar"><div class="wrap">
+  <a class="btn small" id="back" href="index.html#modules">&larr; Back</a>
+  <h1 id="doc-title">Notes</h1>
+  <a class="btn small" id="dl" href="#" download>Download PDF</a>
+</div></div>
+<iframe id="viewer" title="PDF reader" src="about:blank"></iframe>
+<noscript><p class="wrap">This page needs JavaScript. You can download the notes from the module pages instead.</p></noscript>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var file = q.get('file') || '';
+  var ok = /^[A-Za-z0-9_\-\/]+\.pdf$/.test(file) && file.indexOf('..') < 0;
+  var title = q.get('title') || 'Notes';
+  document.getElementById('doc-title').textContent = title;
+  document.title = title + ' · maths-edu-4all';
+  if (!ok) { document.getElementById('doc-title').textContent = 'File not found'; return; }
+  document.getElementById('dl').setAttribute('href', file);
+  var mod = file.split('/')[0];
+  document.getElementById('back').setAttribute('href', mod + '/index.html');
+  document.getElementById('viewer').src = 'assets/pdfjs/web/viewer.html?file=' + encodeURIComponent('../../../' + file) + '#zoom=auto&pagemode=none';
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
