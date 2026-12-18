@@ -87,8 +87,8 @@ FOUND = [
 ]
 V = "vector_spaces_module"
 VEC = [
- ("matrices_and_linear_systems", 0, "Matrices and linear systems",
-  "Fields, vectors and matrices with their arithmetic, row reduction and rank, homogeneous and inhomogeneous systems, invertible matrices: the facts used in the module, numbered B.1–B.18 and stated without proofs. Also notes on Mathematica and the references.",
+ ("matrices_and_linear_systems", 0, "Fields, matrices and linear systems",
+  "Fields, vectors and matrices with their arithmetic, row reduction and rank, homogeneous and inhomogeneous systems, invertible matrices: the facts used in the module, numbered 0.1–0.18 and stated without proofs. Also notes on Mathematica and the references.",
   None, None),
  ("vector_spaces_and_their_examples", 1, "Vector spaces and their examples",
   "The definition of a vector space, first examples, consequences of the laws, polynomials, spaces of functions and of sequences, why the field must be declared.",
