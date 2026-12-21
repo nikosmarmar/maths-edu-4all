@@ -63,21 +63,25 @@ def footer(pre):
 
 F = "mathematical_logic_module"
 FOUND = [
- ("sets_notation_and_cartesian_products", "Sets, notation and Cartesian products",
-  "What a set is, the empty set, cardinality and the power set, operations on sets and the laws of set algebra, sets and logic, partitions, indexed families, ordered pairs and Cartesian products, words over an alphabet, counting finite sets.",
-  [("new_C0S1a_SetsInMathematica.nb", "1a", "Sets in Mathematica, membership, inclusion and equality, cardinality and power sets, operations and Venn diagrams, partitions."),
-   ("new_C0S1b_SetsLogicCountingWords.nb", "1b", "Set identities and truth tables, Cartesian products, words over an alphabet, inclusion and exclusion."),
-   ("C0S1_SetsAndProducts.nb", "1", "Venn diagrams with sets chosen interactively, products as grids of points, all subsets of a small set, solution sets of equations.")]),
  ("statements_logical_operations_and_quantifiers", "Statements, logical operations and quantifiers",
   "Propositional calculus: statements and logical operations, formulas and truth tables, tautologies, logical equivalence, satisfiability, normal forms, logical consequence and rules of inference. First-order logic: predicates and truth sets, quantifiers, free and bound variables, negating quantified statements, the order of quantifiers, rules of inference with quantifiers, existence and uniqueness. Addendum: logic puzzles (knights and knaves, the lady or the tiger, who did it, a small Sudoku).",
-  [("new_C0S2a_PropositionalCalculus.nb", "2a", "The logical operations in Mathematica, truth assignments, truth tables, tautologies and logical equivalence, satisfiability."),
-   ("new_C0S2b_NormalFormsAndArguments.nb", "2b", "Normal forms, a formula for every truth table, logical consequence and valid arguments, rules of inference, placing chess knights so that no two attack each other."),
-   ("new_C0S2c_FirstOrderLogic.nb", "2c", "Predicates and truth sets, quantifiers, laws for quantifiers, arguments with quantifiers."),
-   ("new_C0S2d_LogicPuzzles.nb", "2d", "Logic puzzles of the Addendum: knights and knaves of the island (truth-tellers and liars), the lady or the tiger, who did it, a 4 x 4 Sudoku, all solved as satisfiability problems."),
-   ("C0S2_LogicAndQuantifiers.nb", "2", "An implication and its converse on a number line, the order of quantifiers in tables, a picture of all counterexamples in a finite range.")]),
+  [("PropositionalCalculus.nb", "1a", "The logical operations in Mathematica, truth assignments, truth tables, tautologies and logical equivalence, satisfiability."),
+   ("NormalFormsAndArguments.nb", "1b", "Normal forms, a formula for every truth table, logical consequence and valid arguments, rules of inference, placing chess knights so that no two attack each other."),
+   ("FirstOrderLogic.nb", "1c", "Predicates and truth sets, quantifiers, laws for quantifiers, arguments with quantifiers."),
+   ("LogicPuzzles.nb", "1d", "Logic puzzles of the Addendum: knights and knaves of the island (truth-tellers and liars), the lady or the tiger, who did it, a 4 x 4 Sudoku, all solved as satisfiability problems."),
+   ("LogicAndQuantifiers.nb", "1", "An implication and its converse on a number line, the order of quantifiers in tables, a picture of all counterexamples in a finite range.")]),
+ ("sets_notation_and_cartesian_products", "Sets, notation and Cartesian products",
+  "What a set is, the empty set, cardinality and the power set, operations on sets and the laws of set algebra, sets and logic, algebraic proofs and counterexamples, partitions, indexed families, ordered pairs and Cartesian products, words over an alphabet, sets as bit strings, counting finite sets by inclusion and exclusion.",
+  [("SetsInMathematica.nb", "2a", "Sets in Mathematica, membership, inclusion and equality, cardinality and power sets, operations and Venn diagrams, partitions."),
+   ("SetsLogicCountingWords.nb", "2b", "Set identities and truth tables, Cartesian products, words over an alphabet, inclusion and exclusion."),
+   ("SetsAsBitStrings.nb", "2c", "Subsets as bit strings, the set operations as bitwise operations, testing identities with three test sets and a coloured Venn diagram."),
+   ("VennDiagramsAndFamilies.nb", "2d", "The eight regions of three sets, counting with a Venn diagram from given data, families of intervals with their unions and intersections."),
+   ("SetsAndProducts.nb", "2", "Venn diagrams with sets chosen interactively, products as grids of points, all subsets of a small set, solution sets of equations.")]),
  ("methods_of_proof_and_induction", "Methods of proof and induction",
-  "Direct proof, contrapositive and contradiction, proof by cases, counterexamples, mathematical induction and strong induction, prime factorization, the pigeonhole principle.",
-  "C0S3_ProofAndInduction.nb", "Parity, √2, induction, a false pattern of primes, prime factorization, the pigeonhole principle."),
+  "Direct proof, contraposition and contradiction, proof by cases, counterexamples, the well-ordering principle and division with remainder, mathematical induction and strong induction, recursive definitions and linear recurrences (the towers of Hanoi, Fibonacci numbers and Binet's formula), induction on the construction of formulas, the pigeonhole principle.",
+  [("InductionAndWellOrdering.nb", "3a", "Least elements and descent, induction steps checked for proposed formulas, divisibility and inequalities in pictures, strong induction as recursive programs."),
+   ("RecursionAndRecurrences.nb", "3b", "Recursive sequences, the towers of Hanoi move by move, second-order recurrences and the golden ratio, formulas drawn as trees."),
+   ("ProofAndInduction.nb", "3", "Parity, \u221a2, induction, a false pattern of primes, prime factorization, the pigeonhole principle.")]),
  ("relations_equivalence_classes_and_partitions", "Relations, equivalence classes and partitions",
   "Relations and their properties, equivalence relations, equivalence classes and partitions, congruences, quotient sets and well-defined operations.",
   "C0S4_RelationsAndPartitions.nb", "Properties of relations, congruence classes, fibers, well-defined operations on classes."),
@@ -227,7 +231,7 @@ def home():
     <div class="grid2">
       <article class="module-card">
         <p class="kicker">Module 1</p><h3>Foundations</h3>
-        <p class="muted">The language of mathematics: sets, logic, proof, relations, functions, number systems and sums.</p>
+        <p class="muted">The language of mathematics: logic, sets, proof, relations, functions, number systems and sums.</p>
         <p class="meta">7 chapters &middot; notebooks for every chapter &middot; exercises with answers</p>
         <ol>{found_list}</ol>
         <div class="btn-row"><a class="btn primary" href="{F}/index.html">Open the module</a></div>
@@ -247,7 +251,7 @@ def home():
   <div class="wrap sample">
     <div>
       <h2><span class="sym">&forall;</span>A sample chapter</h2>
-      <p class="muted">Foundations, Chapter 2: <em>Statements, logical operations and quantifiers</em> &middot; {size(F + '/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf')}</p>
+      <p class="muted">Foundations, Chapter 1: <em>Statements, logical operations and quantifiers</em> &middot; {size(F + '/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf')}</p>
       <p>After this chapter you will be able to</p>
       <ol class="outcomes">
         <li>compute the truth value of a compound statement with a truth table;</li>
@@ -256,10 +260,10 @@ def home():
         <li>negate quantified statements correctly, without the word &ldquo;not&rdquo; in front;</li>
         <li>prove existence and uniqueness, and check the hypotheses of a theorem before using it.</li>
       </ol>
-      <div class="btn-row"><a class="btn primary" href="{reader_url('', F + '/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf', 'Foundations, Chapter 2: Statements, logical operations and quantifiers')}">Read the chapter</a>
-        <a class="btn" href="{F}/statements_logical_operations_and_quantifiers/C0S2_LogicAndQuantifiers.nb" download>Its notebook</a></div>
+      <div class="btn-row"><a class="btn primary" href="{reader_url('', F + '/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf', 'Foundations, Chapter 1: Statements, logical operations and quantifiers')}">Read the chapter</a>
+        <a class="btn" href="{F}/statements_logical_operations_and_quantifiers/LogicAndQuantifiers.nb" download>Its notebook</a></div>
     </div>
-    <a href="{reader_url('', F + '/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf', 'Foundations, Chapter 2: Statements, logical operations and quantifiers')}"><img src="assets/img/sample-logic-03.jpg" alt="The first page of the chapter Statements, logical operations and quantifiers" loading="lazy" width="737" height="644"></a>
+    <a href="{reader_url('', F + '/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf', 'Foundations, Chapter 1: Statements, logical operations and quantifiers')}"><img src="assets/img/sample-logic-03.jpg" alt="The first page of the chapter Statements, logical operations and quantifiers" loading="lazy" width="737" height="644"></a>
   </div>
 </section>
 
@@ -364,7 +368,7 @@ def foundations():
         files.append(nb_group(i, folder, F, nbs))
         chs.append(dict(title=title, topics=topics, files=files))
     return module_page("Foundations",
-        "The language of mathematics: sets, logic, proof, relations, functions, number systems and finite sums. The module starts from first principles and prepares for every later module.",
+        "The language of mathematics: logic, sets, proof, relations, functions, number systems and finite sums. The module starts from first principles and prepares for every later module.",
         ["7 chapters", "Mathematica notebooks for every chapter", "Exercises with answers and hints", "Prerequisites: school mathematics"], "", chs)
 
 def vector_spaces():
