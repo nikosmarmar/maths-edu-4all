@@ -129,6 +129,27 @@ def file_box(kind, name, href, desc, sz):
     d = f'<span class="desc">{desc}</span>' if desc else ""
     return f"""<div class="file"><span class="kind">{kind}</span><span class="name">{E(name)}</span>{d}<span class="size">{sz}</span><a class="btn small" href="{href}" download>Download</a></div>"""
 
+def nb_group(n, folder, mod, nbs):
+    """One box with all notebooks of a chapter. nbs: list of (file, label, description)."""
+    import zipfile, os
+    one = len(nbs) == 1
+    kind = f"Notebook of Chapter {n}" if one else f"Notebooks of Chapter {n}"
+    items = ""
+    for nbf, lab, nbd in nbs:
+        items += (f'<li><span class="nbl">Notebook {lab}</span> <span class="name">{E(nbf)}</span>'
+                  f'<span class="desc">{nbd}</span><span class="size">Mathematica notebook · {size(f"{mod}/{folder}/{nbf}")}</span>'
+                  f'<a class="btn small" href="{folder}/{nbf}" download>Download</a></li>')
+    allbtn = ""
+    if not one:
+        zname = f"notebooks_chapter_{n}.zip"
+        zpath = os.path.join(R, mod, folder, zname)
+        with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+            for nbf, _, _ in nbs:
+                info = zipfile.ZipInfo(nbf, date_time=(2026, 1, 1, 0, 0, 0)); info.compress_type = zipfile.ZIP_DEFLATED
+                z.writestr(info, open(os.path.join(R, mod, folder, nbf), "rb").read())
+        allbtn = f'<a class="btn small primary" href="{folder}/{zname}" download>Download all {len(nbs)} notebooks (.zip, {size(f"{mod}/{folder}/{zname}")})</a>'
+    return f"""<div class="file nbgroup"><span class="kind">{kind}</span><ul class="nblist">{items}</ul>{allbtn}</div>"""
+
 def reader_url(pre, path, title):
     from urllib.parse import quote
     return f"{pre}read.html?file={quote(path)}&amp;title={quote(title)}"
@@ -340,9 +361,7 @@ def foundations():
         nbs = entry[3] if isinstance(entry[3], list) else [(entry[3], str(i), entry[4])]
         pdf = f"{F}/{folder}/{folder}.pdf"
         files = [pdf_box(f"Chapter {i} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Foundations, Chapter {i}: {title}"), f"{folder}/{folder}.pdf", size(pdf))]
-        for nbf, lab, nbd in nbs:
-            nb = f"{F}/{folder}/{nbf}"
-            files.append(file_box(f"Notebook {lab}", nbf, f"{folder}/{nbf}", nbd, "Mathematica notebook · " + size(nb)))
+        files.append(nb_group(i, folder, F, nbs))
         chs.append(dict(title=title, topics=topics, files=files))
     return module_page("Foundations",
         "The language of mathematics: sets, logic, proof, relations, functions, number systems and finite sums. The module starts from first principles and prepares for every later module.",
@@ -354,8 +373,7 @@ def vector_spaces():
         pdf = f"{V}/{folder}/{folder}.pdf"
         files = [pdf_box(f"Chapter {n} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Vector Spaces, Chapter {n}: {title}"), f"{folder}/{folder}.pdf", size(pdf))]
         if nbf:
-            nb = f"{V}/{folder}/{nbf}"
-            files.append(file_box(f"Notebook {n}", nbf, f"{folder}/{nbf}", nbd, "Mathematica notebook · " + size(nb)))
+            files.append(nb_group(n, folder, V, [(nbf, str(n), nbd)]))
         chs.append(dict(n=n, title=title, topics=topics, files=files))
     return module_page("Vector Spaces",
         "Vector spaces over an arbitrary field: subspaces, spans, independence, bases and dimension, sums, the fundamental subspaces of a matrix, and an application to error-correcting codes.",

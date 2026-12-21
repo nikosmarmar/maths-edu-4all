@@ -146,3 +146,8 @@ code,kbd{font:500 .9em ui-monospace,Menlo,Consolas,monospace;background:var(--pa
 .steps li.wide{grid-column:1/-1}
 .author-photo{width:7rem;height:7rem;border-radius:50%;object-fit:cover;padding:4px;background:var(--card);border:2px solid var(--accent);box-sizing:border-box;flex:none}
 @media (max-width:700px){.author-photo{width:5.5rem;height:5.5rem}}
+.nblist{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-direction:column;gap:.9rem}
+.nblist li{display:flex;flex-direction:column;gap:.25rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.nblist li:first-child{border-top:none;padding-top:.2rem}
+.nblist .nbl{font:700 .8rem/1 var(--sans);color:var(--accent)}
+.nbgroup .btn.primary{margin-top:.9rem}
