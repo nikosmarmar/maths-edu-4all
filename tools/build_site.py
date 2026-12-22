@@ -71,16 +71,17 @@ FOUND = [
    ("LogicPuzzles.nb", "1d", "Logic puzzles of the Addendum: knights and knaves of the island (truth-tellers and liars), the lady or the tiger, who did it, a 4 x 4 Sudoku, all solved as satisfiability problems."),
    ("LogicAndQuantifiers.nb", "1", "An implication and its converse on a number line, the order of quantifiers in tables, a picture of all counterexamples in a finite range.")]),
  ("sets_notation_and_cartesian_products", "Sets, notation and Cartesian products",
-  "What a set is, the empty set, cardinality and the power set, operations on sets and the laws of set algebra, sets and logic, algebraic proofs and counterexamples, partitions, indexed families, ordered pairs and Cartesian products, words over an alphabet, sets as bit strings, counting finite sets by inclusion and exclusion.",
+  "What a set is, the empty set, cardinality and the power set, operations on sets and the laws of set algebra, sets and logic, algebraic proofs and counterexamples, partitions, indexed families, ordered pairs and Cartesian products, words over an alphabet, sets as bit strings, binomial coefficients and Pascal\u2019s triangle, counting finite sets by inclusion and exclusion.",
   [("SetsInMathematica.nb", "2a", "Sets in Mathematica, membership, inclusion and equality, cardinality and power sets, operations and Venn diagrams, partitions."),
    ("SetsLogicCountingWords.nb", "2b", "Set identities and truth tables, Cartesian products, words over an alphabet, inclusion and exclusion."),
    ("SetsAsBitStrings.nb", "2c", "Subsets as bit strings, the set operations as bitwise operations, testing identities with three test sets and a coloured Venn diagram."),
    ("VennDiagramsAndFamilies.nb", "2d", "The eight regions of three sets, counting with a Venn diagram from given data, families of intervals with their unions and intersections."),
    ("SetsAndProducts.nb", "2", "Venn diagrams with sets chosen interactively, products as grids of points, all subsets of a small set, solution sets of equations.")]),
  ("methods_of_proof_and_induction", "Methods of proof and induction",
-  "Direct proof, contraposition and contradiction, proof by cases, counterexamples, the well-ordering principle and division with remainder, mathematical induction and strong induction, recursive definitions and linear recurrences (the towers of Hanoi, Fibonacci numbers and Binet's formula), induction on the construction of formulas, the pigeonhole principle.",
+  "Direct proof, contraposition and contradiction, proof by cases, counterexamples, the well-ordering principle and division with remainder, mathematical induction and strong induction, recursive definitions and linear recurrences (the towers of Hanoi, Fibonacci numbers and Binet's formula), induction on the construction of formulas, finite sums and products, the binomial theorem, the pigeonhole principle.",
   [("InductionAndWellOrdering.nb", "3a", "Least elements and descent, induction steps checked for proposed formulas, divisibility and inequalities in pictures, strong induction as recursive programs."),
    ("RecursionAndRecurrences.nb", "3b", "Recursive sequences, the towers of Hanoi move by move, second-order recurrences and the golden ratio, formulas drawn as trees."),
+   ("SumsAndProducts.nb", "3c", "Finite sums and products, the empty sum and product, geometric sums, Pascal\u2019s triangle and the binomial theorem (sections 1\u20133 and 8); double sums (sections 4\u20137) belong to Chapter 6."),
    ("ProofAndInduction.nb", "3", "Parity, \u221a2, induction, a false pattern of primes, prime factorization, the pigeonhole principle.")]),
  ("relations_equivalence_classes_and_partitions", "Relations, equivalence classes and partitions",
   "Relations and their properties, equivalence relations, equivalence classes and partitions, congruences, quotient sets and well-defined operations.",
@@ -89,11 +90,9 @@ FOUND = [
   "Functions, images and preimages, injective, surjective and bijective maps, composition, inverses and one-sided inverses.",
   "C0S5_Functions.nb", "Images and preimages, injective and surjective maps, composition, inverses, one-sided inverses."),
  ("real_and_complex_numbers_fields_and_scalars", "Real and complex numbers; fields and scalars",
-  "The number systems, complex numbers in algebraic and polar form, roots of unity, the field axioms, the finite fields of residues, scalars for linear algebra.",
-  "C0S6_ComplexNumbersAndFields.nb", "Complex numbers in the plane, residues, finite fields, polar form and roots of unity."),
- ("indexed_notation_finite_sums_and_products", "Indexed notation, finite sums and products",
-  "Sigma and product notation, index shifts, geometric sums, double sums, the Kronecker symbol, binomial coefficients and the binomial theorem.",
-  "C0S7_SumsAndProducts.nb", "Finite sums and products, geometric sums, double sums, the Kronecker symbol, Pascal’s triangle and the binomial theorem."),
+  "The number systems, complex numbers in algebraic and polar form, roots of unity, the field axioms, the finite fields of residues, scalars for linear algebra; double indices, double sums and the Kronecker symbol.",
+  [("ComplexNumbersAndFields.nb", "6", "Complex numbers in the plane, residues, finite fields, polar form and roots of unity."),
+   ("SumsAndProducts.nb", "3c", "Sections 4\u20137: row, column and total sums of a doubly indexed family, the Kronecker symbol, free indices, sums in a finite field.")]),
 ]
 V = "vector_spaces_module"
 VEC = [
@@ -231,8 +230,8 @@ def home():
     <div class="grid2">
       <article class="module-card">
         <p class="kicker">Module 1</p><h3>Foundations</h3>
-        <p class="muted">The language of mathematics: logic, sets, proof, relations, functions, number systems and sums.</p>
-        <p class="meta">7 chapters &middot; notebooks for every chapter &middot; exercises with answers</p>
+        <p class="muted">The language of mathematics: logic, sets, proof, relations, functions and number systems.</p>
+        <p class="meta">6 chapters &middot; notebooks for every chapter &middot; exercises with answers</p>
         <ol>{found_list}</ol>
         <div class="btn-row"><a class="btn primary" href="{F}/index.html">Open the module</a></div>
       </article>
@@ -368,8 +367,8 @@ def foundations():
         files.append(nb_group(i, folder, F, nbs))
         chs.append(dict(title=title, topics=topics, files=files))
     return module_page("Foundations",
-        "The language of mathematics: logic, sets, proof, relations, functions, number systems and finite sums. The module starts from first principles and prepares for every later module.",
-        ["7 chapters", "Mathematica notebooks for every chapter", "Exercises with answers and hints", "Prerequisites: school mathematics"], "", chs)
+        "The language of mathematics: logic, sets, proof, relations, functions and number systems. The module starts from first principles and prepares for every later module.",
+        ["6 chapters", "Mathematica notebooks for every chapter", "Exercises with answers and hints", "Prerequisites: school mathematics"], "", chs)
 
 def vector_spaces():
     chs = []
