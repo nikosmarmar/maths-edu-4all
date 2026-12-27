@@ -172,7 +172,7 @@ def pdf_box(kind, name, url, dl, sz):
 # ---------------------------------------------------------------- home page
 def home():
     pre = ""
-    found_list = "".join(f"<li>{E(t)}</li>" for _, t, *_ in FOUND)
+    found_list = f"<li>{E(FOUND0[1])}</li>" + "".join(f"<li>{E(t)}</li>" for _, t, *_ in FOUND)
     vec_list = "".join(f"<li>{E(t)}</li>" for _, n, t, *_ in VEC)
     s = head("maths-edu-4all · Mathematics and computer programs",
              "Free mathematics notes with exercises and answers, and Mathematica notebooks for experimenting, for undergraduate and graduate students.", pre)
@@ -241,7 +241,7 @@ def home():
         <p class="kicker">Module 1</p><h3>Foundations</h3>
         <p class="muted">The language of mathematics: logic, sets, proof, relations, functions and number systems.</p>
         <p class="meta">6 chapters &middot; notebooks for every chapter &middot; exercises with answers</p>
-        <ol>{found_list}</ol>
+        <ol start="0">{found_list}</ol>
         <div class="btn-row"><a class="btn primary" href="{F}/index.html">Open the module</a></div>
       </article>
       <article class="module-card">
