@@ -104,37 +104,61 @@ FOUND = [
 FOUND0 = ("introduction_and_overview", "An overview of the module",
   "A guide to the module: what each of the six chapters contains and how they depend on one another, why this material is needed in every part of mathematics, how the Mathematica notebooks help to understand the theory, how to study the module, and references for further reading.")
 V = "vector_spaces_module"
+VEC0 = ("introduction_and_overview", "An overview of the module",
+  "A guide to the module: what it assumes from Foundations, what each of the ten chapters contains and how they depend on one another, why linear algebra is needed in almost every part of mathematics, how the Mathematica notebooks help to understand the theory, a list of all notebooks, how to study the module, and references for further reading.")
 VEC = [
- ("matrices_and_linear_systems", 0, "Fields, matrices and linear systems",
-  "Fields, vectors and matrices with their arithmetic, row reduction and rank, homogeneous and inhomogeneous systems, invertible matrices: the facts used in the module, numbered 0.1–0.18 and stated without proofs. Also notes on Mathematica and the references.",
-  None, None),
- ("vector_spaces_and_their_examples", 1, "Vector spaces and their examples",
-  "The definition of a vector space, first examples, consequences of the laws, polynomials, spaces of functions and of sequences, why the field must be declared.",
-  "C2S1_VectorSpaces.nb", "Sums and scalar multiples in the plane, testing the laws (V1)–(V8), polynomials as coefficient lists and over F<sub>p</sub>, functions as vectors."),
- ("subspaces", 2, "Subspaces",
-  "The subspace test, subspaces of R<sup>2</sup> and R<sup>3</sup>, solution sets of linear systems, subspaces of matrices, polynomials, functions and sequences, intersections and unions.",
-  "C2S2_Subspaces.nb", "Subsets of the plane that are and are not subspaces, null spaces in space, two planes and their intersection, the subspaces of F<sub>2</sub><sup>2</sup> and F<sub>2</sub><sup>3</sup>."),
- ("linear_combinations_and_spans", 3, "Linear combinations and spans",
-  "Linear combinations, the span as the smallest subspace containing given vectors, deciding membership by elimination, two descriptions of a subspace, spans of polynomials, matrices and functions.",
-  "C2S3_Span.nb", "Combinations in the plane, a plane spanned by two vectors, membership by elimination, equations of a span, the null space as a span."),
- ("linear_independence", 4, "Linear independence",
-  "Independent and dependent families, testing independence by elimination, dependence as a superfluous vector, independence of polynomials and functions, the role of the field.",
-  "C2S4_Independence.nb", "Independence of two and three vectors in pictures, relations read from the reduced form, sample matrices of functions."),
- ("bases_and_coordinates", 5, "Bases and coordinates",
-  "Bases and unique representation, standard bases, extracting a basis from a spanning family, coordinates, changing the basis.",
-  "C2S5_Bases.nb", "A basis as a grid and coordinates, extracting a basis step by step, coordinates of polynomials, the change-of-coordinates matrix."),
- ("dimension", 6, "Dimension",
-  "The exchange theorem, dimension, extending to a basis, dimension of subspaces, infinite-dimensional spaces, two applications: Fibonacci-type sequences and the clubs of Oddtown.",
-  "C2S6_Dimension.nb", "The exchange procedure, extending to a basis, counting over finite fields, Fibonacci-type sequences and Binet’s formula, the clubs of Oddtown."),
- ("sums_and_direct_sums", 7, "Sums and direct sums",
-  "The sum of subspaces, the dimension formula, computing an intersection, direct sums and complements, more than two summands.",
-  "C2S7_Sums.nb", "Two planes with their sum and intersection, computing intersections, decomposing a vector along two lines, symmetric/skew and even/odd parts."),
- ("row_column_and_null_spaces", 8, "Row space, column space and null space",
-  "The three subspaces of a matrix, bases from the reduced echelon form, the rank–nullity theorem and its consequences.",
-  "C2S8_MatrixSpaces.nb", "Row, column and null spaces, columns of A versus columns of its reduced form, rank plus nullity, the rank factorization."),
- ("error_correcting_codes", 9, "An application: error-correcting codes",
-  "Words, weight and distance, linear codes and their minimum distance, detecting and correcting errors, generator and parity-check matrices, the Hamming code, perfect codes.",
-  "C2S9_ErrorCorrectingCodes.nb", "Weights and distances, a code as a null space, encoding with the generator matrix, syndrome decoding with one and two errors, the balls of radius one, Hamming codes with r check bits."),
+ ("matrices_and_linear_systems", "Matrices and linear systems",
+  "Linear equations over a field, matrices and augmented matrices, elementary row operations and row equivalence, Gaussian and Gauss&ndash;Jordan elimination, uniqueness of the reduced echelon form, rank, consistency and free parameters, matrix arithmetic, transpose and block multiplication, elementary matrices, inverses and the rank normal form.",
+  [("LinearEquationsAndModels.nb", "1a", "Three small systems and two lines in the plane, the equation 2x = 1 over Q and over F<sub>p</sub>, homogeneous systems, a mixture model, balancing chemical equations, flows in a network."),
+   ("MatrixArithmetic.nb", "1b", "Matrices in Mathematica, blocks, the row-column rule, A x as a combination of columns, non-commutativity and matrix units, transpose and trace, block multiplication, walks in graphs, interpolation."),
+   ("RowReductionStepByStep.nb", "1c", "The three row operations, column operations, elementary matrices, Gauss&ndash;Jordan elimination step by step with the pivots marked, row equivalence over Q and F<sub>p</sub>, exact and rounded arithmetic."),
+   ("SolvingLinearSystems.nb", "1d", "Rank, pivots and the parametric vector form, three planes in space, counting solutions over F<sub>p</sub>, more unknowns than equations, systems with parameters, the lamps over F<sub>2</sub>."),
+   ("InverseMatrices.nb", "1e", "The inverse from [A | I], the equivalent conditions for invertibility, a 2 x 2 matrix acting on the unit square, several right sides at once, the rank normal form, the LU factorization.")]),
+ ("vector_spaces_and_their_examples", "Vector spaces and their examples",
+  "From examples to a definition, the axioms of a vector space over a field, the coordinate spaces K<sup>n</sup>, matrix spaces, first consequences of the axioms, spaces of functions, polynomials, spaces inside spaces, products and restriction of scalars, unusual operations and failures.",
+  [("VectorsInPlaneAndSpace.nb", "2a", "Sums, multiples and combinations of vectors in the plane, vectors in space, the finite plane F<sub>p</sub><sup>2</sup>, lists, vectors and matrices in Mathematica."),
+   ("CheckingTheAxioms.nb", "2b", "A test of the eight laws on sample vectors and scalars, operations that fail, the positive reals with unusual operations, a complete check over F<sub>3</sub><sup>2</sup>."),
+   ("FunctionsPolynomialsSequences.nb", "2c", "Functions as vectors, polynomials as coefficient lists, sequences given by a recurrence, solution spaces of homogeneous systems.")]),
+ ("subspaces", "Subspaces",
+  "The subspace criterion, subspaces of the plane and of space, null spaces of matrices, parameters and equations of a subspace of K<sup>n</sup>, a gallery of subspaces, the role of the field, intersections and unions.",
+  [("SubspacesInThePlaneAndSpace.nb", "3a", "Testing subsets of the plane, lines and planes through 0 in space, a line moved away from 0, symbolic checks of the gallery."),
+   ("NullSpacesAndIntersections.nb", "3b", "Null spaces in parametric form, from parameters to equations, two planes and their intersection, intersections by joining equations."),
+   ("SubspacesOverFiniteFields.nb", "3c", "All subsets of F<sub>2</sub><sup>2</sup> and F<sub>3</sub><sup>2</sup> tested, the p + 1 lines of F<sub>p</sub><sup>2</sup>, the subspaces of F<sub>2</sub><sup>3</sup>.")]),
+ ("linear_combinations_and_spans", "Linear combinations and spans",
+  "Linear combinations, the span as the smallest subspace containing given vectors, spans in the plane and in space, changing the generators, deciding membership by elimination, generators and equations, spans of polynomials, matrices and functions, finitely generated spaces.",
+  [("CombinationsInThePlaneAndSpace.nb", "4a", "Combinations s u + t v in the plane, the span of two vectors of R<sup>3</sup>, inside or outside a plane."),
+   ("MembershipAndEquations.nb", "4b", "Membership in a span, all ways of writing a vector as a combination, equations of a span, spans with a parameter, simpler generators by row reduction."),
+   ("SpansInOtherSpaces.nb", "4c", "Polynomials as coefficient lists, matrices as vectors, sin(t + a) as a combination of sin and cos, spans over finite fields.")]),
+ ("linear_independence", "Linear independence",
+  "The definition, testing independence by the rank, relations read from the reduced echelon form, dependence as a superfluous vector, unique coefficients, independence of polynomials, matrices and functions, the role of the field.",
+  [("IndependenceInThePlaneAndSpace.nb", "5a", "Two vectors in the plane and three vectors in space, turned until they become dependent."),
+   ("RelationsAndElimination.nb", "5b", "Independence decided by the rank, the relations among the columns read from the reduced form, finite fields."),
+   ("IndependenceInOtherSpaces.nb", "5c", "Polynomials and matrices as coordinate columns, sample matrices of functions, finding a relation from samples.")]),
+ ("bases_and_coordinates", "Bases and coordinates",
+  "Bases and their three descriptions, bases of K<sup>n</sup> and of null spaces, extracting a basis from a spanning list and extending an independent list, coordinates, the change-of-coordinates matrix, every vector space has a basis.",
+  [("BasesAndCoordinatesInThePlane.nb", "6a", "The grid of a basis and the coordinates of a point, when the basis vectors become dependent, bases over F<sub>p</sub>."),
+   ("ExtractingAndExtendingBases.nb", "6b", "Extracting a basis step by step, the pivot columns, extending an independent list, bases of null spaces."),
+   ("CoordinatesAndChangeOfBasis.nb", "6c", "Coordinates of polynomials, the Lagrange basis, changing the basis in the plane.")]),
+ ("dimension", "Dimension",
+  "More vectors than generators, the exchange theorem, dimension, counting vectors over finite fields, dimension of subspaces, infinite-dimensional spaces, two applications: Fibonacci-type sequences and the clubs of Oddtown.",
+  [("ExchangeAndDimension.nb", "7a", "The exchange procedure step by step, more vectors than generators."),
+   ("DimensionOfSubspaces.nb", "7b", "Dimensions of spans and of null spaces, counting vectors and subspaces over F<sub>q</sub>."),
+   ("RecurrencesAndOddtown.nb", "7c", "Sequences with s(k+2) = s(k+1) + s(k) and Binet&rsquo;s formula, the clubs of Oddtown.")]),
+ ("sums_and_direct_sums", "Sums and direct sums",
+  "Sums of subspaces, the dimension formula, the modular law, computing sums and intersections, direct sums and their characterizations, complements, more than two summands.",
+  [("SumsAndIntersections.nb", "8a", "Two planes through 0 in space with their sum and intersection, a line and a plane, the dimension formula."),
+   ("DirectSumsAndComplements.nb", "8b", "Splitting a vector along two lines, many complements of one line, three lines."),
+   ("ComputingSumsAndIntersections.nb", "8c", "Bases of a sum and of an intersection, the dimension formula on random subspaces, direct sums of matrices and polynomials.")]),
+ ("row_column_and_null_spaces", "Row, column and null spaces",
+  "The four subspaces of a matrix, bases from the reduced echelon form, row rank equals column rank, the rank&ndash;nullity theorem, equations of the column space, invertible matrices once more, ranks of products and sums, rank factorization.",
+  [("TheFourSubspaces.nb", "9a", "The four subspaces of a 3 x 3 matrix drawn in space, the left null space and the consistency of A x = b."),
+   ("BasesAndRankNullity.nb", "9b", "Bases of the row, column and null spaces from the reduced form, rank plus nullity, row operations change the column space."),
+   ("EquationsAndProducts.nb", "9c", "Equations of the column space, ranks of products and sums, the rank factorization.")]),
+ ("error_correcting_codes", "Error-correcting codes",
+  "Words, weight and Hamming distance, linear codes and their minimum distance, detecting and correcting errors, generator and parity-check matrices, the Hamming code and syndrome decoding, perfect codes and the Hamming bound, codes over other finite fields.",
+  [("CodesAndDistances.nb", "10a", "Weights and distances of words, a code as a null space with its codewords and minimum distance, the balls around the codewords."),
+   ("HammingCode.nb", "10b", "The 16 codewords of the Hamming code, encoding with the generator matrix, syndrome decoding with one and with two errors."),
+   ("PerfectCodes.nb", "10c", "The balls of radius 1 fill F<sub>2</sub><sup>7</sup>, Hamming codes of every size, a ternary code and a check digit modulo 11.")]),
 ]
 
 def file_box(kind, name, href, desc, sz):
@@ -173,7 +197,7 @@ def pdf_box(kind, name, url, dl, sz):
 def home():
     pre = ""
     found_list = f"<li>{E(FOUND0[1])}</li>" + "".join(f"<li>{E(t)}</li>" for _, t, *_ in FOUND)
-    vec_list = "".join(f"<li>{E(t)}</li>" for _, n, t, *_ in VEC)
+    vec_list = f"<li>{E(VEC0[1])}</li>" + "".join(f"<li>{E(t)}</li>" for _, t, *_ in VEC)
     s = head("maths-edu-4all · Mathematics and computer programs",
              "Free mathematics notes with exercises and answers, and Mathematica notebooks for experimenting, for undergraduate and graduate students.", pre)
     s += header(pre, "home")
@@ -247,7 +271,7 @@ def home():
       <article class="module-card">
         <p class="kicker">Module 2</p><h3>Vector Spaces</h3>
         <p class="muted">Vector spaces over arbitrary fields, from the definition to dimension, the fundamental subspaces of a matrix and error-correcting codes.</p>
-        <p class="meta">10 chapters &middot; 9 notebooks &middot; exercises with answers</p>
+        <p class="meta">An overview and 10 chapters &middot; 32 notebooks &middot; exercises with answers</p>
         <ol start="0">{vec_list}</ol>
         <div class="btn-row"><a class="btn primary" href="{V}/index.html">Open the module</a></div>
       </article>
@@ -384,15 +408,17 @@ def foundations():
 
 def vector_spaces():
     chs = []
-    for folder, n, title, topics, nbf, nbd in VEC:
+    f0, t0, top0 = VEC0
+    pdf0 = f"{V}/{f0}/{f0}.pdf"
+    chs.append(dict(n=0, title=t0, topics=top0, files=[pdf_box("Chapter 0 · PDF", f"{f0}.pdf", reader_url("../", pdf0, f"Vector Spaces, Chapter 0: {t0}"), f"{f0}/{f0}.pdf", size(pdf0))]))
+    for i, (folder, title, topics, nbs) in enumerate(VEC, 1):
         pdf = f"{V}/{folder}/{folder}.pdf"
-        files = [pdf_box(f"Chapter {n} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Vector Spaces, Chapter {n}: {title}"), f"{folder}/{folder}.pdf", size(pdf))]
-        if nbf:
-            files.append(nb_group(n, folder, V, [(nbf, str(n), nbd)]))
-        chs.append(dict(n=n, title=title, topics=topics, files=files))
+        files = [pdf_box(f"Chapter {i} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Vector Spaces, Chapter {i}: {title}"), f"{folder}/{folder}.pdf", size(pdf))]
+        files.append(nb_group(i, folder, V, nbs))
+        chs.append(dict(n=i, title=title, topics=topics, files=files))
     return module_page("Vector Spaces",
-        "Vector spaces over an arbitrary field: subspaces, spans, independence, bases and dimension, sums, the fundamental subspaces of a matrix, and an application to error-correcting codes.",
-        ["10 chapters", "9 Mathematica notebooks", "Exercises with answers and hints", "Prerequisites: Foundations"], "", chs)
+        "Vector spaces over an arbitrary field: matrices and linear systems, subspaces, spans, independence, bases and dimension, sums, the four subspaces of a matrix, and an application to error-correcting codes.",
+        ["An overview and 10 chapters", "32 Mathematica notebooks", "Exercises with answers and hints", "Prerequisites: Foundations"], "", chs)
 
 def reader():
     pre = ""

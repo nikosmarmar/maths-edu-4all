@@ -8,12 +8,11 @@ A static website: mathematics notes (PDF) with Mathematica notebooks. It needs n
 | --- | --- |
 | `index.html` | Home page with the list of modules |
 | `assets/module.css` | Styles of the module pages |
-| `mathematical_logic_module/index.html` | Module page: PDF notes and programs |
-| `mathematical_logic_module/foundations.pdf` | The notes |
-| `mathematical_logic_module/programs/` | Notebooks C0S1-C0S7 and the programs page |
+| `mathematical_logic_module/index.html` | Module page of Foundations |
+| `mathematical_logic_module/<chapter folder>/` | One folder per chapter: its PDF, its notebooks and a zip of the notebooks |
 | `vector_spaces_module/index.html` | Module page of Vector Spaces |
-| `vector_spaces_module/vector_spaces.pdf` | The notes |
-| `vector_spaces_module/programs/` | Notebooks C2S1-C2S9 and the programs page |
+| `vector_spaces_module/<chapter folder>/` | One folder per chapter (Chapter 0 overview and Chapters 1-10): its PDF, its notebooks and a zip of the notebooks |
+| `tools/build_site.py` | Writes the home page, the guide, the reader and the module pages from the lists in the script |
 
 Keep the folders together: the pages and the PDF use relative links (for example, the notebook links in the PDF point to `programs/` beside it).
 
@@ -27,4 +26,4 @@ Upload the **contents** of this folder (not a ZIP of it) to the root of the web 
 
 ## Adding material
 
-The file lists are written into the pages. When you add or rename a PDF or notebook, add a matching line to `mathematical_logic_module/index.html` (and, for notebooks, to `mathematical_logic_module/programs/index.html`).
+The file lists are kept in `tools/build_site.py` (lists `FOUND`, `VEC` and the overviews `FOUND0`, `VEC0`). After adding or renaming a PDF or notebook in a chapter folder, add it to the list and run `python3 tools/build_site.py` from the repository root; it rewrites the pages and the zips of the notebooks.
