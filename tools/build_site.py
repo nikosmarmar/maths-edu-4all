@@ -229,17 +229,17 @@ def home():
             read = reader_url("", pdf, f"{m['name']}, Chapter {n}: {t}")
             links = [f'<a href="{pdf}" download title="Download the PDF ({size(pdf)})">Download PDF</a>']
             if nb:
-                links.append("notebooks " + " ".join(
+                links.append("Download notebooks " + " ".join(
                     f'<a class="nbl" href="{m["folder"]}/{f}/{nbf}" download title="{E(nbf)}">{lab}</a>' for nbf, lab, dd in nb))
                 if len(nb) > 1:
                     z = make_zip(m, n, f, nb)
-                    links.append(f'<a href="{m["folder"]}/{f}/{z}" download title="All notebooks of Chapter {n} (.zip)">all (.zip)</a>')
+                    links.append(f'<a href="{m["folder"]}/{f}/{z}" download title="All notebooks of Chapter {n} (.zip)">Download all (.zip)</a>')
             toc += (f'<li><b>{n}</b><span class="ct"><a class="cht" href="{read}">{E(t)}</a>'
                     f'<span class="cl">{" &middot; ".join(links)}</span></span></li>')
         mods += f"""<article class="mod">
   <div><p class="k">Module {m['num']}</p><h3><a href="{m['folder']}/index.html">{m['name']}</a></h3><p>{m['short']}</p>
   <p class="figs"><span><b>{len(m['ch'])}</b> chapters and an overview</span><span><b>{m['nbs']}</b> notebooks</span><span>Before: {m['before']}</span></p>
-  <p class="hint2">Click a chapter title to read the chapter; <i>Download PDF</i> saves it on your computer, and the numbers below it (such as 1a) download its Mathematica notebooks. The <a href="{m['folder']}/index.html">module page</a> describes every chapter and notebook in detail.</p></div>
+  <p class="hint2">Click a chapter title to read the chapter; <i>Download PDF</i> saves it on your computer, and the boxes after <i>Download notebooks</i> (such as 1a) save its Mathematica notebooks. The <a href="{m['folder']}/index.html">module page</a> describes every chapter and notebook in detail.</p></div>
   <ol class="mtoc">{toc}</ol>
 </article>
 """
@@ -349,7 +349,7 @@ def module_page(m):
             nbl = f'<details class="nbs"><summary>{len(nbs)} Mathematica {word}</summary><ul>{items}</ul>{zipl}</details>'
         rows += f"""<article class="ch" id="ch{n}"><div class="num">{n}</div><div>
   <h2>{E(title)}</h2><p>{topics}</p>
-  <p class="acts"><a class="btn" href="{read}">Read online</a><a class="btn line" href="{folder}/{folder}.pdf" download>PDF &middot; {size(pdf)}</a></p>
+  <p class="acts"><a class="btn" href="{read}">Read online</a><a class="btn line" href="{folder}/{folder}.pdf" download>Download PDF &middot; {size(pdf)}</a></p>
   {nbl}
 </div></article>
 """
