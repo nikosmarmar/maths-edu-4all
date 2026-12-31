@@ -239,7 +239,7 @@ def home():
         mods += f"""<article class="mod">
   <div><p class="k">Module {m['num']}</p><h3><a href="{m['folder']}/index.html">{m['name']}</a></h3><p>{m['short']}</p>
   <p class="figs"><span><b>{len(m['ch'])}</b> chapters and an overview</span><span><b>{m['nbs']}</b> notebooks</span><span>Before: {m['before']}</span></p>
-  <p class="hint2">Click a chapter title or <i>Read online</i> to read the chapter in the browser; <i>Download PDF</i> saves it on your computer, and the boxes after <i>Download notebooks</i> (such as 1a) save its Mathematica notebooks. The <a href="{m['folder']}/index.html">module page</a> describes every chapter and notebook in detail.</p></div>
+  <p class="hint2">Click a chapter title or <i>Read online</i> to read the chapter in the browser; <i>Download PDF</i> saves it on your computer, and the boxes after <i>Download notebooks</i> (such as 1a) save its Mathematica notebooks.</p></div>
   <ol class="mtoc">{toc}</ol>
 </article>
 """
