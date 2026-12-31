@@ -72,6 +72,7 @@ p{margin:0 0 1em}a{color:var(--link);text-underline-offset:.2em}code{font-size:.
 .mtoc .nbl{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-radius:4px;text-decoration:none;margin:1px 0}
 .mtoc .nbl:hover{border-color:var(--link)}
 .hint2{font-size:15px}
+.mtoc .nw{white-space:nowrap}
 .mtoc b,.side b{color:var(--warm);font-weight:600;min-width:1.4em;text-align:right;flex:none}
 @media(max-width:800px){.mod{grid-template-columns:minmax(0,1fr)}}
 /* home: steps, audience, sample, about, faq */

@@ -227,9 +227,9 @@ def home():
         for n, f, t, d, nb in m["chapters"]:
             pdf = pdf_path(m, f)
             read = reader_url("", pdf, f"{m['name']}, Chapter {n}: {t}")
-            links = [f'<a href="{pdf}" download title="Download the PDF ({size(pdf)})">Download PDF</a>']
+            links = [f'<a href="{read}">Read online</a>', f'<a href="{pdf}" download title="Download the PDF ({size(pdf)})">Download PDF</a>']
             if nb:
-                links.append("Download notebooks " + " ".join(
+                links.append("<span class=\"nw\">Download notebooks</span> " + " ".join(
                     f'<a class="nbl" href="{m["folder"]}/{f}/{nbf}" download title="{E(nbf)}">{lab}</a>' for nbf, lab, dd in nb))
                 if len(nb) > 1:
                     z = make_zip(m, n, f, nb)
@@ -239,7 +239,7 @@ def home():
         mods += f"""<article class="mod">
   <div><p class="k">Module {m['num']}</p><h3><a href="{m['folder']}/index.html">{m['name']}</a></h3><p>{m['short']}</p>
   <p class="figs"><span><b>{len(m['ch'])}</b> chapters and an overview</span><span><b>{m['nbs']}</b> notebooks</span><span>Before: {m['before']}</span></p>
-  <p class="hint2">Click a chapter title to read the chapter; <i>Download PDF</i> saves it on your computer, and the boxes after <i>Download notebooks</i> (such as 1a) save its Mathematica notebooks. The <a href="{m['folder']}/index.html">module page</a> describes every chapter and notebook in detail.</p></div>
+  <p class="hint2">Click a chapter title or <i>Read online</i> to read the chapter in the browser; <i>Download PDF</i> saves it on your computer, and the boxes after <i>Download notebooks</i> (such as 1a) save its Mathematica notebooks. The <a href="{m['folder']}/index.html">module page</a> describes every chapter and notebook in detail.</p></div>
   <ol class="mtoc">{toc}</ol>
 </article>
 """
