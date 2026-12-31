@@ -223,11 +223,23 @@ def home():
     nchap = sum(len(m["ch"]) for m in MODS); nnb = sum(m["nbs"] for m in MODS)
     mods = ""
     for m in MODS:
-        toc = "".join(f'<li><b>{n}</b>{E(t)}</li>' for n, f, t, d, nb in m["chapters"])
+        toc = ""
+        for n, f, t, d, nb in m["chapters"]:
+            pdf = pdf_path(m, f)
+            read = reader_url("", pdf, f"{m['name']}, Chapter {n}: {t}")
+            links = [f'<a href="{pdf}" download title="Download the PDF ({size(pdf)})">PDF</a>']
+            if nb:
+                links.append("notebooks " + " ".join(
+                    f'<a class="nbl" href="{m["folder"]}/{f}/{nbf}" download title="{E(nbf)}">{lab}</a>' for nbf, lab, dd in nb))
+                if len(nb) > 1:
+                    z = make_zip(m, n, f, nb)
+                    links.append(f'<a href="{m["folder"]}/{f}/{z}" download title="All notebooks of Chapter {n} (.zip)">all (.zip)</a>')
+            toc += (f'<li><b>{n}</b><span class="ct"><a class="cht" href="{read}">{E(t)}</a>'
+                    f'<span class="cl">{" &middot; ".join(links)}</span></span></li>')
         mods += f"""<article class="mod">
   <div><p class="k">Module {m['num']}</p><h3><a href="{m['folder']}/index.html">{m['name']}</a></h3><p>{m['short']}</p>
   <p class="figs"><span><b>{len(m['ch'])}</b> chapters and an overview</span><span><b>{m['nbs']}</b> notebooks</span><span>Before: {m['before']}</span></p>
-  <a class="btn" href="{m['folder']}/index.html">Open the module</a></div>
+  <p class="hint2">Click a chapter title to read the chapter; <i>PDF</i> downloads it, and the numbers below it (such as 1a) download its Mathematica notebooks. The <a href="{m['folder']}/index.html">module page</a> describes every chapter and notebook in detail.</p></div>
   <ol class="mtoc">{toc}</ol>
 </article>
 """
