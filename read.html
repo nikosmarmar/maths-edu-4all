@@ -12,34 +12,46 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
+<header class="top">
+  <div class="in">
     <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&forall;</span><span>maths-edu-4all<small>Mathematics and computer programs</small></span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main"><a href="index.html#modules" aria-current="page">Modules</a><a href="index.html#how">How it works</a><a href="notebooks.html">Notebooks guide</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a></nav>
   </div>
 </header>
 <main id="main" class="reader">
-<div class="reader-bar"><div class="wrap">
-  <a class="btn small" id="back" href="index.html#modules">&larr; Back</a>
-  <h1 id="doc-title">Notes</h1>
-  <a class="btn small" id="dl" href="#" download>Download PDF</a>
-</div></div>
+<div class="bar">
+  <a class="back" id="back" href="index.html#modules">&larr; All modules</a>
+  <div class="ttl"><small id="doc-mod"></small><span id="doc-title">Notes</span></div>
+  <div class="ctl"><a class="btn line sm" id="prev" href="#" hidden>&larr; Previous</a><a class="btn line sm" id="next" href="#" hidden>Next &rarr;</a><a class="btn light sm" id="dl" href="#" download>Download PDF</a></div>
+</div>
 <iframe id="viewer" title="PDF reader" src="about:blank"></iframe>
-<noscript><p class="wrap">This page needs JavaScript. You can download the notes from the module pages instead.</p></noscript>
+<noscript><p class="in">This page needs JavaScript. You can download the notes from the module pages instead.</p></noscript>
 </main>
 <script>
 (function () {
+  var C = {"mathematical_logic_module": {"name": "Foundations", "list": [{"file": "mathematical_logic_module/introduction_and_overview/introduction_and_overview.pdf", "title": "Foundations, Chapter 0: An overview of the module", "short": "Chapter 0: An overview of the module"}, {"file": "mathematical_logic_module/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf", "title": "Foundations, Chapter 1: Statements, logical operations and quantifiers", "short": "Chapter 1: Statements, logical operations and quantifiers"}, {"file": "mathematical_logic_module/sets_notation_and_cartesian_products/sets_notation_and_cartesian_products.pdf", "title": "Foundations, Chapter 2: Sets, notation and Cartesian products", "short": "Chapter 2: Sets, notation and Cartesian products"}, {"file": "mathematical_logic_module/methods_of_proof_and_induction/methods_of_proof_and_induction.pdf", "title": "Foundations, Chapter 3: Methods of proof and induction", "short": "Chapter 3: Methods of proof and induction"}, {"file": "mathematical_logic_module/relations_equivalence_classes_and_partitions/relations_equivalence_classes_and_partitions.pdf", "title": "Foundations, Chapter 4: Relations, equivalences and orders", "short": "Chapter 4: Relations, equivalences and orders"}, {"file": "mathematical_logic_module/functions_images_composition_and_inverses/functions_images_composition_and_inverses.pdf", "title": "Foundations, Chapter 5: Functions, inverses and cardinality", "short": "Chapter 5: Functions, inverses and cardinality"}, {"file": "mathematical_logic_module/real_and_complex_numbers_fields_and_scalars/real_and_complex_numbers_fields_and_scalars.pdf", "title": "Foundations, Chapter 6: Real and complex numbers; fields and scalars", "short": "Chapter 6: Real and complex numbers; fields and scalars"}]}, "vector_spaces_module": {"name": "Vector Spaces", "list": [{"file": "vector_spaces_module/introduction_and_overview/introduction_and_overview.pdf", "title": "Vector Spaces, Chapter 0: An overview of the module", "short": "Chapter 0: An overview of the module"}, {"file": "vector_spaces_module/matrices_and_linear_systems/matrices_and_linear_systems.pdf", "title": "Vector Spaces, Chapter 1: Matrices and linear systems", "short": "Chapter 1: Matrices and linear systems"}, {"file": "vector_spaces_module/vector_spaces_and_their_examples/vector_spaces_and_their_examples.pdf", "title": "Vector Spaces, Chapter 2: Vector spaces and their examples", "short": "Chapter 2: Vector spaces and their examples"}, {"file": "vector_spaces_module/subspaces/subspaces.pdf", "title": "Vector Spaces, Chapter 3: Subspaces", "short": "Chapter 3: Subspaces"}, {"file": "vector_spaces_module/linear_combinations_and_spans/linear_combinations_and_spans.pdf", "title": "Vector Spaces, Chapter 4: Linear combinations and spans", "short": "Chapter 4: Linear combinations and spans"}, {"file": "vector_spaces_module/linear_independence/linear_independence.pdf", "title": "Vector Spaces, Chapter 5: Linear independence", "short": "Chapter 5: Linear independence"}, {"file": "vector_spaces_module/bases_and_coordinates/bases_and_coordinates.pdf", "title": "Vector Spaces, Chapter 6: Bases and coordinates", "short": "Chapter 6: Bases and coordinates"}, {"file": "vector_spaces_module/dimension/dimension.pdf", "title": "Vector Spaces, Chapter 7: Dimension", "short": "Chapter 7: Dimension"}, {"file": "vector_spaces_module/sums_and_direct_sums/sums_and_direct_sums.pdf", "title": "Vector Spaces, Chapter 8: Sums and direct sums", "short": "Chapter 8: Sums and direct sums"}, {"file": "vector_spaces_module/row_column_and_null_spaces/row_column_and_null_spaces.pdf", "title": "Vector Spaces, Chapter 9: Row, column and null spaces", "short": "Chapter 9: Row, column and null spaces"}, {"file": "vector_spaces_module/error_correcting_codes/error_correcting_codes.pdf", "title": "Vector Spaces, Chapter 10: Error-correcting codes", "short": "Chapter 10: Error-correcting codes"}]}};
   var q = new URLSearchParams(location.search);
   var file = q.get('file') || '';
   var ok = /^[A-Za-z0-9_\-\/]+\.pdf$/.test(file) && file.indexOf('..') < 0;
   var title = q.get('title') || 'Notes';
-  document.getElementById('doc-title').textContent = title;
-  document.title = title + ' · maths-edu-4all';
-  if (!ok) { document.getElementById('doc-title').textContent = 'File not found'; return; }
+  var t = document.getElementById('doc-title');
+  if (!ok) { t.textContent = 'File not found'; return; }
+  var mod = file.split('/')[0], M = C[mod];
+  var parts = title.split(': ');
+  t.textContent = parts.length > 1 ? parts.slice(1).join(': ') : title;
+  document.getElementById('doc-mod').textContent = parts.length > 1 ? parts[0] : '';
+  document.title = title + ' \u00b7 maths-edu-4all';
   document.getElementById('dl').setAttribute('href', file);
-  var mod = file.split('/')[0];
-  document.getElementById('back').setAttribute('href', mod + '/index.html');
+  var back = document.getElementById('back');
+  back.setAttribute('href', mod + '/index.html');
+  if (M) {
+    back.textContent = '\u2190 ' + M.name;
+    var i = M.list.findIndex(function (c) { return c.file === file; });
+    function link(id, c) { var a = document.getElementById(id); a.href = 'read.html?file=' + encodeURIComponent(c.file) + '&title=' + encodeURIComponent(c.title); a.title = c.short; a.hidden = false; }
+    if (i > 0) link('prev', M.list[i - 1]);
+    if (i >= 0 && i < M.list.length - 1) link('next', M.list[i + 1]);
+  }
   document.getElementById('viewer').src = 'assets/pdfjs/web/viewer.html?file=' + encodeURIComponent('../../../' + file) + '#zoom=auto&pagemode=none';
 })();
 </script>

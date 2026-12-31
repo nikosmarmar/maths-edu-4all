@@ -1,65 +1,16 @@
 #!/usr/bin/env python3
-"""Generate the static pages of maths-edu-4all (run from the repository root)."""
-import os, html
+"""Generate the static pages of maths-edu-4all (run from the repository root).
+
+The lists FOUND0/FOUND (Foundations) and VEC0/VEC (Vector Spaces) hold the chapters and notebooks.
+Design: deep green bands, warm brown numbers, system serif and sans fonts (assets/site.css)."""
+import os, html, json, zipfile
+from urllib.parse import quote
 R = os.getcwd()
 E = html.escape
 
 def size(path):
     b = os.path.getsize(os.path.join(R, path))
-    return f"{b/1024:.1f} KB" if b < 1024*1024 else f"{b/1024/1024:.1f} MB"
-
-def head(title, desc, pre):
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)}</title>
-<meta name="description" content="{E(desc)}">
-<meta property="og:title" content="{E(title)}">
-<meta property="og:description" content="{E(desc)}">
-<link rel="stylesheet" href="{pre}assets/site.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5c4a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3E%E2%88%80%3C/text%3E%3C/svg%3E">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-"""
-
-def header(pre, current):
-    items = [("Modules", f"{pre}index.html#modules", "modules"), ("How it works", f"{pre}index.html#how", "how"),
-             ("Notebooks guide", f"{pre}notebooks.html", "guide"), ("About", f"{pre}index.html#about", "about"),
-             ("FAQ", f"{pre}index.html#faq", "faq")]
-    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>' for t, h, k in items)
-    return f"""<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="{pre}index.html"><span class="logo" aria-hidden="true">&forall;</span><span>maths-edu-4all<small>Mathematics and computer programs</small></span></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="nav" id="site-nav" aria-label="Main">{nav}</nav>
-  </div>
-</header>
-"""
-
-def footer(pre):
-    return f"""<footer class="site-footer">
-  <div class="wrap">
-    <div>
-      <p><a href="{pre}index.html" style="color:var(--ink);font-family:var(--serif);font-size:1.05rem;font-weight:700;text-decoration:none">maths-edu-4all</a><br>
-      Free notes with exercises and answers, and Mathematica notebooks for experimenting, for undergraduate and graduate students.</p>
-      <p>&copy; 2026 Nikolaos Marmaridis &middot; see <a href="https://github.com/nikosmarmar/maths-edu-4all/blob/main/LICENSE">licence</a></p>
-    </div>
-    <div><h4>Modules</h4><ul>
-      <li><a href="{pre}mathematical_logic_module/index.html">Foundations</a></li>
-      <li><a href="{pre}vector_spaces_module/index.html">Vector Spaces</a></li></ul></div>
-    <div><h4>Site</h4><ul>
-      <li><a href="{pre}notebooks.html">How to use the notebooks</a></li>
-      <li><a href="{pre}index.html#faq">FAQ</a></li>
-      <li><a href="https://github.com/nikosmarmar/maths-edu-4all">Source on GitHub</a></li></ul></div>
-  </div>
-</footer>
-<script src="{pre}assets/site.js"></script>
-</body>
-</html>
-"""
+    return f"{b/1024:.0f} KB" if b < 1024*1024 else f"{b/1024/1024:.1f} MB"
 
 F = "mathematical_logic_module"
 FOUND = [
@@ -161,290 +112,328 @@ VEC = [
    ("PerfectCodes.nb", "10c", "The balls of radius 1 fill F<sub>2</sub><sup>7</sup>, Hamming codes of every size, a ternary code and a check digit modulo 11.")]),
 ]
 
-def file_box(kind, name, href, desc, sz):
-    d = f'<span class="desc">{desc}</span>' if desc else ""
-    return f"""<div class="file"><span class="kind">{kind}</span><span class="name">{E(name)}</span>{d}<span class="size">{sz}</span><a class="btn small" href="{href}" download>Download</a></div>"""
 
-def nb_group(n, folder, mod, nbs):
-    """One box with all notebooks of a chapter. nbs: list of (file, label, description)."""
-    import zipfile, os
-    one = len(nbs) == 1
-    kind = f"Notebook of Chapter {n}" if one else f"Notebooks of Chapter {n}"
-    items = ""
-    for nbf, lab, nbd in nbs:
-        items += (f'<li><span class="nbl">Notebook {lab}</span> <span class="name">{E(nbf)}</span>'
-                  f'<span class="desc">{nbd}</span><span class="size">Mathematica notebook · {size(f"{mod}/{folder}/{nbf}")}</span>'
-                  f'<a class="btn small" href="{folder}/{nbf}" download>Download</a></li>')
-    allbtn = ""
-    if not one:
-        zname = f"notebooks_chapter_{n}.zip"
-        zpath = os.path.join(R, mod, folder, zname)
-        with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-            for nbf, _, _ in nbs:
-                info = zipfile.ZipInfo(nbf, date_time=(2026, 1, 1, 0, 0, 0)); info.compress_type = zipfile.ZIP_DEFLATED
-                z.writestr(info, open(os.path.join(R, mod, folder, nbf), "rb").read())
-        allbtn = f'<a class="btn small primary" href="{folder}/{zname}" download>Download all {len(nbs)} notebooks (.zip, {size(f"{mod}/{folder}/{zname}")})</a>'
-    return f"""<div class="file nbgroup"><span class="kind">{kind}</span><ul class="nblist">{items}</ul>{allbtn}</div>"""
+# ---------------------------------------------------------------- modules
+def nb_list(entry, i):
+    """Notebooks of a chapter as a list of (file, label, description)."""
+    return entry[3] if isinstance(entry[3], list) else [(entry[3], str(i), entry[4])]
+
+MODS = [
+    dict(key="foundations", folder=F, name="Foundations", num=1, ov=FOUND0, ch=FOUND,
+         lead="The language of mathematics: logic, sets, proof, relations, functions and number systems. The module starts from first principles and prepares for every later module.",
+         short="The language of mathematics: logic, sets, proof, relations, functions and number systems.",
+         before="School mathematics"),
+    dict(key="vector_spaces", folder=V, name="Vector Spaces", num=2, ov=VEC0, ch=VEC,
+         lead="Vector spaces over an arbitrary field: matrices and linear systems, subspaces, spans, independence, bases and dimension, sums, the four subspaces of a matrix, and an application to error-correcting codes.",
+         short="Vector spaces over an arbitrary field, from matrices and linear systems to dimension, the four subspaces of a matrix and error-correcting codes.",
+         before="Foundations"),
+]
+for m in MODS:
+    m["chapters"] = [(0, m["ov"][0], m["ov"][1], m["ov"][2], [])] + \
+        [(i, e[0], e[1], e[2], nb_list(e, i)) for i, e in enumerate(m["ch"], 1)]
+    m["nbs"] = sum(len(c[4]) for c in m["chapters"])
+
+def pdf_path(m, folder):
+    return f"{m['folder']}/{folder}/{folder}.pdf"
 
 def reader_url(pre, path, title):
-    from urllib.parse import quote
     return f"{pre}read.html?file={quote(path)}&amp;title={quote(title)}"
 
-def pdf_box(kind, name, url, dl, sz):
-    return f"""<div class="file"><span class="kind">{kind}</span><span class="name">{E(name)}</span><span class="size">{sz}</span><a class="btn small" href="{url}">Read online</a><a class="btn small" href="{dl}" download>Download PDF</a></div>"""
+def make_zip(m, n, folder, nbs):
+    zname = f"notebooks_chapter_{n}.zip"
+    zpath = os.path.join(R, m["folder"], folder, zname)
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for nbf, _, _ in nbs:
+            info = zipfile.ZipInfo(nbf, date_time=(2026, 1, 1, 0, 0, 0)); info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, open(os.path.join(R, m["folder"], folder, nbf), "rb").read())
+    return zname
+
+# ---------------------------------------------------------------- frame
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5c4a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3E%E2%88%80%3C/text%3E%3C/svg%3E"
+
+def head(title, desc, pre):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<link rel="stylesheet" href="{pre}assets/site.css">
+<link rel="icon" href="{ICON}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+"""
+
+def header(pre, current):
+    items = [("Modules", f"{pre}index.html#modules", "modules"), ("How it works", f"{pre}index.html#how", "how"),
+             ("Notebooks guide", f"{pre}notebooks.html", "guide"), ("About", f"{pre}index.html#about", "about"),
+             ("FAQ", f"{pre}index.html#faq", "faq")]
+    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>' for t, h, k in items)
+    return f"""<header class="top">
+  <div class="in">
+    <a class="brand" href="{pre}index.html"><span class="logo" aria-hidden="true">&forall;</span><span>maths-edu-4all<small>Mathematics and computer programs</small></span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">{nav}</nav>
+  </div>
+</header>
+"""
+
+def footer(pre):
+    mods = "".join(f'<a href="{pre}{m["folder"]}/index.html">{m["name"]}</a>' for m in MODS)
+    return f"""<footer class="foot">
+  <div class="in">
+    <div>
+      <a class="brand" href="{pre}index.html"><span class="logo" aria-hidden="true">&forall;</span><span>maths-edu-4all</span></a>
+      <p>Free notes with exercises and answers, and Mathematica notebooks for experimenting, for undergraduate and graduate students.</p>
+      <p class="small">&copy; 2026 Nikolaos Marmaridis &middot; see <a href="https://github.com/nikosmarmar/maths-edu-4all/blob/main/LICENSE">licence</a></p>
+    </div>
+    <div><h4>Modules</h4>{mods}</div>
+    <div><h4>Site</h4><a href="{pre}notebooks.html">How to use the notebooks</a><a href="{pre}index.html#faq">FAQ</a><a href="https://github.com/nikosmarmar/maths-edu-4all">Source on GitHub</a></div>
+  </div>
+</footer>
+<script src="{pre}assets/site.js"></script>
+</body>
+</html>
+"""
 
 # ---------------------------------------------------------------- home page
+def hero_figure():
+    rows = [("T","T","T","T"), ("T","F","F","F"), ("F","T","T","T"), ("F","F","T","T")]
+    tr = "".join("<tr>" + "".join(f'<td class="{"t" if v == "T" else "f"}">{v}</td>' for v in r) + "</tr>" for r in rows)
+    gx = "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="190"/>' for x in range(0, 261, 40))
+    gy = "".join(f'<line x1="0" y1="{y}" x2="260" y2="{y}"/>' for y in range(0, 191, 38))
+    return f"""<div class="fig">
+  <figure><table class="tt"><caption><i>p</i> &rarr; <i>q</i> &equiv; &not;<i>q</i> &rarr; &not;<i>p</i></caption>
+  <tr><th><i>p</i></th><th><i>q</i></th><th><i>p</i>&rarr;<i>q</i></th><th>&not;<i>q</i>&rarr;&not;<i>p</i></th></tr>{tr}</table>
+  <figcaption>An implication and its contrapositive have the same truth table. <a href="{F}/index.html">Foundations</a></figcaption></figure>
+  <figure class="vec"><svg viewBox="-20 -20 300 230" role="img" aria-label="Two vectors u and v and their sum u + v, the diagonal of the parallelogram they span">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+  <g class="grid">{gx}{gy}</g><polygon class="par" points="0,190 160,152 240,38 80,76"/>
+  <line class="u" x1="0" y1="190" x2="160" y2="152" marker-end="url(#ar)"/><line class="v" x1="0" y1="190" x2="80" y2="76" marker-end="url(#ar)"/>
+  <line class="w" x1="0" y1="190" x2="240" y2="38" marker-end="url(#ar)"/>
+  <text x="150" y="178" class="lu">u</text><text x="38" y="118" class="lv">v</text><text x="192" y="40" class="lw">u + v</text></svg>
+  <figcaption>The sum of two vectors is the diagonal of their parallelogram. <a href="{V}/index.html">Vector Spaces</a></figcaption></figure>
+</div>"""
+
 def home():
-    pre = ""
-    found_list = f"<li>{E(FOUND0[1])}</li>" + "".join(f"<li>{E(t)}</li>" for _, t, *_ in FOUND)
-    vec_list = f"<li>{E(VEC0[1])}</li>" + "".join(f"<li>{E(t)}</li>" for _, t, *_ in VEC)
+    nchap = sum(len(m["ch"]) for m in MODS); nnb = sum(m["nbs"] for m in MODS)
+    mods = ""
+    for m in MODS:
+        toc = "".join(f'<li><b>{n}</b>{E(t)}</li>' for n, f, t, d, nb in m["chapters"])
+        mods += f"""<article class="mod">
+  <div><p class="k">Module {m['num']}</p><h3><a href="{m['folder']}/index.html">{m['name']}</a></h3><p>{m['short']}</p>
+  <p class="figs"><span><b>{len(m['ch'])}</b> chapters and an overview</span><span><b>{m['nbs']}</b> notebooks</span><span>Before: {m['before']}</span></p>
+  <a class="btn" href="{m['folder']}/index.html">Open the module</a></div>
+  <ol class="mtoc">{toc}</ol>
+</article>
+"""
+    steps = [("Choose a module", "A module is a short course on one topic, divided into chapters."),
+             ("Read the chapter", "Definitions, theorems with proofs, worked examples and pictures, in one PDF."),
+             ("Open its notebook", "Every chapter has Mathematica notebooks with sliders, pictures and tables to experiment with."),
+             ("Observe, then explain", "Computer exercises ask you to observe on examples and then to prove what you observed."),
+             ("Do the exercises", "Practice, proofs and challenges at the end of each chapter, in increasing difficulty."),
+             ("Check your answers", "Answers and hints follow the exercises; try first, then compare.")]
+    st = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in steps)
+    aud = [("Undergraduate students", "A first, careful course in the language of mathematics and in linear algebra.",
+            ["Every notion defined before it is used", "Graded exercises: practice, proofs, challenges", "Answers and hints for checking your work"]),
+           ("Graduate students", "A compact reference to review foundations and to go further.",
+            ["Complete proofs, precise statements", "Challenge problems beyond the standard course", "Notebooks for testing conjectures on examples"]),
+           ("Teachers and self-learners", "Material that can be used in class or studied alone.",
+            ["Each chapter is a separate PDF", "Pictures and interactive panels for lectures", "Free to read, print and share"])]
+    au = "".join(f"<div><h3>{a}</h3><p>{b}</p><ul>{''.join(f'<li>{x}</li>' for x in c)}</ul></div>" for a, b, c in aud)
+    faq = [("Is everything free?", "Yes. All notes and notebooks can be downloaded, printed and shared freely; see the <a href=\"https://github.com/nikosmarmar/maths-edu-4all/blob/main/LICENSE\">licence</a>."),
+           ("What do I need to know before starting?", "For Foundations, school mathematics is enough. Vector Spaces assumes the language of Foundations (sets, functions, fields) and some familiarity with systems of linear equations."),
+           ("Do I need Mathematica?", "To compute the notebooks, yes; many universities provide a campus licence. Without it you can read the notebooks with the free Wolfram Player, or compute them in the browser with a free Wolfram Cloud account. See <a href=\"notebooks.html\">How to use the notebooks</a>."),
+           ("In which order should I read the modules?", "Start with Foundations unless you already know its material; the other modules refer to it for notation and basic facts."),
+           ("Where are the solutions to the exercises?", "At the end of each chapter, after the exercises: numerical answers for practice exercises and hints or outlines for proofs and challenges."),
+           ("I found a mistake. How can I report it?", "Please open an issue on the <a href=\"https://github.com/nikosmarmar/maths-edu-4all/issues\">GitHub page</a> of the project, with the chapter and page number.")]
+    fq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
+    c1 = FOUND[0][0]; c1pdf = f"{F}/{c1}/{c1}.pdf"
+    c1url = reader_url("", c1pdf, "Foundations, Chapter 1: Statements, logical operations and quantifiers")
     s = head("maths-edu-4all · Mathematics and computer programs",
-             "Free mathematics notes with exercises and answers, and Mathematica notebooks for experimenting, for undergraduate and graduate students.", pre)
-    s += header(pre, "home")
+             "Free notes in mathematics for undergraduate and graduate students, with exercises, answers and interactive Mathematica notebooks.", "")
+    s += header("", "")
     s += f"""<main id="main">
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Notes &middot; Exercises &middot; Mathematica</p>
-      <h1>Mathematics, explained and computed</h1>
-      <p class="lead">Carefully written notes for undergraduate and graduate students, each chapter with worked examples, exercises and answers, together with Mathematica notebooks in which every definition and theorem can be explored.</p>
-      <div class="btn-row"><a class="btn primary" href="#modules">Browse the modules</a><a class="btn" href="#sample">Read a sample chapter</a></div>
-      <ul class="badges"><li>Free PDFs</li><li>Exercises with answers and hints</li><li>Interactive Mathematica notebooks</li><li>Hosted openly on GitHub</li></ul>
-    </div>
-    <figure class="hero-figure">
-      <p class="formula">p &rarr; q &nbsp;&equiv;&nbsp; &not;q &rarr; &not;p</p>
-      <table class="truth" aria-label="Truth table of an implication and its contrapositive">
-        <tr><th>p</th><th>q</th><th>p&rarr;q</th><th>&not;q&rarr;&not;p</th></tr>
-        <tr><td class="t">T</td><td class="t">T</td><td class="t">T</td><td class="t">T</td></tr>
-        <tr><td class="t">T</td><td class="f">F</td><td class="f">F</td><td class="f">F</td></tr>
-        <tr><td class="f">F</td><td class="t">T</td><td class="t">T</td><td class="t">T</td></tr>
-        <tr><td class="f">F</td><td class="f">F</td><td class="t">T</td><td class="t">T</td></tr>
-      </table>
-      <figcaption>An implication and its contrapositive have the same truth table: the reason why a proof by contrapositive works. From the module <a href="{F}/index.html">Foundations</a>.</figcaption>
-    </figure>
+<section class="hero"><div class="in">
+  <div>
+    <h1>Mathematics, explained and computed</h1>
+    <p class="lead">Carefully written notes for undergraduate and graduate students, each chapter with worked examples, exercises and answers, together with Mathematica notebooks in which every definition and theorem can be explored.</p>
+    <p class="cta"><a class="btn light" href="#modules">Browse the modules</a><a class="btn ghost" href="#sample">Read a sample chapter</a></p>
+    <ul class="facts"><li><b>{len(MODS)}</b>modules</li><li><b>{nchap}</b>chapters</li><li><b>{nnb}</b>notebooks</li><li>Free PDFs, hosted openly on GitHub</li></ul>
   </div>
-</section>
+  {hero_figure()}
+</div></section>
 
-<section class="band" id="audience">
-  <div class="wrap">
-    <div class="band-head"><h2><span class="sym">&isin;</span>Who it is for</h2>
-      <p>The modules start from first principles and go as far as the subject requires. Each chapter states what it assumes.</p></div>
-    <div class="grid3">
-      <div class="card"><h3>Undergraduate students</h3><p class="muted">A first, careful course in the language of mathematics and in linear algebra.</p>
-        <ul><li>Every notion defined before it is used</li><li>Graded exercises: practice, proofs, challenges</li><li>Answers and hints for checking your work</li></ul></div>
-      <div class="card"><h3>Graduate students</h3><p class="muted">A compact reference to review foundations and to go further.</p>
-        <ul><li>Complete proofs, precise statements</li><li>Challenge problems beyond the standard course</li><li>Notebooks for testing conjectures on examples</li></ul></div>
-      <div class="card"><h3>Teachers and self-learners</h3><p class="muted">Material that can be used in class or studied alone.</p>
-        <ul><li>Each chapter is a separate PDF</li><li>Pictures and interactive panels for lectures</li><li>Free to read, print and share</li></ul></div>
-    </div>
-  </div>
-</section>
+<section class="band" id="modules"><div class="in">
+  <h2>Modules</h2>
+  <p class="sub">Each module consists of chapters; every chapter is a separate PDF and comes with its own Mathematica notebooks.</p>
+  {mods}
+</div></section>
 
-<section class="band alt" id="how">
-  <div class="wrap">
-    <div class="band-head"><h2><span class="sym">&#8614;</span>How it works</h2>
-      <p>Theory first, then exploration: read a chapter, experiment with its notebook, and test your understanding with the exercises.</p></div>
-    <ol class="steps">
-      <li><h3>Choose a module</h3><p>A module is a short course on one topic, divided into chapters.</p></li>
-      <li><h3>Read the chapter</h3><p>Definitions, theorems with proofs, worked examples and pictures, in one PDF.</p></li>
-      <li><h3>Open its notebook</h3><p>Every chapter has Mathematica notebooks with sliders, pictures and tables to experiment with.</p></li>
-      <li><h3>Observe, then explain</h3><p>Computer exercises ask you to observe on examples and then to prove what you observed.</p></li>
-      <li><h3>Do the exercises</h3><p>Practice, proofs and challenges at the end of each chapter, in increasing difficulty.</p></li>
-      <li><h3>Check your answers</h3><p>Answers and hints follow the exercises; try first, then compare.</p></li>
-      <li class="wide"><h3>How to use the notebooks</h3><p>What you need, how to open and compute a notebook, and how to read the notebooks without Mathematica.</p><a class="btn small" href="notebooks.html" style="margin-top:.9rem">Read the guide</a></li>
-    </ol>
-  </div>
-</section>
+<section class="band tint" id="how"><div class="in">
+  <h2>How it works</h2>
+  <p class="sub">Theory first, then exploration: read a chapter, experiment with its notebook, and test your understanding with the exercises.</p>
+  <ol class="steps">{st}</ol>
+  <p class="more">New to the notebooks? <a href="notebooks.html">How to use the notebooks</a>: what you need, how to open and compute a notebook, and how to read the notebooks without Mathematica.</p>
+</div></section>
 
-<section class="band" id="modules">
-  <div class="wrap">
-    <div class="band-head"><h2><span class="sym">&sum;</span>Modules</h2>
-      <p>Each module consists of chapters; every chapter is a separate PDF and comes with its own Mathematica notebooks.</p></div>
-    <div class="grid2">
-      <article class="module-card">
-        <p class="kicker">Module 1</p><h3>Foundations</h3>
-        <p class="muted">The language of mathematics: logic, sets, proof, relations, functions and number systems.</p>
-        <p class="meta">6 chapters &middot; notebooks for every chapter &middot; exercises with answers</p>
-        <ol start="0">{found_list}</ol>
-        <div class="btn-row"><a class="btn primary" href="{F}/index.html">Open the module</a></div>
-      </article>
-      <article class="module-card">
-        <p class="kicker">Module 2</p><h3>Vector Spaces</h3>
-        <p class="muted">Vector spaces over arbitrary fields, from the definition to dimension, the fundamental subspaces of a matrix and error-correcting codes.</p>
-        <p class="meta">An overview and 10 chapters &middot; 32 notebooks &middot; exercises with answers</p>
-        <ol start="0">{vec_list}</ol>
-        <div class="btn-row"><a class="btn primary" href="{V}/index.html">Open the module</a></div>
-      </article>
-    </div>
-  </div>
-</section>
+<section class="band" id="audience"><div class="in">
+  <h2>Who it is for</h2>
+  <p class="sub">The modules start from first principles and go as far as the subject requires. Each chapter states what it assumes.</p>
+  <div class="aud">{au}</div>
+</div></section>
 
-<section class="band alt" id="sample">
-  <div class="wrap sample">
-    <div>
-      <h2><span class="sym">&forall;</span>A sample chapter</h2>
-      <p class="muted">Foundations, Chapter 1: <em>Statements, logical operations and quantifiers</em> &middot; {size(F + '/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf')}</p>
-      <p>After this chapter you will be able to</p>
-      <ol class="outcomes">
-        <li>compute the truth value of a compound statement with a truth table;</li>
-        <li>distinguish an implication from its converse and use the contrapositive;</li>
-        <li>read and write statements with &forall; and &exist;, and know when their order matters;</li>
-        <li>negate quantified statements correctly, without the word &ldquo;not&rdquo; in front;</li>
-        <li>prove existence and uniqueness, and check the hypotheses of a theorem before using it.</li>
-      </ol>
-      <div class="btn-row"><a class="btn primary" href="{reader_url('', F + '/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf', 'Foundations, Chapter 1: Statements, logical operations and quantifiers')}">Read the chapter</a>
-        <a class="btn" href="{F}/statements_logical_operations_and_quantifiers/LogicAndQuantifiers.nb" download>Its notebook</a></div>
-    </div>
-    <a href="{reader_url('', F + '/statements_logical_operations_and_quantifiers/statements_logical_operations_and_quantifiers.pdf', 'Foundations, Chapter 1: Statements, logical operations and quantifiers')}"><img src="assets/img/sample-logic-03.jpg" alt="The first page of the chapter Statements, logical operations and quantifiers" loading="lazy" width="737" height="644"></a>
+<section class="band deep" id="sample"><div class="in sample">
+  <div>
+    <p class="k">A sample chapter &middot; Foundations, Chapter 1</p>
+    <h2>Statements, logical operations and quantifiers</h2>
+    <p>After this chapter you will be able to</p>
+    <ul><li>compute the truth value of a compound statement with a truth table;</li><li>distinguish an implication from its converse and use the contrapositive;</li><li>read and write statements with &forall; and &exist;, and know when their order matters;</li><li>negate quantified statements correctly, without the word &ldquo;not&rdquo; in front;</li><li>prove existence and uniqueness, and check the hypotheses of a theorem before using it.</li></ul>
+    <p class="cta"><a class="btn light" href="{c1url}">Read the chapter</a><a class="btn ghost" href="{F}/{c1}/LogicAndQuantifiers.nb" download>Its notebook</a><span class="small">PDF &middot; {size(c1pdf)}</span></p>
   </div>
-</section>
+  <a class="page" href="{c1url}"><img src="assets/img/sample-logic-03.jpg" alt="A page of the chapter Statements, logical operations and quantifiers" loading="lazy" width="737" height="644"></a>
+</div></section>
 
-<section class="band" id="about">
-  <div class="wrap about">
-    <img class="author-photo" src="assets/img/author.jpg" alt="Nikolaos Marmaridis" width="112" height="112">
-    <div>
-      <h2><span class="sym">&sub;</span>About</h2>
-      <p>The notes and notebooks are written by <strong>Nikolaos Marmaridis</strong>. They are offered freely to students and teachers everywhere.</p>
-      <h3 style="margin-top:1.4rem">About the author</h3>
-      <p>Nikolaos (Nikos) Marmaridis is Professor Emeritus of Mathematics at the University of Ioannina, Greece. He studied mathematics at Aristotle University of Thessaloniki and received his Ph.D. from the University of Zurich in 1978 under the supervision of Peter Gabriel. His research interests include representation theory, category theory, homological algebra, Galois theory, and profinite groups.</p>
-      <p>He has taught undergraduate and postgraduate courses in algebra, linear algebra, number theory, and related subjects, and has supervised doctoral research. He is the author of <em>Group Theory</em> (in Greek) and <em>Basic Galois Theory</em> (Greek and English editions). He has also contributed to the editing and translation of university mathematics textbooks. Through his educational websites, he shares mathematical notes and computational resources for students and teachers.</p>
-      <p class="muted">Corrections and suggestions are welcome through the <a href="https://github.com/nikosmarmar/maths-edu-4all/issues">issue page</a> of the project on GitHub.</p>
-    </div>
+<section class="band" id="about"><div class="in about">
+  <div><h2>About</h2><img class="author" src="assets/img/author.jpg" alt="Nikolaos Marmaridis" width="120" height="120">
+  <p class="lead2">The notes and notebooks are written by Nikolaos Marmaridis. They are offered freely to students and teachers everywhere.</p></div>
+  <div>
+    <p>Nikolaos (Nikos) Marmaridis is Professor Emeritus of Mathematics at the University of Ioannina, Greece. He studied mathematics at Aristotle University of Thessaloniki and received his Ph.D. from the University of Zurich in 1978 under the supervision of Peter Gabriel. His research interests include representation theory, category theory, homological algebra, Galois theory, and profinite groups.</p>
+    <p>He has taught undergraduate and postgraduate courses in algebra, linear algebra, number theory, and related subjects, and has supervised doctoral research. He is the author of <i>Group Theory</i> (in Greek) and <i>Basic Galois Theory</i> (Greek and English editions). He has also contributed to the editing and translation of university mathematics textbooks. Through his educational websites, he shares mathematical notes and computational resources for students and teachers.</p>
+    <p>Corrections and suggestions are welcome through the <a href="https://github.com/nikosmarmar/maths-edu-4all/issues">issue page</a> of the project on GitHub.</p>
   </div>
-</section>
+</div></section>
 
-<section class="band alt" id="faq">
-  <div class="wrap">
-    <div class="band-head"><h2><span class="sym">&exist;</span>Frequently asked questions</h2></div>
-    <details><summary>Is everything free?</summary><p>Yes. All notes and notebooks can be downloaded, printed and shared freely; see the licence.</p></details>
-    <details><summary>What do I need to know before starting?</summary><p>For Foundations, school mathematics is enough. Vector Spaces assumes the language of Foundations (sets, functions, fields) and some familiarity with systems of linear equations.</p></details>
-    <details><summary>Do I need Mathematica?</summary><p>To compute the notebooks, yes; many universities provide a campus licence. Without it you can read the notebooks with the free Wolfram Player, or compute them in the browser with a free Wolfram Cloud account. See <a href="notebooks.html">How to use the notebooks</a>.</p></details>
-    <details><summary>In which order should I read the modules?</summary><p>Start with Foundations unless you already know its material; the other modules refer to it for notation and basic facts.</p></details>
-    <details><summary>Where are the solutions to the exercises?</summary><p>At the end of each chapter, after the exercises: numerical answers for practice exercises and hints or outlines for proofs and challenges.</p></details>
-    <details><summary>I found a mistake. How can I report it?</summary><p>Please open an issue on the <a href="https://github.com/nikosmarmar/maths-edu-4all/issues">GitHub page</a> of the project, with the chapter and page number.</p></details>
-  </div>
-</section>
+<section class="band tint" id="faq"><div class="in">
+  <h2>Frequently asked questions</h2>
+  <div class="faq">{fq}</div>
+</div></section>
 </main>
 """
-    s += footer(pre)
-    return s
+    return s + footer("")
+
+# ---------------------------------------------------------------- module pages
+def module_page(m):
+    pre = "../"
+    toc = "".join(f'<li><a href="#ch{n}"><b>{n}</b>{E(t)}</a></li>' for n, f, t, d, nb in m["chapters"])
+    rows = ""
+    for n, folder, title, topics, nbs in m["chapters"]:
+        pdf = pdf_path(m, folder)
+        read = reader_url(pre, pdf, f"{m['name']}, Chapter {n}: {title}")
+        nbl = ""
+        if nbs:
+            items = "".join(
+                f'<li><span class="nbn">{lab}</span><span><a href="{folder}/{nbf}" download>{E(nbf)}</a><small>{d}</small></span>'
+                f'<span class="sz">{size(f"{m["folder"]}/{folder}/{nbf}")}</span></li>' for nbf, lab, d in nbs)
+            zipl = ""
+            if len(nbs) > 1:
+                z = make_zip(m, n, folder, nbs)
+                zipl = f'<a class="zip" href="{folder}/{z}" download>Download all {len(nbs)} notebooks of Chapter {n} (.zip, {size(f"{m["folder"]}/{folder}/{z}")})</a>'
+            word = "notebook" if len(nbs) == 1 else "notebooks"
+            nbl = f'<details class="nbs"><summary>{len(nbs)} Mathematica {word}</summary><ul>{items}</ul>{zipl}</details>'
+        rows += f"""<article class="ch" id="ch{n}"><div class="num">{n}</div><div>
+  <h2>{E(title)}</h2><p>{topics}</p>
+  <p class="acts"><a class="btn" href="{read}">Read online</a><a class="btn line" href="{folder}/{folder}.pdf" download>PDF &middot; {size(pdf)}</a></p>
+  {nbl}
+</div></article>
+"""
+    s = head(f"{m['name']} · maths-edu-4all", m["lead"], pre)
+    s += header(pre, "modules")
+    s += f"""<main id="main">
+<section class="mhero" id="overview"><div class="in">
+  <p class="crumb"><a href="{pre}index.html">Home</a> / <a href="{pre}index.html#modules">Modules</a> / {m['name']}</p>
+  <p class="k">Module {m['num']}</p>
+  <h1>{m['name']}</h1>
+  <p class="lead">{m['lead']}</p>
+  <ul class="facts"><li><b>{len(m['ch'])}</b>chapters and an overview</li><li><b>{m['nbs']}</b>Mathematica notebooks</li><li>Exercises with answers and hints</li><li>Before: {m['before']}</li></ul>
+</div></section>
+<div class="in mgrid">
+  <aside class="side" aria-label="Contents of the module"><p class="k">Contents</p><ol>{toc}</ol>
+  <p class="hint">Read a chapter first, then experiment with its notebooks. New to the notebooks? <a href="{pre}notebooks.html">How to use the notebooks</a>.</p>
+  <p class="hint"><a href="{pre}index.html#modules">&larr; All modules</a></p></aside>
+  <div class="chs">{rows}</div>
+</div>
+</main>
+"""
+    return s + footer(pre)
 
 # ---------------------------------------------------------------- notebooks guide
 def guide():
-    pre = ""
-    s = head("How to use the notebooks · maths-edu-4all", "How to open, compute and use the Mathematica notebooks of maths-edu-4all.", pre)
-    s += header(pre, "guide")
-    s += """<main id="main"><div class="wrap" style="max-width:820px;padding:3rem 0 4rem">
-<p class="crumbs"><a href="index.html">Home</a> / How to use the notebooks</p>
-<h1>How to use the notebooks</h1>
-<p class="lead muted" style="font-size:1.15rem">Each chapter has a Mathematica notebook with the same number. Read the chapter first, then use the notebook to experiment with its examples.</p>
-<div class="guide">
-<ol>
-<li><strong>What you need.</strong> The notebooks are Mathematica files (<code>.nb</code>). Open them with Wolfram Mathematica on your computer; many universities provide a campus licence for their students.</li>
-<li><strong>Download and open.</strong> Click <em>Download</em> next to a notebook on a module page and open the file in Mathematica.</li>
-<li><strong>Compute the notebook.</strong> The notebooks are stored without results, so at first you see only text and code. Choose <kbd>Evaluation &gt; Evaluate Notebook</kbd>, or click into an input cell and press <kbd>Shift+Enter</kbd>. If a section needs an earlier one, its first line says so (for example, &ldquo;evaluate Section 1 first&rdquo;).</li>
-<li><strong>Experiment.</strong> Each section starts with <em>What we do</em> and <em>What to observe</em>. Move the sliders, click the buttons and drag the points in the pictures, and watch how the tables under the pictures change.</li>
-<li><strong>Computer exercises.</strong> The exercises marked M<em>s</em>.<em>k</em> (M for Mathematica) follow the example they belong to. They ask you to experiment, to observe, and then to explain the observation mathematically. Remember: a computation can suggest a theorem or refute a claim, but it does not prove a statement about infinitely many objects.</li>
-<li><strong>Change the code.</strong> All code uses ordinary built-in Mathematica functions. Change an input, evaluate again and compare. If something behaves strangely, choose <kbd>Evaluation &gt; Quit Kernel</kbd> and evaluate the notebook again from the top.</li>
-<li><strong>Without Mathematica.</strong> There are two free ways:
-<ul>
-<li><strong>Wolfram Player (reading only).</strong> Download the free <a href="https://www.wolfram.com/player/">Wolfram Player</a> for macOS, Windows, Linux or iOS and install it. Then open a downloaded notebook with it (double-click the file, or use <kbd>File &gt; Open</kbd> in Player). You can read all the explanations and the code. Player cannot compute the notebooks, however, so the pictures, tables and interactive panels do not appear.</li>
-<li><strong>Wolfram Cloud (computing in the browser).</strong> For personal study you can open a free <a href="https://www.wolframcloud.com/">Wolfram Cloud</a> Basic account, upload a notebook and evaluate it in your web browser; then the pictures and panels appear. The free plan has limits: files expire after 60 days and computing time per month is limited.</li>
-</ul></li>
-</ol>
-</div>
-<div class="callout"><p>Back to <a href="index.html">maths-edu-4all</a> &middot; to the modules: <a href="mathematical_logic_module/index.html">Foundations</a> &middot; <a href="vector_spaces_module/index.html">Vector Spaces</a></p></div>
-</div></main>
+    steps = [("What you need", "The notebooks are Mathematica files (<code>.nb</code>). Open them with Wolfram Mathematica on your computer; many universities provide a campus licence for their students."),
+             ("Download and open", "Click the name of a notebook on a module page and open the downloaded file in Mathematica."),
+             ("Compute the notebook", "The notebooks are stored without results, so at first you see only text and code. Choose <b>Evaluation &gt; Evaluate Notebook</b>, or click into an input cell and press <b>Shift+Enter</b>. If a section needs an earlier one, its first line says so (for example, &ldquo;evaluate Section 1 first&rdquo;)."),
+             ("Experiment", "Each section starts with <i>What we do</i> and <i>What to observe</i>. Move the sliders, click the buttons and drag the points in the pictures, and watch how the tables under the pictures change."),
+             ("Computer exercises", "The exercises marked M<i>s</i>.<i>k</i> (M for Mathematica) follow the example they belong to. They ask you to experiment, to observe, and then to explain the observation mathematically. Remember: a computation can suggest a theorem or refute a claim, but it does not prove a statement about infinitely many objects."),
+             ("Change the code", "All code uses ordinary built-in Mathematica functions. Change an input, evaluate again and compare. If something behaves strangely, choose <b>Evaluation &gt; Quit Kernel</b> and evaluate the notebook again from the top.")]
+    st = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in steps)
+    mods = " &middot; ".join(f'<a href="{m["folder"]}/index.html">{m["name"]}</a>' for m in MODS)
+    s = head("How to use the notebooks · maths-edu-4all", "How to open, compute and explore the Mathematica notebooks of maths-edu-4all, and how to read them without Mathematica.", "")
+    s += header("", "guide")
+    s += f"""<main id="main">
+<section class="mhero"><div class="in">
+  <p class="crumb"><a href="index.html">Home</a> / How to use the notebooks</p>
+  <h1>How to use the notebooks</h1>
+  <p class="lead">Each chapter has Mathematica notebooks with the same number. Read the chapter first, then use the notebooks to experiment with its examples.</p>
+</div></section>
+<section class="band"><div class="in"><ol class="rail">{st}</ol></div></section>
+<section class="band tint"><div class="in">
+  <h2>Without Mathematica</h2><p class="sub">There are two free ways.</p>
+  <div class="two">
+    <div><h3>Wolfram Player</h3><p class="k">Reading only</p><p>Download the free <a href="https://www.wolfram.com/player/">Wolfram Player</a> for macOS, Windows, Linux or iOS and install it. Then open a downloaded notebook with it (double-click the file, or use <b>File &gt; Open</b> in Player). You can read all the explanations and the code. Player cannot compute the notebooks, however, so the pictures, tables and interactive panels do not appear.</p></div>
+    <div><h3>Wolfram Cloud</h3><p class="k">Computing in the browser</p><p>For personal study you can open a free <a href="https://www.wolframcloud.com">Wolfram Cloud</a> Basic account, upload a notebook and evaluate it in your web browser; then the pictures and panels appear. The free plan has limits: files expire after 60 days and computing time per month is limited.</p></div>
+  </div>
+  <p class="more">To the modules: {mods}</p>
+</div></section>
+</main>
 """
-    s += footer(pre)
-    return s
+    return s + footer("")
 
-# ---------------------------------------------------------------- module pages (book style)
-def module_page(title, lead, facts, complete, chapters, pre="../"):
-    toc = '<ol><li><a href="#overview"><span class="n">&middot;</span>Overview</a></li>'
-    toc += "".join(f'<li><a href="#ch{c.get("n", i)}"><span class="n">{c.get("n", i)}</span>{E(c["title"])}</a></li>' for i, c in enumerate(chapters, 1))
-    toc += f'</ol><div class="sep"></div><ol><li><a href="{pre}notebooks.html"><span class="n">?</span>How to use the notebooks</a></li><li><a href="{pre}index.html#modules"><span class="n">&larr;</span>All modules</a></li></ol>'
-    s = head(f"{title} · maths-edu-4all", lead, pre)
-    s += header(pre, "modules")
-    s += f"""<main id="main"><div class="wrap book">
-<aside class="toc" aria-label="Contents of the module"><h2>Contents</h2>{toc}</aside>
-<div>
-<section class="module-intro" id="overview">
-  <p class="crumbs"><a href="{pre}index.html">Home</a> / <a href="{pre}index.html#modules">Modules</a> / {E(title)}</p>
-  <p class="eyebrow">Module</p>
-  <h1>{E(title)}</h1>
-  <p class="lead">{lead}</p>
-  <ul class="facts">{''.join(f'<li>{f}</li>' for f in facts)}</ul>
-  {f'<div class="files" style="grid-template-columns:1fr">{complete}</div>' if complete else ''}
-  <div class="callout"><p>Read a chapter first, then experiment with its notebook. New to the notebooks? See <a href="{pre}notebooks.html">How to use the notebooks</a>.</p></div>
-</section>
-"""
-    for i, c in enumerate(chapters, 1):
-        n = c.get("n", i)
-        s += f"""<section class="chapter" id="ch{n}">
-  <h2><span class="n">{n}</span>{E(c['title'])}</h2>
-  <p class="topics">{c['topics']}</p>
-  <div class="files">{''.join(c['files'])}</div>
-</section>
-"""
-    s += "</div></div></main>\n" + footer(pre)
-    return s
-
-def foundations():
-    chs = []
-    f0, t0, top0 = FOUND0
-    pdf0 = f"{F}/{f0}/{f0}.pdf"
-    chs.append(dict(n=0, title=t0, topics=top0, files=[pdf_box("Chapter 0 · PDF", f"{f0}.pdf", reader_url("../", pdf0, f"Foundations, Chapter 0: {t0}"), f"{f0}/{f0}.pdf", size(pdf0))]))
-    for i, entry in enumerate(FOUND, 1):
-        folder, title, topics = entry[:3]
-        nbs = entry[3] if isinstance(entry[3], list) else [(entry[3], str(i), entry[4])]
-        pdf = f"{F}/{folder}/{folder}.pdf"
-        files = [pdf_box(f"Chapter {i} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Foundations, Chapter {i}: {title}"), f"{folder}/{folder}.pdf", size(pdf))]
-        files.append(nb_group(i, folder, F, nbs))
-        chs.append(dict(n=i, title=title, topics=topics, files=files))
-    return module_page("Foundations",
-        "The language of mathematics: logic, sets, proof, relations, functions and number systems. The module starts from first principles and prepares for every later module.",
-        ["An overview and 6 chapters", "Mathematica notebooks for every chapter", "Exercises with answers and hints", "Prerequisites: school mathematics"], "", chs)
-
-def vector_spaces():
-    chs = []
-    f0, t0, top0 = VEC0
-    pdf0 = f"{V}/{f0}/{f0}.pdf"
-    chs.append(dict(n=0, title=t0, topics=top0, files=[pdf_box("Chapter 0 · PDF", f"{f0}.pdf", reader_url("../", pdf0, f"Vector Spaces, Chapter 0: {t0}"), f"{f0}/{f0}.pdf", size(pdf0))]))
-    for i, (folder, title, topics, nbs) in enumerate(VEC, 1):
-        pdf = f"{V}/{folder}/{folder}.pdf"
-        files = [pdf_box(f"Chapter {i} · PDF", f"{folder}.pdf", reader_url("../", pdf, f"Vector Spaces, Chapter {i}: {title}"), f"{folder}/{folder}.pdf", size(pdf))]
-        files.append(nb_group(i, folder, V, nbs))
-        chs.append(dict(n=i, title=title, topics=topics, files=files))
-    return module_page("Vector Spaces",
-        "Vector spaces over an arbitrary field: matrices and linear systems, subspaces, spans, independence, bases and dimension, sums, the four subspaces of a matrix, and an application to error-correcting codes.",
-        ["An overview and 10 chapters", "32 Mathematica notebooks", "Exercises with answers and hints", "Prerequisites: Foundations"], "", chs)
-
+# ---------------------------------------------------------------- reader
 def reader():
-    pre = ""
-    s = head("Reading · maths-edu-4all", "Read the notes of maths-edu-4all in the browser.", pre)
-    s += header(pre, "modules")
+    chapters = {}
+    for m in MODS:
+        lst = [{"file": pdf_path(m, f), "title": f"{m['name']}, Chapter {n}: {t}", "short": f"Chapter {n}: {t}"} for n, f, t, d, nb in m["chapters"]]
+        chapters[m["folder"]] = {"name": m["name"], "list": lst}
+    data = json.dumps(chapters).replace("</", "<\\/")
+    s = head("Reading · maths-edu-4all", "Read the notes of maths-edu-4all in the browser.", "")
+    s += header("", "modules")
     s += """<main id="main" class="reader">
-<div class="reader-bar"><div class="wrap">
-  <a class="btn small" id="back" href="index.html#modules">&larr; Back</a>
-  <h1 id="doc-title">Notes</h1>
-  <a class="btn small" id="dl" href="#" download>Download PDF</a>
-</div></div>
+<div class="bar">
+  <a class="back" id="back" href="index.html#modules">&larr; All modules</a>
+  <div class="ttl"><small id="doc-mod"></small><span id="doc-title">Notes</span></div>
+  <div class="ctl"><a class="btn line sm" id="prev" href="#" hidden>&larr; Previous</a><a class="btn line sm" id="next" href="#" hidden>Next &rarr;</a><a class="btn light sm" id="dl" href="#" download>Download PDF</a></div>
+</div>
 <iframe id="viewer" title="PDF reader" src="about:blank"></iframe>
-<noscript><p class="wrap">This page needs JavaScript. You can download the notes from the module pages instead.</p></noscript>
+<noscript><p class="in">This page needs JavaScript. You can download the notes from the module pages instead.</p></noscript>
 </main>
 <script>
 (function () {
+  var C = """ + data + """;
   var q = new URLSearchParams(location.search);
   var file = q.get('file') || '';
-  var ok = /^[A-Za-z0-9_\-\/]+\.pdf$/.test(file) && file.indexOf('..') < 0;
+  var ok = /^[A-Za-z0-9_\\-\\/]+\\.pdf$/.test(file) && file.indexOf('..') < 0;
   var title = q.get('title') || 'Notes';
-  document.getElementById('doc-title').textContent = title;
-  document.title = title + ' \u00b7 maths-edu-4all';
-  if (!ok) { document.getElementById('doc-title').textContent = 'File not found'; return; }
+  var t = document.getElementById('doc-title');
+  if (!ok) { t.textContent = 'File not found'; return; }
+  var mod = file.split('/')[0], M = C[mod];
+  var parts = title.split(': ');
+  t.textContent = parts.length > 1 ? parts.slice(1).join(': ') : title;
+  document.getElementById('doc-mod').textContent = parts.length > 1 ? parts[0] : '';
+  document.title = title + ' \\u00b7 maths-edu-4all';
   document.getElementById('dl').setAttribute('href', file);
-  var mod = file.split('/')[0];
-  document.getElementById('back').setAttribute('href', mod + '/index.html');
+  var back = document.getElementById('back');
+  back.setAttribute('href', mod + '/index.html');
+  if (M) {
+    back.textContent = '\\u2190 ' + M.name;
+    var i = M.list.findIndex(function (c) { return c.file === file; });
+    function link(id, c) { var a = document.getElementById(id); a.href = 'read.html?file=' + encodeURIComponent(c.file) + '&title=' + encodeURIComponent(c.title); a.title = c.short; a.hidden = false; }
+    if (i > 0) link('prev', M.list[i - 1]);
+    if (i >= 0 && i < M.list.length - 1) link('next', M.list[i + 1]);
+  }
   document.getElementById('viewer').src = 'assets/pdfjs/web/viewer.html?file=' + encodeURIComponent('../../../' + file) + '#zoom=auto&pagemode=none';
 })();
 </script>
@@ -460,7 +449,8 @@ def redirect(target):
 <body><p>This page has moved to <a href="{target}">{target}</a>.</p></body></html>
 """
 
-out = {"index.html": home(), "notebooks.html": guide(), "read.html": reader(), f"{F}/index.html": foundations(), f"{V}/index.html": vector_spaces(),
+out = {"index.html": home(), "notebooks.html": guide(), "read.html": reader(),
+       f"{F}/index.html": module_page(MODS[0]), f"{V}/index.html": module_page(MODS[1]),
        f"{F}/programs/index.html": redirect("../index.html"), f"{V}/programs/index.html": redirect("../index.html")}
 for p, t in out.items():
     open(os.path.join(R, p), "w").write(t)

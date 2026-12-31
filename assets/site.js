@@ -8,7 +8,7 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
-  var links = document.querySelectorAll('.toc a[href^="#"]');
+  var links = document.querySelectorAll('.side a[href^="#"]');
   if (!links.length || !('IntersectionObserver' in window)) return;
   var byId = {};
   links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
