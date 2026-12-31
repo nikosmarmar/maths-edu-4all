@@ -20,37 +20,37 @@ FOUND = [
    ("NormalFormsAndArguments.nb", "1b", "Normal forms, a formula for every truth table, logical consequence and valid arguments, rules of inference, placing chess knights so that no two attack each other."),
    ("FirstOrderLogic.nb", "1c", "Predicates and truth sets, quantifiers, laws for quantifiers, arguments with quantifiers."),
    ("LogicPuzzles.nb", "1d", "Logic puzzles of the Addendum: knights and knaves of the island (truth-tellers and liars), the lady or the tiger, who did it, a 4 x 4 Sudoku, all solved as satisfiability problems."),
-   ("LogicAndQuantifiers.nb", "1", "An implication and its converse on a number line, the order of quantifiers in tables, a picture of all counterexamples in a finite range.")]),
+   ("LogicAndQuantifiers.nb", "1e", "An implication and its converse on a number line, the order of quantifiers in tables, a picture of all counterexamples in a finite range.")]),
  ("sets_notation_and_cartesian_products", "Sets, notation and Cartesian products",
   "What a set is, the empty set, cardinality and the power set, operations on sets and the laws of set algebra, sets and logic, algebraic proofs and counterexamples, partitions, indexed families, ordered pairs and Cartesian products, words over an alphabet, sets as bit strings, binomial coefficients and Pascal\u2019s triangle, counting finite sets by inclusion and exclusion.",
   [("SetsInMathematica.nb", "2a", "Sets in Mathematica, membership, inclusion and equality, cardinality and power sets, operations and Venn diagrams, partitions."),
    ("SetsLogicCountingWords.nb", "2b", "Set identities and truth tables, Cartesian products, words over an alphabet, inclusion and exclusion."),
    ("SetsAsBitStrings.nb", "2c", "Subsets as bit strings, the set operations as bitwise operations, testing identities with three test sets and a coloured Venn diagram."),
    ("VennDiagramsAndFamilies.nb", "2d", "The eight regions of three sets, counting with a Venn diagram from given data, families of intervals with their unions and intersections."),
-   ("SetsAndProducts.nb", "2", "Venn diagrams with sets chosen interactively, products as grids of points, all subsets of a small set, solution sets of equations.")]),
+   ("SetsAndProducts.nb", "2e", "Venn diagrams with sets chosen interactively, products as grids of points, all subsets of a small set, solution sets of equations.")]),
  ("methods_of_proof_and_induction", "Methods of proof and induction",
   "Direct proof, contraposition and contradiction, proof by cases, counterexamples, the well-ordering principle and division with remainder, mathematical induction and strong induction, recursive definitions and linear recurrences (the towers of Hanoi, Fibonacci numbers and Binet's formula), induction on the construction of formulas, finite sums and products, the binomial theorem, the pigeonhole principle, double sums.",
   [("InductionAndWellOrdering.nb", "3a", "Minima and descent, induction steps checked for proposed formulas, divisibility and inequalities in pictures, strong induction as recursive programs."),
    ("RecursionAndRecurrences.nb", "3b", "Recursive sequences, the towers of Hanoi move by move, second-order recurrences and the golden ratio, formulas drawn as trees."),
    ("SumsAndProducts.nb", "3c", "Finite sums and products, the empty sum and product, geometric sums, Pascal\u2019s triangle and the binomial theorem, double sums and the Kronecker symbol."),
-   ("ProofAndInduction.nb", "3", "Parity, \u221a2, induction, a false pattern of primes, prime factorization, the pigeonhole principle.")]),
+   ("ProofAndInduction.nb", "3d", "Parity, \u221a2, induction, a false pattern of primes, prime factorization, the pigeonhole principle.")]),
  ("relations_equivalence_classes_and_partitions", "Relations, equivalences and orders",
   "Relations between sets, inverse and composition, properties of relations, matrices and graphs of relations, closures and Warshall\u2019s algorithm, equivalence relations, equivalence classes and partitions, congruence modulo n and the arithmetic of residue classes, partial and linear orders, Hasse diagrams, maximal and minimal elements, maximum and minimum, linear extensions, bounds, suprema and infima, lattices, the well-ordering theorem and Zorn\u2019s lemma.",
   [("RelationsAndClosures.nb", "4a", "Relations as matrices and graphs, testing the properties, inverse and composition with the Boolean product, reflexive, symmetric and transitive closures, Warshall\u2019s algorithm."),
    ("CongruenceArithmetic.nb", "4b", "Addition and multiplication tables of Z_n, invertible classes and the gcd, powers modulo n, divisibility tests by 9 and 11."),
    ("OrdersAndLattices.nb", "4c", "Partial orders, Hasse diagrams of divisors and subsets, minimal and maximal elements, minimum and maximum, all linear extensions, bounds, suprema and infima, testing for lattices."),
-   ("RelationsAndPartitions.nb", "4", "Properties of relations, congruence classes, fibers, well-defined operations on classes.")]),
+   ("RelationsAndPartitions.nb", "4d", "Properties of relations, congruence classes, fibers, well-defined operations on classes.")]),
  ("functions_images_composition_and_inverses", "Functions, inverses and cardinality",
   "Functions as relations, images, preimages and fibers, injective, surjective and bijective functions, functions between finite sets and counting functions, composition, inverse and one-sided inverse functions, canonical factorization, the axiom of choice, equinumerous and finite sets, countable and uncountable sets, the Cantor pairing function, Cantor\u2019s theorem and the diagonal argument.",
   [("FunctionsAndFibers.nb", "5a", "Functions on finite sets, images and preimages, fibers as a partition and the pigeonhole bound, counting all, injective and surjective functions."),
    ("InjectiveSurjectiveInverses.nb", "5b", "Tests for injectivity and surjectivity, the maps x \u21a6 kx mod n, composition laws, inverses, all left and right inverses, canonical factorization."),
    ("CountableAndUncountable.nb", "5c", "The Cantor pairing function and its inverse, enumerations of the integers and the rationals, the diagonal argument for decimals and for subsets."),
-   ("Functions.nb", "5", "Arrow diagrams, images and preimages, maps modulo n, composition, the inverse as a mirror image.")]),
+   ("Functions.nb", "5d", "Arrow diagrams, images and preimages, maps modulo n, composition, the inverse as a mirror image.")]),
  ("real_and_complex_numbers_fields_and_scalars", "Real and complex numbers; fields and scalars",
   "Binary operations and groups, fields and the rules of arithmetic, ordered fields, the real numbers as a complete ordered field, the Archimedean property, density of the rationals, roots and decimal expansions, complex numbers in algebraic and polar form, roots of unity, the fundamental theorem of algebra, residue classes and finite fields, the characteristic of a field, Fermat\u2019s little theorem.",
   [("OrderedFieldsAndReals.nb", "6a", "Suprema, the Archimedean property, density of the rationals, square roots by bisection, decimal expansions and their periods."),
    ("GroupsAndFields.nb", "6b", "Operation tables, the axioms of groups and fields checked automatically, the symmetric group S_3, Z_n as a field for prime n, a field with four elements."),
-   ("ComplexNumbersAndFields.nb", "6", "Complex numbers in the plane, residue arithmetic, the characteristic, polar form and roots of unity.")]),
+   ("ComplexNumbersAndFields.nb", "6c", "Complex numbers in the plane, residue arithmetic, the characteristic, polar form and roots of unity.")]),
 ]
 FOUND0 = ("introduction_and_overview", "An overview of the module",
   "A guide to the module: what each of the six chapters contains and how they depend on one another, why this material is needed in every part of mathematics, how the Mathematica notebooks help to understand the theory, how to study the module, and references for further reading.")
@@ -234,7 +234,7 @@ def home():
                 if len(nb) > 1:
                     z = make_zip(m, n, f, nb)
                     links.append(f'<a href="{m["folder"]}/{f}/{z}" download title="All notebooks of Chapter {n} (.zip)">Download all (.zip)</a>')
-            toc += (f'<li><b>{n}</b><span class="ct"><a class="cht" href="{read}">{E(t)}</a>'
+            toc += (f'<li id="{m["key"]}-ch{n}"><b>{n}</b><span class="ct"><a class="cht" href="{read}">{E(t)}</a>'
                     f'<span class="cl">{" &middot; ".join(links)}</span></span></li>')
         mods += f"""<article class="mod">
   <div><p class="k">Module {m['num']}</p><h3><a href="{m['folder']}/index.html">{m['name']}</a></h3><p>{m['short']}</p>
@@ -409,13 +409,13 @@ def reader():
     chapters = {}
     for m in MODS:
         lst = [{"file": pdf_path(m, f), "title": f"{m['name']}, Chapter {n}: {t}", "short": f"Chapter {n}: {t}"} for n, f, t, d, nb in m["chapters"]]
-        chapters[m["folder"]] = {"name": m["name"], "list": lst}
+        chapters[m["folder"]] = {"name": m["name"], "key": m["key"], "list": lst}
     data = json.dumps(chapters).replace("</", "<\\/")
     s = head("Reading · maths-edu-4all", "Read the notes of maths-edu-4all in the browser.", "")
     s += header("", "modules")
     s += """<main id="main" class="reader">
 <div class="bar">
-  <a class="back" id="back" href="index.html#modules">&larr; All modules</a>
+  <a class="back" id="back" href="index.html#modules">&larr; Contents</a>
   <div class="ttl"><small id="doc-mod"></small><span id="doc-title">Notes</span></div>
   <div class="ctl"><a class="btn line sm" id="prev" href="#" hidden>&larr; Previous</a><a class="btn line sm" id="next" href="#" hidden>Next &rarr;</a><a class="btn light sm" id="dl" href="#" download>Download PDF</a></div>
 </div>
@@ -438,15 +438,23 @@ def reader():
   document.title = title + ' \\u00b7 maths-edu-4all';
   document.getElementById('dl').setAttribute('href', file);
   var back = document.getElementById('back');
-  back.setAttribute('href', mod + '/index.html');
+  var from = 'home';
+  try {
+    var r = document.referrer || '';
+    if (r.indexOf(location.origin) === 0 && r.indexOf('/read.html') < 0) { from = r.indexOf('/' + mod + '/') >= 0 ? 'module' : 'home'; sessionStorage.setItem('readerFrom', from); }
+    else { from = sessionStorage.getItem('readerFrom') || 'home'; }
+  } catch (e) {}
   if (M) {
-    back.textContent = '\\u2190 ' + M.name;
     var i = M.list.findIndex(function (c) { return c.file === file; });
+    if (from === 'module') { back.setAttribute('href', mod + '/index.html' + (i >= 0 ? '#ch' + i : '')); back.textContent = '\\u2190 ' + M.name; }
+    else { back.setAttribute('href', 'index.html#' + (i >= 0 ? M.key + '-ch' + i : 'modules')); back.textContent = '\\u2190 Contents'; }
     function link(id, c) { var a = document.getElementById(id); a.href = 'read.html?file=' + encodeURIComponent(c.file) + '&title=' + encodeURIComponent(c.title); a.title = c.short; a.hidden = false; }
     if (i > 0) link('prev', M.list[i - 1]);
     if (i >= 0 && i < M.list.length - 1) link('next', M.list[i + 1]);
   }
-  document.getElementById('viewer').src = 'assets/pdfjs/web/viewer.html?file=' + encodeURIComponent('../../../' + file) + '#zoom=auto&pagemode=none';
+  var vurl = 'assets/pdfjs/web/viewer.html?file=' + encodeURIComponent('../../../' + file) + '#zoom=auto&pagemode=none';
+  var vw = document.getElementById('viewer');
+  try { vw.contentWindow.location.replace(vurl); } catch (e) { vw.src = vurl; }
 })();
 </script>
 <script src="assets/site.js"></script>
