@@ -227,7 +227,7 @@ def home():
         for n, f, t, d, nb in m["chapters"]:
             pdf = pdf_path(m, f)
             read = reader_url("", pdf, f"{m['name']}, Chapter {n}: {t}")
-            links = [f'<a href="{pdf}" download title="Download the PDF ({size(pdf)})">PDF</a>']
+            links = [f'<a href="{pdf}" download title="Download the PDF ({size(pdf)})">Download PDF</a>']
             if nb:
                 links.append("notebooks " + " ".join(
                     f'<a class="nbl" href="{m["folder"]}/{f}/{nbf}" download title="{E(nbf)}">{lab}</a>' for nbf, lab, dd in nb))
@@ -239,7 +239,7 @@ def home():
         mods += f"""<article class="mod">
   <div><p class="k">Module {m['num']}</p><h3><a href="{m['folder']}/index.html">{m['name']}</a></h3><p>{m['short']}</p>
   <p class="figs"><span><b>{len(m['ch'])}</b> chapters and an overview</span><span><b>{m['nbs']}</b> notebooks</span><span>Before: {m['before']}</span></p>
-  <p class="hint2">Click a chapter title to read the chapter; <i>PDF</i> downloads it, and the numbers below it (such as 1a) download its Mathematica notebooks. The <a href="{m['folder']}/index.html">module page</a> describes every chapter and notebook in detail.</p></div>
+  <p class="hint2">Click a chapter title to read the chapter; <i>Download PDF</i> saves it on your computer, and the numbers below it (such as 1a) download its Mathematica notebooks. The <a href="{m['folder']}/index.html">module page</a> describes every chapter and notebook in detail.</p></div>
   <ol class="mtoc">{toc}</ol>
 </article>
 """
