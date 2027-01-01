@@ -27,17 +27,42 @@
     <p class="cta"><a class="btn light" href="#modules">Browse the modules</a><a class="btn ghost" href="#sample">Read a sample chapter</a></p>
     <ul class="facts"><li><b>3</b>modules</li><li><b>22</b>chapters</li><li><b>81</b>notebooks</li><li>Free PDFs, hosted openly on GitHub</li></ul>
   </div>
-  <div class="fig">
-  <figure><table class="tt"><caption><i>p</i> &rarr; <i>q</i> &equiv; &not;<i>q</i> &rarr; &not;<i>p</i></caption>
+  <div class="fig" id="hero-figs">
+  <figure data-mod="F" class="hfig"><table class="tt"><caption><i>p</i> &rarr; <i>q</i> &equiv; &not;<i>q</i> &rarr; &not;<i>p</i></caption>
   <tr><th><i>p</i></th><th><i>q</i></th><th><i>p</i>&rarr;<i>q</i></th><th>&not;<i>q</i>&rarr;&not;<i>p</i></th></tr><tr><td class="t">T</td><td class="t">T</td><td class="t">T</td><td class="t">T</td></tr><tr><td class="t">T</td><td class="f">F</td><td class="f">F</td><td class="f">F</td></tr><tr><td class="f">F</td><td class="t">T</td><td class="t">T</td><td class="t">T</td></tr><tr><td class="f">F</td><td class="f">F</td><td class="t">T</td><td class="t">T</td></tr></table>
   <figcaption>An implication and its contrapositive have the same truth table. <a href="mathematical_logic_module/index.html">Foundations</a></figcaption></figure>
-  <figure class="vec"><svg viewBox="-20 -20 300 230" role="img" aria-label="Two vectors u and v and their sum u + v, the diagonal of the parallelogram they span">
-  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+  <figure data-mod="F" hidden class="hfig vec"><svg viewBox="0 0 280 190" role="img" aria-label="Two overlapping discs A and B in a rectangle; the region outside both discs is shaded">
+  <rect x="6" y="6" width="268" height="178" rx="6" fill="#1f5c4a40" stroke="#1f5c4a66"/>
+  <circle cx="110" cy="95" r="62" fill="#f8fbf9"/><circle cx="170" cy="95" r="62" fill="#f8fbf9"/>
+  <circle cx="110" cy="95" r="62" fill="none" stroke="#1f5c4a" stroke-width="3"/><circle cx="170" cy="95" r="62" fill="none" stroke="#2c6fb0" stroke-width="3"/>
+  <text x="70" y="100" class="lu">A</text><text x="196" y="100" class="lv">B</text><text x="16" y="176" class="lw" style="font-size:17px">(A &cup; B)&#7580; = A&#7580; &cap; B&#7580;</text></svg>
+  <figcaption>De Morgan&rsquo;s law: the points outside A &cup; B are those outside A and outside B. <a href="mathematical_logic_module/index.html">Foundations</a></figcaption></figure>
+  <figure data-mod="V" class="hfig vec"><svg viewBox="-20 -20 300 230" role="img" aria-label="Two vectors u and v and their sum u + v, the diagonal of the parallelogram they span">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
   <g class="grid"><line x1="0" y1="0" x2="0" y2="190"/><line x1="40" y1="0" x2="40" y2="190"/><line x1="80" y1="0" x2="80" y2="190"/><line x1="120" y1="0" x2="120" y2="190"/><line x1="160" y1="0" x2="160" y2="190"/><line x1="200" y1="0" x2="200" y2="190"/><line x1="240" y1="0" x2="240" y2="190"/><line x1="0" y1="0" x2="260" y2="0"/><line x1="0" y1="38" x2="260" y2="38"/><line x1="0" y1="76" x2="260" y2="76"/><line x1="0" y1="114" x2="260" y2="114"/><line x1="0" y1="152" x2="260" y2="152"/><line x1="0" y1="190" x2="260" y2="190"/></g><polygon class="par" points="0,190 160,152 240,38 80,76"/>
-  <line class="u" x1="0" y1="190" x2="160" y2="152" marker-end="url(#ar)"/><line class="v" x1="0" y1="190" x2="80" y2="76" marker-end="url(#ar)"/>
-  <line class="w" x1="0" y1="190" x2="240" y2="38" marker-end="url(#ar)"/>
+  <line class="u" x1="0" y1="190" x2="160" y2="152" marker-end="url(#ar1)"/><line class="v" x1="0" y1="190" x2="80" y2="76" marker-end="url(#ar1)"/>
+  <line class="w" x1="0" y1="190" x2="240" y2="38" marker-end="url(#ar1)"/>
   <text x="150" y="178" class="lu">u</text><text x="38" y="118" class="lv">v</text><text x="192" y="40" class="lw">u + v</text></svg>
   <figcaption>The sum of two vectors is the diagonal of their parallelogram. <a href="vector_spaces_module/index.html">Vector Spaces</a></figcaption></figure>
+  <figure data-mod="V" hidden class="hfig vec"><svg viewBox="0 0 300 220" role="img" aria-label="The slanted grid of a basis b1, b2 and the vector v = 2 b1 + b2">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><g stroke="#bcd0c6" stroke-width="1.2"><line x1="-55" y1="250" x2="70" y2="25"/><line x1="5" y1="235" x2="130" y2="10"/><line x1="65" y1="220" x2="190" y2="-5"/><line x1="125" y1="205" x2="250" y2="-20"/><line x1="185" y1="190" x2="310" y2="-35"/><line x1="245" y1="175" x2="370" y2="-50"/><line x1="-55" y1="250" x2="245" y2="175"/><line x1="-30" y1="205" x2="270" y2="130"/><line x1="-5" y1="160" x2="295" y2="85"/><line x1="20" y1="115" x2="320" y2="40"/><line x1="45" y1="70" x2="345" y2="-5"/><line x1="70" y1="25" x2="370" y2="-50"/></g>
+  <line class="u" x1="30" y1="190" x2="90" y2="175" marker-end="url(#ar2)"/><line class="v" x1="30" y1="190" x2="55" y2="145" marker-end="url(#ar2)"/>
+  <line class="w" x1="30" y1="190" x2="175" y2="115" marker-end="url(#ar2)"/>
+  <text x="84" y="199" class="lu">b&#8321;</text><text x="29" y="149" class="lv">b&#8322;</text><text x="183" y="117" class="lw">v</text></svg>
+  <figcaption>A basis gives a grid of coordinates: here v = 2b&#8321; + b&#8322;, so v has coordinates (2, 1). <a href="vector_spaces_module/index.html">Vector Spaces</a></figcaption></figure>
+  <figure data-mod="L" hidden class="hfig vec"><svg viewBox="-20 -20 320 220" role="img" aria-label="The unit square and its image under the shear T(x, y) = (x + y, y), a parallelogram">
+  <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><g class="grid"><line x1="0" y1="0" x2="0" y2="190"/><line x1="40" y1="0" x2="40" y2="190"/><line x1="80" y1="0" x2="80" y2="190"/><line x1="120" y1="0" x2="120" y2="190"/><line x1="160" y1="0" x2="160" y2="190"/><line x1="200" y1="0" x2="200" y2="190"/><line x1="240" y1="0" x2="240" y2="190"/><line x1="0" y1="0" x2="260" y2="0"/><line x1="0" y1="38" x2="260" y2="38"/><line x1="0" y1="76" x2="260" y2="76"/><line x1="0" y1="114" x2="260" y2="114"/><line x1="0" y1="152" x2="260" y2="152"/><line x1="0" y1="190" x2="260" y2="190"/></g>
+  <polygon points="40,170 120,170 120,90 40,90" fill="none" stroke="#1f5c4a66" stroke-dasharray="4 4" stroke-width="2"/>
+  <polygon class="par" points="40,170 120,170 200,90 120,90"/>
+  <line class="u" x1="40" y1="170" x2="120" y2="170" marker-end="url(#ar3)"/><line class="v" x1="40" y1="170" x2="40" y2="90" marker-end="url(#ar3)"/>
+  <line class="w" x1="40" y1="170" x2="120" y2="90" marker-end="url(#ar3)"/>
+  <text x="84" y="194" class="lu">e&#8321; = T(e&#8321;)</text><text x="2" y="80" class="lv">e&#8322;</text><text x="128" y="80" class="lw">T(e&#8322;)</text></svg>
+  <figcaption>A linear map is determined by the images of a basis: the shear T(x, y) = (x + y, y) turns the unit square into a parallelogram. <a href="linear_transformations_module/index.html">Linear Transformations</a></figcaption></figure>
+  <figure data-mod="L" hidden class="hfig vec"><svg viewBox="-20 -20 300 230" role="img" aria-label="Parallel lines: the kernel of a linear map through the origin and its translates, the fibers">
+  <g class="grid"><line x1="0" y1="0" x2="0" y2="190"/><line x1="40" y1="0" x2="40" y2="190"/><line x1="80" y1="0" x2="80" y2="190"/><line x1="120" y1="0" x2="120" y2="190"/><line x1="160" y1="0" x2="160" y2="190"/><line x1="200" y1="0" x2="200" y2="190"/><line x1="240" y1="0" x2="240" y2="190"/><line x1="0" y1="0" x2="260" y2="0"/><line x1="0" y1="38" x2="260" y2="38"/><line x1="0" y1="76" x2="260" y2="76"/><line x1="0" y1="114" x2="260" y2="114"/><line x1="0" y1="152" x2="260" y2="152"/><line x1="0" y1="190" x2="260" y2="190"/></g><line x1="-140" y1="200" x2="20" y2="-10" stroke="#2c6fb0" stroke-width="2" opacity=".55"/><line x1="-80" y1="200" x2="80" y2="-10" stroke="#2c6fb0" stroke-width="2" opacity=".55"/><line x1="40" y1="200" x2="200" y2="-10" stroke="#2c6fb0" stroke-width="2" opacity=".55"/><line x1="100" y1="200" x2="260" y2="-10" stroke="#2c6fb0" stroke-width="2" opacity=".55"/><line x1="160" y1="200" x2="320" y2="-10" stroke="#2c6fb0" stroke-width="2" opacity=".55"/>
+  <line x1="-20" y1="200" x2="140" y2="-10" stroke="#9a5b1e" stroke-width="3.5"/><circle cx="60" cy="95" r="5" fill="#9a5b1e"/>
+  <text x="70" y="110" class="lw" style="paint-order:stroke;stroke:#f8fbf9;stroke-width:6px;stroke-linejoin:round;font-size:16px">0</text><text x="110" y="45" class="lw" style="paint-order:stroke;stroke:#f8fbf9;stroke-width:6px;stroke-linejoin:round">ker T</text><text x="186" y="150" class="lv" style="paint-order:stroke;stroke:#f8fbf9;stroke-width:6px;stroke-linejoin:round;font-size:17px">p + ker T</text></svg>
+  <figcaption>The fibers of a linear map are the translates p + ker T of its kernel, one over each point of the image. <a href="linear_transformations_module/index.html">Linear Transformations</a></figcaption></figure>
 </div>
 </div></section>
 

@@ -40,3 +40,20 @@
   set('smp-size', 'innerHTML', s.size);
   set('smp-img', 'src', s.img); set('smp-img', 'alt', s.alt);
 })();
+// home page: show two of the hero pictures, from two different modules, chosen at random
+(function () {
+  var box = document.getElementById('hero-figs');
+  if (!box) return;
+  var figs = Array.prototype.slice.call(box.querySelectorAll('figure.hfig'));
+  var mods = [];
+  figs.forEach(function (f) { if (mods.indexOf(f.dataset.mod) < 0) mods.push(f.dataset.mod); });
+  if (mods.length < 2) return;
+  var i = Math.floor(Math.random() * mods.length), j = Math.floor(Math.random() * (mods.length - 1));
+  if (j >= i) j++;
+  var pick = [mods[Math.min(i, j)], mods[Math.max(i, j)]];
+  var chosen = pick.map(function (m) {
+    var c = figs.filter(function (f) { return f.dataset.mod === m; });
+    return c[Math.floor(Math.random() * c.length)];
+  });
+  figs.forEach(function (f) { f.hidden = chosen.indexOf(f) < 0; });
+})();

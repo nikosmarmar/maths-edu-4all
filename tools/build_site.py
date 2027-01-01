@@ -248,22 +248,65 @@ def footer(pre):
 
 # ---------------------------------------------------------------- home page
 def hero_figure():
+    """Six small pictures, two per module; site.js shows two of them, from different modules, chosen at random."""
     rows = [("T","T","T","T"), ("T","F","F","F"), ("F","T","T","T"), ("F","F","T","T")]
     tr = "".join("<tr>" + "".join(f'<td class="{"t" if v == "T" else "f"}">{v}</td>' for v in r) + "</tr>" for r in rows)
     gx = "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="190"/>' for x in range(0, 261, 40))
     gy = "".join(f'<line x1="0" y1="{y}" x2="260" y2="{y}"/>' for y in range(0, 191, 38))
-    return f"""<div class="fig">
-  <figure><table class="tt"><caption><i>p</i> &rarr; <i>q</i> &equiv; &not;<i>q</i> &rarr; &not;<i>p</i></caption>
+    AR = '<defs><marker id="ar{k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>'
+    L = "linear_transformations_module"
+    figs = []
+    # Foundations 1: truth table
+    figs.append(("F", f"""<figure class="hfig"><table class="tt"><caption><i>p</i> &rarr; <i>q</i> &equiv; &not;<i>q</i> &rarr; &not;<i>p</i></caption>
   <tr><th><i>p</i></th><th><i>q</i></th><th><i>p</i>&rarr;<i>q</i></th><th>&not;<i>q</i>&rarr;&not;<i>p</i></th></tr>{tr}</table>
-  <figcaption>An implication and its contrapositive have the same truth table. <a href="{F}/index.html">Foundations</a></figcaption></figure>
-  <figure class="vec"><svg viewBox="-20 -20 300 230" role="img" aria-label="Two vectors u and v and their sum u + v, the diagonal of the parallelogram they span">
-  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+  <figcaption>An implication and its contrapositive have the same truth table. <a href="{F}/index.html">Foundations</a></figcaption></figure>"""))
+    # Foundations 2: Venn diagram, De Morgan
+    figs.append(("F", f"""<figure class="hfig vec"><svg viewBox="0 0 280 190" role="img" aria-label="Two overlapping discs A and B in a rectangle; the region outside both discs is shaded">
+  <rect x="6" y="6" width="268" height="178" rx="6" fill="#1f5c4a40" stroke="#1f5c4a66"/>
+  <circle cx="110" cy="95" r="62" fill="#f8fbf9"/><circle cx="170" cy="95" r="62" fill="#f8fbf9"/>
+  <circle cx="110" cy="95" r="62" fill="none" stroke="#1f5c4a" stroke-width="3"/><circle cx="170" cy="95" r="62" fill="none" stroke="#2c6fb0" stroke-width="3"/>
+  <text x="70" y="100" class="lu">A</text><text x="196" y="100" class="lv">B</text><text x="16" y="176" class="lw" style="font-size:17px">(A &cup; B)&#7580; = A&#7580; &cap; B&#7580;</text></svg>
+  <figcaption>De Morgan&rsquo;s law: the points outside A &cup; B are those outside A and outside B. <a href="{F}/index.html">Foundations</a></figcaption></figure>"""))
+    # Vector Spaces 1: parallelogram
+    figs.append(("V", f"""<figure class="hfig vec"><svg viewBox="-20 -20 300 230" role="img" aria-label="Two vectors u and v and their sum u + v, the diagonal of the parallelogram they span">
+  {AR.format(k=1)}
   <g class="grid">{gx}{gy}</g><polygon class="par" points="0,190 160,152 240,38 80,76"/>
-  <line class="u" x1="0" y1="190" x2="160" y2="152" marker-end="url(#ar)"/><line class="v" x1="0" y1="190" x2="80" y2="76" marker-end="url(#ar)"/>
-  <line class="w" x1="0" y1="190" x2="240" y2="38" marker-end="url(#ar)"/>
+  <line class="u" x1="0" y1="190" x2="160" y2="152" marker-end="url(#ar1)"/><line class="v" x1="0" y1="190" x2="80" y2="76" marker-end="url(#ar1)"/>
+  <line class="w" x1="0" y1="190" x2="240" y2="38" marker-end="url(#ar1)"/>
   <text x="150" y="178" class="lu">u</text><text x="38" y="118" class="lv">v</text><text x="192" y="40" class="lw">u + v</text></svg>
-  <figcaption>The sum of two vectors is the diagonal of their parallelogram. <a href="{V}/index.html">Vector Spaces</a></figcaption></figure>
-</div>"""
+  <figcaption>The sum of two vectors is the diagonal of their parallelogram. <a href="{V}/index.html">Vector Spaces</a></figcaption></figure>"""))
+    # Vector Spaces 2: the grid of a basis
+    b1, b2, o = (60, -15), (25, -45), (30, 190)
+    gl = "".join(f'<line x1="{o[0]+i*b1[0]-1*b2[0]}" y1="{o[1]+i*b1[1]-1*b2[1]}" x2="{o[0]+i*b1[0]+4*b2[0]}" y2="{o[1]+i*b1[1]+4*b2[1]}"/>' for i in range(-1, 5)) + \
+         "".join(f'<line x1="{o[0]-1*b1[0]+j*b2[0]}" y1="{o[1]-1*b1[1]+j*b2[1]}" x2="{o[0]+4*b1[0]+j*b2[0]}" y2="{o[1]+4*b1[1]+j*b2[1]}"/>' for j in range(-1, 5))
+    vx, vy = o[0]+2*b1[0]+b2[0], o[1]+2*b1[1]+b2[1]
+    figs.append(("V", f"""<figure class="hfig vec"><svg viewBox="0 0 300 220" role="img" aria-label="The slanted grid of a basis b1, b2 and the vector v = 2 b1 + b2">
+  {AR.format(k=2)}<g stroke="#bcd0c6" stroke-width="1.2">{gl}</g>
+  <line class="u" x1="{o[0]}" y1="{o[1]}" x2="{o[0]+b1[0]}" y2="{o[1]+b1[1]}" marker-end="url(#ar2)"/><line class="v" x1="{o[0]}" y1="{o[1]}" x2="{o[0]+b2[0]}" y2="{o[1]+b2[1]}" marker-end="url(#ar2)"/>
+  <line class="w" x1="{o[0]}" y1="{o[1]}" x2="{vx}" y2="{vy}" marker-end="url(#ar2)"/>
+  <text x="{o[0]+b1[0]-6}" y="{o[1]+b1[1]+24}" class="lu">b&#8321;</text><text x="{o[0]+b2[0]-26}" y="{o[1]+b2[1]+4}" class="lv">b&#8322;</text><text x="{vx+8}" y="{vy+2}" class="lw">v</text></svg>
+  <figcaption>A basis gives a grid of coordinates: here v = 2b&#8321; + b&#8322;, so v has coordinates (2, 1). <a href="{V}/index.html">Vector Spaces</a></figcaption></figure>"""))
+    # Linear Transformations 1: a shear of the unit square
+    figs.append(("L", f"""<figure class="hfig vec"><svg viewBox="-20 -20 320 220" role="img" aria-label="The unit square and its image under the shear T(x, y) = (x + y, y), a parallelogram">
+  {AR.format(k=3)}<g class="grid">{gx}{gy}</g>
+  <polygon points="40,170 120,170 120,90 40,90" fill="none" stroke="#1f5c4a66" stroke-dasharray="4 4" stroke-width="2"/>
+  <polygon class="par" points="40,170 120,170 200,90 120,90"/>
+  <line class="u" x1="40" y1="170" x2="120" y2="170" marker-end="url(#ar3)"/><line class="v" x1="40" y1="170" x2="40" y2="90" marker-end="url(#ar3)"/>
+  <line class="w" x1="40" y1="170" x2="120" y2="90" marker-end="url(#ar3)"/>
+  <text x="84" y="194" class="lu">e&#8321; = T(e&#8321;)</text><text x="2" y="80" class="lv">e&#8322;</text><text x="128" y="80" class="lw">T(e&#8322;)</text></svg>
+  <figcaption>A linear map is determined by the images of a basis: the shear T(x, y) = (x + y, y) turns the unit square into a parallelogram. <a href="{L}/index.html">Linear Transformations</a></figcaption></figure>"""))
+    # Linear Transformations 2: fibers as translates of the kernel
+    lines = "".join(f'<line x1="{-20+c}" y1="200" x2="{140+c}" y2="-10" stroke="#2c6fb0" stroke-width="2" opacity=".55"/>' for c in (-120, -60, 60, 120, 180))
+    figs.append(("L", f"""<figure class="hfig vec"><svg viewBox="-20 -20 300 230" role="img" aria-label="Parallel lines: the kernel of a linear map through the origin and its translates, the fibers">
+  <g class="grid">{gx}{gy}</g>{lines}
+  <line x1="-20" y1="200" x2="140" y2="-10" stroke="#9a5b1e" stroke-width="3.5"/><circle cx="60" cy="95" r="5" fill="#9a5b1e"/>
+  <text x="70" y="110" class="lw" style="paint-order:stroke;stroke:#f8fbf9;stroke-width:6px;stroke-linejoin:round;font-size:16px">0</text><text x="110" y="45" class="lw" style="paint-order:stroke;stroke:#f8fbf9;stroke-width:6px;stroke-linejoin:round">ker T</text><text x="186" y="150" class="lv" style="paint-order:stroke;stroke:#f8fbf9;stroke-width:6px;stroke-linejoin:round;font-size:17px">p + ker T</text></svg>
+  <figcaption>The fibers of a linear map are the translates p + ker T of its kernel, one over each point of the image. <a href="{L}/index.html">Linear Transformations</a></figcaption></figure>"""))
+    html_ = []
+    for i, (mod, f) in enumerate(figs):
+        f = f.replace('<figure class="hfig', f'<figure data-mod="{mod}"' + (' hidden' if i not in (0, 2) else '') + ' class="hfig', 1)
+        html_.append(f)
+    return '<div class="fig" id="hero-figs">\n  ' + "\n  ".join(html_) + "\n</div>"
 
 def home():
     nchap = sum(len(m["ch"]) for m in MODS); nnb = sum(m["nbs"] for m in MODS)
