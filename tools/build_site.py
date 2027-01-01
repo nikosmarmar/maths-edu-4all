@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the static pages of maths-edu-4all (run from the repository root).
 
-The lists FOUND0/FOUND (Foundations) and VEC0/VEC (Vector Spaces) hold the chapters and notebooks.
+The lists FOUND0/FOUND (Foundations), VEC0/VEC (Vector Spaces) and LT0/LT (Linear Transformations) hold the chapters and notebooks.
 Design: deep green bands, warm brown numbers, system serif and sans fonts (assets/site.css)."""
 import os, html, json, zipfile
 from urllib.parse import quote
@@ -114,6 +114,48 @@ VEC = [
 
 
 # ---------------------------------------------------------------- modules
+L = "linear_transformations_module"
+LT0 = ("introduction_and_overview", "An overview of the module",
+  "A guide to the module: what it assumes from Vector Spaces and Foundations, the three ideas of the module, what each of the six chapters contains and how they depend on one another, why linear maps matter, how the Mathematica notebooks help to understand the theory, a list of all notebooks, how to study the module, and references for further reading.")
+LT = [
+ ("linear_maps_and_their_examples", "Linear maps and their examples",
+  "Linear maps, the spaces Hom and End, first consequences, the standard matrix of a map between coordinate spaces, five maps of the plane (scaling, reflections, shear, projection, rotation), a gallery of linear maps on polynomials, matrices, functions and sequences, images of subspaces and spans, composites and restrictions.",
+  [("LinearMapsOfThePlane.nb", "1a", "A linear map of the plane acting on a grid and a figure, the unit square and its image, a map that is not linear bends the grid."),
+   ("TestingLinearity.nb", "1b", "Testing the two conditions on random vectors, the standard matrix of a map, polynomials and matrices."),
+   ("LinearMapsInOtherSpaces.nb", "1c", "Images of lines and planes, composites and products of standard matrices, the field matters.")]),
+ ("maps_prescribed_on_bases_and_generators", "Maps prescribed on bases and generators",
+  "Agreement on a spanning family, extension from a basis (also infinite), linear maps as lists of images, counting linear maps over a finite field, bijective maps and bases, the matrix A = WB<sup>&minus;1</sup> of a prescription, values on independent vectors, the compatibility condition and its test with null spaces, Lagrange interpolation, extension from a subspace.",
+  [("PrescribingMaps.nb", "2a", "Moving the images of a basis, two ways to the same matrix."),
+   ("CompatibleValues.nb", "2b", "A compatibility tester, all maps with two prescribed values, counting maps over F<sub>2</sub>."),
+   ("MapsOnPolynomials.nb", "2c", "Maps defined on the monomials, Lagrange interpolation, all extensions of a map from a line.")]),
+ ("kernels_images_and_the_rank_nullity_theorem", "Kernels, images and the rank\u2013nullity theorem",
+  "Kernel, image and fibers, matrix maps and elimination, fibers as translates of the kernel, the injectivity test, rank and nullity, the rank&ndash;nullity theorem and its consequences, interpolation and roots of polynomials, fibers over a finite field, preimages of subspaces, the rank of a composite, invariant subspaces and the kernels and images of powers.",
+  [("KernelAndImage.nb", "3a", "Kernel and image of a matrix map of R<sup>3</sup>, kernels and images through coefficients."),
+   ("FibersOfLinearMaps.nb", "3b", "The fibers of a map of space onto the plane, solution sets as a particular solution plus the kernel, the fibers of a map over F<sub>2</sub>."),
+   ("RankAndNullity.nb", "3c", "Kernel dimension and rank of random matrices, a basis of the image from an extended basis of the kernel."),
+   ("InterpolationAndRoots.nb", "3d", "The unique interpolating polynomial, roots and polynomial functions over a finite field."),
+   ("CompositesAndCounting.nb", "3e", "The rank of a composite, sizes of fibers over finite fields."),
+   ("SubspacesUnderMaps.nb", "3f", "Images and preimages of lines, kernels and images of powers, invariant lines of maps of the plane.")]),
+ ("matrices_relative_to_ordered_bases", "Matrices relative to ordered bases",
+  "The coordinate map, the matrix of a linear map relative to ordered bases and how it computes the map, matrices of maps on polynomials and matrices, the bijection between maps and matrices, kernel, image and rank from a matrix, projections and reflections along a complement, the rank normal form of a linear map, invariant subspaces and block triangular matrices.",
+  [("CoordinatesAndMatrices.nb", "4a", "Coordinates in a basis of the plane, the matrix of a map of the plane relative to a basis, matrices of maps of polynomials relative to several bases."),
+   ("MatricesOfMaps.nb", "4b", "Kernel and image computed from a matrix, one matrix for several maps, all linear maps of P<sub>1</sub>(F<sub>2</sub>)."),
+   ("ChoosingGoodBases.nb", "4c", "Projections and reflections of space, bases that give the rank normal form, invariant subspaces and block triangular matrices.")]),
+ ("composition_inverses_and_change_of_basis", "Composition, inverses and change of basis",
+  "The vector space of linear maps and its dimension, the matrix of a composite and the rule of matrix multiplication, powers of an operator, isomorphisms and classification by dimension, isomorphisms and invertible matrices, change-of-coordinates matrices, the change-of-basis theorem, equivalent matrices, similar matrices and their invariants, the trace of an operator.",
+  [("SpaceOfMaps.nb", "5a", "Sums and scalar multiples of maps of the plane, a map as a combination of the four basic maps."),
+   ("CompositesAndProducts.nb", "5b", "Composites of maps of the plane in both orders, rotations and the addition formulas, differentiation, multiplication by x and powers."),
+   ("InversesAndIsomorphisms.nb", "5c", "A map of the plane and its inverse, inverses of maps of polynomials, the inverse Vandermonde matrix and the Lagrange polynomials."),
+   ("ChangeOfBasis.nb", "5d", "Two bases of the plane and the change of coordinates, the matrix of a map of the plane in a chosen basis, powers through a good basis."),
+   ("SimilarMatrices.nb", "5e", "One operator and many matrices, equivalent matrices and the normal form PAQ = N<sub>r</sub>, similarity classes of 2&times;2 matrices over F<sub>2</sub>.")]),
+ ("quotient_spaces_and_the_isomorphism_theorems", "Quotient spaces and the isomorphism theorems",
+  "Congruence modulo a subspace and cosets, the quotient space and its dimension, complements and quotients, factoring a map through a quotient, the first isomorphism theorem, the second isomorphism theorem and the dimension of a sum, the subspaces of a quotient, the third isomorphism theorem, induced operators and the blocks of a block triangular matrix, infinite dimension.",
+  [("CosetsAndQuotients.nb", "6a", "Cosets of a line in the plane and their sum, cosets of a line in space, all cosets of a subspace of F<sub>2</sub><sup>n</sup>."),
+   ("FirstIsomorphismTheorem.nb", "6b", "Fibers of a map from space to the plane, the factorization T = &iota; &compfn; T&#772; &compfn; &pi;, quotients of polynomial spaces."),
+   ("SecondAndThirdIsomorphismTheorems.nb", "6c", "A plane and a line (the second isomorphism theorem), dividing in two steps (the third isomorphism theorem)."),
+   ("InducedOperators.nb", "6d", "Cosets of an invariant line and their images, the blocks F, G, H for two completions of a basis.")]),
+]
+
 def nb_list(entry, i):
     """Notebooks of a chapter as a list of (file, label, description)."""
     return entry[3] if isinstance(entry[3], list) else [(entry[3], str(i), entry[4])]
@@ -127,6 +169,10 @@ MODS = [
          lead="Vector spaces over an arbitrary field: matrices and linear systems, subspaces, spans, independence, bases and dimension, sums, the four subspaces of a matrix, and an application to error-correcting codes.",
          short="Vector spaces over an arbitrary field, from matrices and linear systems to dimension, the four subspaces of a matrix and error-correcting codes.",
          before="Foundations"),
+    dict(key="linear_transformations", folder=L, name="Linear Transformations", num=3, ov=LT0, ch=LT,
+         lead="Linear maps between vector spaces: examples, maps prescribed on bases, kernels and images with the rank&ndash;nullity theorem, matrices relative to ordered bases, composition, inverses and change of basis, similarity, and quotient spaces with the isomorphism theorems.",
+         short="Linear maps and their matrices: kernels and images, rank&ndash;nullity, composition and inverses, change of basis and similarity, quotient spaces and the isomorphism theorems.",
+         before="Vector Spaces"),
 ]
 for m in MODS:
     m["chapters"] = [(0, m["ov"][0], m["ov"][1], m["ov"][2], [])] + \
@@ -258,7 +304,7 @@ def home():
             ["Each chapter is a separate PDF", "Pictures and interactive panels for lectures", "Free to read, print and share"])]
     au = "".join(f"<div><h3>{a}</h3><p>{b}</p><ul>{''.join(f'<li>{x}</li>' for x in c)}</ul></div>" for a, b, c in aud)
     faq = [("Is everything free?", "Yes. All notes and notebooks can be downloaded, printed and shared freely; see the <a href=\"https://github.com/nikosmarmar/maths-edu-4all/blob/main/LICENSE\">licence</a>."),
-           ("What do I need to know before starting?", "For Foundations, school mathematics is enough. Vector Spaces assumes the language of Foundations (sets, functions, fields) and some familiarity with systems of linear equations."),
+           ("What do I need to know before starting?", "For Foundations, school mathematics is enough. Vector Spaces assumes the language of Foundations (sets, functions, fields) and some familiarity with systems of linear equations. Linear Transformations assumes Vector Spaces."),
            ("Do I need Mathematica?", "To compute the notebooks, yes; many universities provide a campus licence. Without it you can read the notebooks with the free Wolfram Player, or compute them in the browser with a free Wolfram Cloud account. See <a href=\"notebooks.html\">How to use the notebooks</a>."),
            ("In which order should I read the modules?", "Start with Foundations unless you already know its material; the other modules refer to it for notation and basic facts."),
            ("Where are the solutions to the exercises?", "At the end of each chapter, after the exercises: numerical answers for practice exercises and hints or outlines for proofs and challenges."),
@@ -484,7 +530,7 @@ def redirect(target):
 """
 
 out = {"index.html": home(), "notebooks.html": guide(), "read.html": reader(),
-       f"{F}/index.html": module_page(MODS[0]), f"{V}/index.html": module_page(MODS[1]),
+       **{f"{m['folder']}/index.html": module_page(m) for m in MODS},
        f"{F}/programs/index.html": redirect("../index.html"), f"{V}/programs/index.html": redirect("../index.html")}
 for p, t in out.items():
     open(os.path.join(R, p), "w").write(t)

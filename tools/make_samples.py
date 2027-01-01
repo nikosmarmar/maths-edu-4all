@@ -19,7 +19,7 @@ for m in ns['MODS']:
         for p in range(2, min(n, 12) + 1):
             t = subprocess.run(['pdftotext', '-f', str(p), '-l', str(p), pdf, '-'], capture_output=True, text=True).stdout
             if 'Contents' in t[:200]: continue
-            if re.search(r'(Definition|Theorem) %d\.1\b' % i, t) or re.search(r'Definition %d\.\d+:' % i, t):
+            if re.search(r'(Definition|Theorem|Proposition|Lemma) %d\.1\b' % i, t) or re.search(r'Definition %d\.\d+:' % i, t):
                 page = p; break
         page = page or 3
         subprocess.run(['pdftoppm', '-f', str(page), '-l', str(page), '-r', '110', '-png', pdf, '/tmp/smp'], check=True)
