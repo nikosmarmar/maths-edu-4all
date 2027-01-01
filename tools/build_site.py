@@ -264,8 +264,21 @@ def home():
            ("Where are the solutions to the exercises?", "At the end of each chapter, after the exercises: numerical answers for practice exercises and hints or outlines for proofs and challenges."),
            ("I found a mistake. How can I report it?", "Please open an issue on the <a href=\"https://github.com/nikosmarmar/maths-edu-4all/issues\">GitHub page</a> of the project, with the chapter and page number.")]
     fq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
-    c1 = FOUND[0][0]; c1pdf = f"{F}/{c1}/{c1}.pdf"
-    c1url = reader_url("", c1pdf, "Foundations, Chapter 1: Statements, logical operations and quantifiers")
+    # sample chapters: every chapter of every module; site.js shows one of them at random
+    samples = []
+    for m in MODS:
+        for n, f, t, d, nb in m["chapters"][1:]:
+            pdf = pdf_path(m, f)
+            if len(nb) > 1:
+                nbh, nbl = f"{m['folder']}/{f}/notebooks_chapter_{n}.zip", "Its notebooks (.zip)"
+            else:
+                nbh, nbl = f"{m['folder']}/{f}/{nb[0][0]}", "Its notebook"
+            samples.append(dict(k=f"A sample chapter &middot; {m['name']}, Chapter {n}", t=E(t), d=d,
+                                read=reader_url("", pdf, f"{m['name']}, Chapter {n}: {t}").replace("&amp;", "&"),
+                                nb=nbh, nbl=nbl, size=f"PDF &middot; {size(pdf)}", img=f"assets/img/sample/{m['key']}-{n}.jpg",
+                                alt=E(f"A page of the chapter {t}")))
+    s0 = samples[0]
+    sjson = json.dumps(samples, ensure_ascii=False).replace("</", "<\\/")
     s = head("maths-edu-4all · Mathematics and computer programs",
              "Free notes in mathematics for undergraduate and graduate students, with exercises, answers and interactive Mathematica notebooks.", "")
     s += header("", "")
@@ -301,14 +314,15 @@ def home():
 
 <section class="band deep" id="sample"><div class="in sample">
   <div>
-    <p class="k">A sample chapter &middot; Foundations, Chapter 1</p>
-    <h2>Statements, logical operations and quantifiers</h2>
-    <p>After this chapter you will be able to</p>
-    <ul><li>compute the truth value of a compound statement with a truth table;</li><li>distinguish an implication from its converse and use the contrapositive;</li><li>read and write statements with &forall; and &exist;, and know when their order matters;</li><li>negate quantified statements correctly, without the word &ldquo;not&rdquo; in front;</li><li>prove existence and uniqueness, and check the hypotheses of a theorem before using it.</li></ul>
-    <p class="cta"><a class="btn light" href="{c1url}">Read the chapter</a><a class="btn ghost" href="{F}/{c1}/LogicAndQuantifiers.nb" download>Its notebook</a><span class="small">PDF &middot; {size(c1pdf)}</span></p>
+    <p class="k" id="smp-k">{s0['k']}</p>
+    <h2 id="smp-t">{s0['t']}</h2>
+    <p id="smp-d">{s0['d']}</p>
+    <p class="cta"><a class="btn light" id="smp-read" href="{s0['read'].replace('&', '&amp;')}">Read the chapter</a><a class="btn ghost" id="smp-nb" href="{s0['nb']}" download>{s0['nbl']}</a><span class="small" id="smp-size">{s0['size']}</span></p>
+    <p class="small">A chapter chosen at random from all modules; reload the page for another one.</p>
   </div>
-  <a class="page" href="{c1url}"><img src="assets/img/sample-logic-03.jpg" alt="A page of the chapter Statements, logical operations and quantifiers" loading="lazy" width="737" height="644"></a>
+  <a class="page" id="smp-page" href="{s0['read'].replace('&', '&amp;')}"><img id="smp-img" src="{s0['img']}" alt="{s0['alt']}" loading="lazy" width="737" height="644"></a>
 </div></section>
+<script type="application/json" id="samples">{sjson}</script>
 
 <section class="band" id="about"><div class="in about">
   <div><h2>About</h2><img class="author" src="assets/img/author.jpg" alt="Nikolaos Marmaridis" width="120" height="120">
