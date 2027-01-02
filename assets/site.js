@@ -34,10 +34,14 @@
   if (!list.length) return;
   var cur = -1;
   function set(id, prop, v) { var el = document.getElementById(id); if (el) el[prop] = v; }
-  function show() {
+  function pick() {
     var i = Math.floor(Math.random() * list.length);
     if (list.length > 1 && i === cur) i = (i + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+    return i;
+  }
+  function show(i) {
     cur = i;
+    try { sessionStorage.setItem('sampleChapter', String(i)); } catch (e) {}
     var s = list[i];
     set('smp-k', 'innerHTML', s.k); set('smp-t', 'innerHTML', s.t); set('smp-d', 'innerHTML', s.d);
     set('smp-read', 'href', s.read); set('smp-page', 'href', s.read);
@@ -45,9 +49,12 @@
     set('smp-size', 'innerHTML', s.size);
     set('smp-img', 'src', s.img); set('smp-img', 'alt', s.alt);
   }
-  show();
+  // keep the chosen chapter while the visitor reads it and comes back (same browser tab)
+  var saved = -1;
+  try { saved = parseInt(sessionStorage.getItem('sampleChapter'), 10); } catch (e) {}
+  show(saved >= 0 && saved < list.length ? saved : pick());
   var btn = document.getElementById('smp-next');
-  if (btn && list.length > 1) { btn.hidden = false; btn.addEventListener('click', show); }
+  if (btn && list.length > 1) { btn.hidden = false; btn.addEventListener('click', function () { show(pick()); }); }
 })();
 // home page: show two of the hero pictures, from two different modules, chosen at random
 (function () {
