@@ -127,3 +127,6 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:14px 
 .bar .btn.line{color:var(--on);border-color:#ffffff55}
 #viewer{flex:1;width:100%;border:0;background:light-dark(#e9eeeb,#0b1411)}
 [hidden]{display:none!important}
+
+.smp-more{display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1em}
+.smp-more .btn{cursor:pointer}

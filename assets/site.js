@@ -25,20 +25,29 @@
     if (el) obs.observe(el);
   });
 })();
-// home page: show a sample chapter chosen at random
+// home page: show a sample chapter chosen at random; the button shows another one
 (function () {
   var data = document.getElementById('samples');
   if (!data) return;
   var list;
   try { list = JSON.parse(data.textContent); } catch (e) { return; }
   if (!list.length) return;
-  var s = list[Math.floor(Math.random() * list.length)];
+  var cur = -1;
   function set(id, prop, v) { var el = document.getElementById(id); if (el) el[prop] = v; }
-  set('smp-k', 'innerHTML', s.k); set('smp-t', 'innerHTML', s.t); set('smp-d', 'innerHTML', s.d);
-  set('smp-read', 'href', s.read); set('smp-page', 'href', s.read);
-  set('smp-nb', 'href', s.nb); set('smp-nb', 'textContent', s.nbl);
-  set('smp-size', 'innerHTML', s.size);
-  set('smp-img', 'src', s.img); set('smp-img', 'alt', s.alt);
+  function show() {
+    var i = Math.floor(Math.random() * list.length);
+    if (list.length > 1 && i === cur) i = (i + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+    cur = i;
+    var s = list[i];
+    set('smp-k', 'innerHTML', s.k); set('smp-t', 'innerHTML', s.t); set('smp-d', 'innerHTML', s.d);
+    set('smp-read', 'href', s.read); set('smp-page', 'href', s.read);
+    set('smp-nb', 'href', s.nb); set('smp-nb', 'textContent', s.nbl);
+    set('smp-size', 'innerHTML', s.size);
+    set('smp-img', 'src', s.img); set('smp-img', 'alt', s.alt);
+  }
+  show();
+  var btn = document.getElementById('smp-next');
+  if (btn && list.length > 1) { btn.hidden = false; btn.addEventListener('click', show); }
 })();
 // home page: show two of the hero pictures, from two different modules, chosen at random
 (function () {

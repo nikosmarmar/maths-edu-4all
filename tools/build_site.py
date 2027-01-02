@@ -407,7 +407,7 @@ def home():
     <h2 id="smp-t">{s0['t']}</h2>
     <p id="smp-d">{s0['d']}</p>
     <p class="cta"><a class="btn light" id="smp-read" href="{s0['read'].replace('&', '&amp;')}">Read the chapter</a><a class="btn ghost" id="smp-nb" href="{s0['nb']}" download>{s0['nbl']}</a><span class="small" id="smp-size">{s0['size']}</span></p>
-    <p class="small">A chapter chosen at random from all modules; reload the page for another one.</p>
+    <p class="small smp-more">A chapter chosen at random from all modules. <button type="button" class="btn ghost sm" id="smp-next" hidden>&#8635; Show another chapter</button></p>
   </div>
   <a class="page" id="smp-page" href="{s0['read'].replace('&', '&amp;')}"><img id="smp-img" src="{s0['img']}" alt="{s0['alt']}" loading="lazy" width="737" height="644"></a>
 </div></section>
